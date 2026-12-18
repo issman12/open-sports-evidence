@@ -157,3 +157,12 @@ résultat global, sens favorable), options de `calculerVerdict` dans `regles/ver
 `qualite`, `regles`), contexte « pays » et regroupement (`contextesDe`, `couplesDe`, `matchsDe`,
 `memesMatchs`). Le site passe ces options depuis `site/src/lib/donnees.ts`. Détail et noms des champs :
 `conception.md`, partie 8.
+
+## Le site en ligne
+
+GitHub Pages, https://issman12.github.io/open-sports-evidence/ (décision de Guillaume, 18/12/2026).
+Le workflow « Website » (`.github/workflows/site.yml`) exporte l'état du guichet, construit le site avec
+`OSE_BASE=/open-sports-evidence/` et l'envoie sur la branche `gh-pages`, à chaque changement de main et
+toutes les 2 heures. Les liens écrits « /page/ » dans le code sont complétés par la base après la
+construction (`astro.config.mjs`) ; `npm run liens` vérifie aussi les liens avec la base.
+Réglage, une fois : Settings → Pages → Source « Deploy from a branch », branche `gh-pages`, dossier `/`.

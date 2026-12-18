@@ -24,9 +24,9 @@ import "../../styles/recherche.css";
   const compte = document.getElementById("compte")!;
   let pf: any = null;
   try {
-    const chemin = "/pagefind/pagefind.js";
-    pf = await import(/* @vite-ignore */ chemin);
-    await pf.options({ excerptLength: 24 });
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    pf = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`);
+    await pf.options({ excerptLength: 24, baseUrl: base });
   } catch {
     compte.textContent = "Search is only available on the built site (run npm run build, then npm run preview).";
   }

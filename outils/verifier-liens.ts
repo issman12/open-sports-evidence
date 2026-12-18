@@ -7,6 +7,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const DIST = join(process.cwd(), "dist");
+/** Base du site en ligne (ex. /open-sports-evidence/) : retirée des liens avant de chercher les fichiers. */
+const BASE = (process.env.OSE_BASE ?? "/").replace(/\/?$/, "/");
 const pages = (function lister(d: string): string[] {
   return readdirSync(d).flatMap((f) => { const c = join(d, f); return statSync(c).isDirectory() ? lister(c) : f.endsWith(".html") ? [c] : []; });
 })(DIST);
@@ -16,7 +18,9 @@ const idsDe = (fichier: string) => {
   if (!ids.has(fichier)) ids.set(fichier, new Set([...readFileSync(fichier, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   return ids.get(fichier)!;
 };
-const cible = (chemin: string) => {
+const cible = (brut: string) => {
+  const chemin = BASE !== "/" && brut.startsWith(BASE) ? brut.slice(BASE.length - 1) : brut;
+  if (BASE !== "/" && chemin === brut) return null; // un lien interne qui oublie la base mène nulle part en ligne
   const c = join(DIST, decodeURIComponent(chemin));
   if (chemin.endsWith("/")) return existsSync(join(c, "index.html")) ? join(c, "index.html") : null;
   return existsSync(c) && statSync(c).isFile() ? c : existsSync(join(c, "index.html")) ? join(c, "index.html") : null;
