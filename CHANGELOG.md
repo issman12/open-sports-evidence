@@ -3,6 +3,10 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## 0.2.1 (18/12/2026)
+
+- The project moves to its public repository, `issman12/open-sports-evidence`: the `ose` tool now books and sends readings there.
+
 ## 0.2.0 (18/12/2026)
 
 Rules a theme can switch on, asked for by the "behind closed doors" protocol. Themes that do not use

@@ -1,6 +1,6 @@
 {
   "name": "open-sports-evidence",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Contributor tool of Open Sports Evidence: your AI agent reads a sports study and sends a checked, sealed record.",
   "type": "module",
   "bin": {
