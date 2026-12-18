@@ -94,7 +94,7 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
                   <div><dt>Margin{eff && eff.niveau_marge !== "non-rapporte" ? ` (${eff.niveau_marge})` : ""}</dt><dd>{eff && eff.marge_basse !== "non-rapporte" ? `${eff.marge_basse} to ${eff.marge_haute}` : "not published"}</dd></div>
                   <div><dt>Significant, per authors</dt><dd>{{ oui: "Yes", non: "No", "non-teste": "Not tested", "non-rapporte": "Not reported" }[r.significatif_selon_auteurs]}</dd></div>
                 </dl>
-                <blockquote>"{r.citation.texte}"{r.citation.traduction && <span class="trad">Translation by the agent: "{r.citation.traduction}"</span>}<footer><span>{r.citation.ou}</span><span class="trouve"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Quote found in the {f.acces.texte === "integral" ? "paper" : "abstract"}</span></footer></blockquote>
+                <blockquote>"{r.citation.texte}"{r.citation.traduction && <span class="trad">Translation by the agent: "{r.citation.traduction}"</span>}{(r.autres_citations ?? []).map((c) => <span class="trad">Also: "{c.texte}" ({c.ou}){c.traduction && ` — translation by the agent: "${c.traduction}"`}</span>)}<footer><span>{r.citation.ou}</span><span class="trouve"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Quote found in the {f.acces.texte === "integral" ? "paper" : "abstract"}</span></footer></blockquote>
                 <div class="sens">Direction worked out by the rule: <b><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[s.sens]}`} /></svg>{mot(s.sens)}</b> ({s.raison})</div>
               </>
             );

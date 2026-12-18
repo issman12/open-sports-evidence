@@ -57,7 +57,10 @@ export function listerCitations(lecture: LectureT | LectureCT): CitationLocalise
     for (const r of lecture.reponses) if (r.citation) l.push({ champ: `reponses.${r.point}`, ...r.citation });
     return l;
   }
-  lecture.resultats.forEach((r, i) => l.push({ champ: `resultats[${i}].citation`, ...r.citation }));
+  lecture.resultats.forEach((r, i) => {
+    l.push({ champ: `resultats[${i}].citation`, ...r.citation });
+    (r.autres_citations ?? []).forEach((c, j) => l.push({ champ: `resultats[${i}].autres_citations[${j}]`, ...c }));
+  });
   for (const c of lecture.qualite.criteres) if (c.citation) l.push({ champ: `qualite.${c.critere}.citation`, ...c.citation });
   lecture.anomalies.forEach((a, i) => a.citations.forEach((c, j) => l.push({ champ: `anomalies[${i}].citations[${j}]`, ...c })));
   return l;

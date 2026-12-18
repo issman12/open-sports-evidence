@@ -56,6 +56,9 @@ const CHAMPS_FACULTATIFS: { cle: string; libelle: string; chemin: Chemin }[] = [
   { cle: "niveau", libelle: "whole study or a subgroup", chemin: ["niveau"] },
   { cle: "role-mesure", libelle: "main, fallback or secondary measure", chemin: ["role_mesure"] },
   { cle: "valeur-haute-favorable", libelle: "is a larger value the favourable side", chemin: ["valeur_haute_favorable"] },
+  { cle: "lecture-effet", libelle: "how the published effect reads (A minus B, B minus A…)", chemin: ["lecture_effet"] },
+  { cle: "comparaison-principale", libelle: "main comparison according to the authors", chemin: ["comparaison_principale"] },
+  { cle: "effectif-b", libelle: "size of the comparison group", chemin: ["groupe_b", "effectif"] },
 ];
 const CHIFFRES_APPARIEMENT = CHAMPS_RESULTAT.filter((c) => ["groupe-a", "groupe-b", "effet", "marge-basse", "marge-haute"].includes(c.cle));
 

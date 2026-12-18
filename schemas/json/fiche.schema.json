@@ -298,6 +298,19 @@
               },
               "unite": {
                 "type": "string"
+              },
+              "effectif": {
+                "description": "Taille du groupe telle que publiée (matchs, joueurs…), quand l'article la donne",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "string",
+                    "const": "non-rapporte"
+                  }
+                ]
               }
             },
             "required": [
@@ -323,6 +336,19 @@
               },
               "unite": {
                 "type": "string"
+              },
+              "effectif": {
+                "description": "Taille du groupe telle que publiée (matchs, joueurs…), quand l'article la donne",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "string",
+                    "const": "non-rapporte"
+                  }
+                ]
               }
             },
             "required": [
@@ -440,8 +466,57 @@
             "enum": [
               "principale",
               "repli",
+              "test-auteurs",
               "secondaire"
             ]
+          },
+          "lecture_effet": {
+            "description": "Comment l'effet publié se lit ; par défaut A moins B (différence) ou A sur B (rapport). L'effet est recopié tel quel",
+            "type": "string",
+            "enum": [
+              "a-moins-b",
+              "b-moins-a",
+              "a-sur-b",
+              "b-sur-a",
+              "baisse-sans-signe"
+            ]
+          },
+          "comparaison_principale": {
+            "description": "Quand l'étude compare plusieurs groupes B : est-ce la comparaison principale selon les auteurs ?",
+            "type": "string",
+            "enum": [
+              "oui",
+              "non",
+              "non-rapporte"
+            ]
+          },
+          "autres_citations": {
+            "description": "Citations en plus, quand les chiffres sont dans plusieurs phrases",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texte": {
+                  "type": "string",
+                  "minLength": 3,
+                  "description": "Texte copié mot pour mot, dans la langue de l'article"
+                },
+                "ou": {
+                  "type": "string",
+                  "minLength": 2,
+                  "description": "Section, page ou tableau (ex. « Results, p. 7 »)"
+                },
+                "traduction": {
+                  "description": "Traduction de l'agent (anglais), quand l'article n'est pas en anglais ; jamais contrôlée mot pour mot",
+                  "type": "string",
+                  "minLength": 3
+                }
+              },
+              "required": [
+                "texte",
+                "ou"
+              ]
+            }
           },
           "valeur_haute_favorable": {
             "description": "Une valeur plus grande va-t-elle dans le sens « favorable » défini par la question (questions.yaml, favorable) ?",
@@ -661,6 +736,10 @@
             "non",
             "non-rapporte"
           ]
+        },
+        "detail": {
+          "description": "Précision libre (ex. « données sur demande », lien qui ne s'ouvre pas)",
+          "type": "string"
         }
       },
       "required": [

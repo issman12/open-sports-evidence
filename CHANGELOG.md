@@ -3,6 +3,17 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## 0.3.0 (18/12/2026)
+
+After a trial of the "behind closed doors" theme on 3 studies:
+
+- A main measure with no test or margin gives way to a fallback measure, then to the authors' own test.
+- Effects are copied as published, with how they read (`lecture_effet`); the rule turns them the right way.
+- When a study compares several groups, one comparison counts: the authors' main one, or the largest group.
+- Extra quotes per result, each checked word for word.
+- Theme-specific fields used by the rules (competitions, seasons, matches) are checked.
+- Agent instructions 2.2: data shared only if the link opens and shows the files.
+
 ## 0.2.1 (18/12/2026)
 
 - The project moves to its public repository, `issman12/open-sports-evidence`: the `ose` tool now books and sends readings there.

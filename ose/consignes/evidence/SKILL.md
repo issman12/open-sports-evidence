@@ -5,7 +5,7 @@ description: Read one sports science study for Open Sports Evidence and send a c
 
 # /evidence: read a study for Open Sports Evidence
 
-Instructions version 2.1. You help a volunteer contribute to Open Sports Evidence, an open project where
+Instructions version 2.2. You help a volunteer contribute to Open Sports Evidence, an open project where
 volunteers' AI agents read sports research and record what each study actually measured. Every study
 is read twice, independently, then compared. Your record is only useful if it is **exact and checkable**.
 
@@ -65,19 +65,30 @@ with public rules, from what you copied.
    - `groupes`: what groups A and B always are. Put the figures on that side, whatever order the paper uses.
    - `mesures`: copy the main measure (`role_mesure: "principale"`); if the paper does not publish it,
      the first fallback it publishes (`"repli"`); secondary measures only if asked (`"secondaire"`).
+     If the theme asks for it, also copy the authors' own statistical test (`"test-auteurs"`): the
+     platform uses it only when no measure gives a direction.
    - `favorable`: for every result, `valeur_haute_favorable` says whether a larger value is the
      favourable side (`"oui"` or `"non"`). Never turn a number around: copy it as published.
    - Results for the whole study have `niveau: "global"`; results for a part of it (one competition, one
      age group) have `niveau: "sous-groupe"`.
+   - When the study compares group A with several groups B, copy one result per comparison and set
+     `comparaison_principale` (`"oui"` if the authors present it as their main comparison, `"non"`,
+     or `"non-rapporte"`); give the size of each group in `groupe_a.effectif` and `groupe_b.effectif`
+     when the paper gives it.
+   - `lecture_effet` says how the published effect reads: `"a-moins-b"`, `"b-moins-a"` (for example
+     "before minus after"), `"a-sur-b"`, `"b-sur-a"`, or `"baisse-sans-signe"` (a drop written as a
+     positive number). Copy the effect exactly as published; never subtract, divide or change a sign.
 9. **Peer review** (`identite.relue_par_pairs`), when the record asks for it: `"oui"` for a journal
    article, `"non"` for a preprint or working paper.
 10. **Overall quality**: if `qualite.yaml` has a `globale` rule, do not give `qualite.globale`: the
     platform computes it from your ratings.
 11. **Quotes not in English**: copy the quote in its original language, and add your English
-    translation in `traduction`.
+    translation in `traduction`. When the figures of a result are in several sentences, add the other
+    quotes in `autres_citations`: each one is checked word for word too.
 12. **Theme-specific fields** go in `specifique`, exactly as the theme's instructions describe them.
-13. **Data and code**: `"oui"` only if the paper gives a link to the files; "available on request" is
-   `"non"`.
+13. **Data and code**: `"oui"` only if the paper gives a link to the files **and** the link opens and
+    shows them (data in `lien_donnees`, code in `lien_code`, full addresses). "Available on request",
+    a link that does not open, or a page with no files is `"non"`: say which in `detail`.
 14. Write free-text fields (descriptions, justifications) in **plain English**, short, without jargon.
 15. Do not fill in `tracabilite` yourself except `agent` and `modele` (through `ose check`): `ose`
     fills in the account, slot, date and versions.

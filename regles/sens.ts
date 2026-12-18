@@ -6,7 +6,7 @@
 import type { z } from "zod";
 import type { Resultat } from "../schemas/fiche.ts";
 
-export const VERSION_REGLE_SENS = "1.1";
+export const VERSION_REGLE_SENS = "1.2";
 
 export type Sens = "baisse" | "hausse" | "pas-d-effet" | "mitige" | "indetermine";
 export type SensCalcule = { sens: Sens; raison: string; anomalie?: string };
@@ -29,9 +29,27 @@ const INVERSE: Record<Sens, Sens> = { baisse: "hausse", hausse: "baisse", "pas-d
  * « favorable » défini par la question.
  */
 export function sensDuResultat(r: ResultatT): SensCalcule {
-  const s = sensBrut(r);
+  const s = sensBrut(effetOriente(r));
   if (r.valeur_haute_favorable !== "non" || (s.sens !== "baisse" && s.sens !== "hausse")) return s;
   return { ...s, sens: INVERSE[s.sens], raison: `${s.raison}; a lower value is the favourable side, so the direction is read the other way` };
+}
+
+/**
+ * L'effet remis dans le sens « A comparé à B » (A moins B, ou A sur B), sans toucher à la fiche :
+ * l'agent recopie l'effet tel que publié et dit comment il se lit (lecture_effet).
+ */
+export function effetOriente(r: ResultatT): ResultatT {
+  if (r.effet === "non-rapporte" || !r.lecture_effet || r.lecture_effet === "a-moins-b" || r.lecture_effet === "a-sur-b") return r;
+  const e = r.effet;
+  const [v, bas, haut] = [lireNombre(e.valeur), lireNombre(e.marge_basse), lireNombre(e.marge_haute)];
+  const ecrire = (x: number | null, brut: string) => (x === null ? brut : String(Number(x.toPrecision(12))));
+  if (r.lecture_effet === "b-sur-a") {
+    const inv = (x: number | null) => (x === null || x === 0 ? null : 1 / x);
+    return { ...r, effet: { ...e, nature: "rapport", valeur: ecrire(inv(v), e.valeur), marge_basse: ecrire(inv(haut), e.marge_haute), marge_haute: ecrire(inv(bas), e.marge_basse) } };
+  }
+  // b-moins-a, ou une baisse écrite sans signe : A moins B est l'opposé du chiffre publié.
+  const neg = (x: number | null) => (x === null ? null : -x);
+  return { ...r, effet: { ...e, nature: "difference", valeur: ecrire(neg(v), e.valeur), marge_basse: ecrire(neg(haut), e.marge_haute), marge_haute: ecrire(neg(bas), e.marge_basse) } };
 }
 
 function sensBrut(r: ResultatT): SensCalcule {
@@ -74,21 +92,43 @@ function sensBrut(r: ResultatT): SensCalcule {
 export type ReglesQuestion = { mesures?: { principale: string } };
 
 /**
- * Les résultats d'une étude qui font son sens pour une question :
- * 1. si la question déclare ses mesures : ceux de la mesure principale, sinon ceux d'une mesure de repli
- *    (les mesures secondaires sont affichées, jamais comptées) ; sans rôle indiqué, un résultat compte
- *    comme mesure principale ;
- * 2. puis, si l'étude publie un résultat global, seuls les résultats globaux (les sous-groupes sont
- *    affichés, mais ne rendent pas l'étude « mitigée »).
+ * Une ligne par comparaison : quand une étude compare A à plusieurs groupes B (même mesure, même portée),
+ * seule compte celle que les auteurs donnent comme principale, sinon celle dont le groupe B est le plus grand.
+ */
+function uneComparaison(r: ResultatT[]): ResultatT[] {
+  const parPortee = new Map<string, ResultatT[]>();
+  for (const x of r) parPortee.set(x.portee, [...(parPortee.get(x.portee) ?? []), x]);
+  return [...parPortee.values()].flatMap((g) => {
+    if (g.length < 2 || !g.some((x) => x.comparaison_principale !== undefined)) return g;
+    const principales = g.filter((x) => x.comparaison_principale === "oui");
+    if (principales.length) return principales.slice(0, 1);
+    const taille = (x: ResultatT) => lireNombre(x.groupe_b.effectif) ?? -1;
+    const max = Math.max(...g.map(taille));
+    return max < 0 ? g : g.filter((x) => taille(x) === max).slice(0, 1);
+  });
+}
+
+/** Résultats globaux s'il y en a (les sous-groupes sont affichés, mais ne rendent pas l'étude « mitigée »). */
+function globauxDabord(r: ResultatT[]): ResultatT[] {
+  const globaux = r.filter((x) => x.niveau === "global");
+  return uneComparaison(globaux.length ? globaux : r);
+}
+
+/**
+ * Les résultats d'une étude qui font son sens pour une question.
+ * Si la question déclare ses mesures : la mesure principale si elle donne un sens (un test ou une marge),
+ * sinon une mesure de repli qui en donne un, sinon le test des auteurs (role_mesure « test-auteurs ») ;
+ * à défaut, la principale (le sens reste indéterminé). Les mesures secondaires ne comptent jamais.
+ * Sans rôle indiqué, un résultat compte comme mesure principale.
  */
 export function resultatsRetenus(resultats: ResultatT[], q: ReglesQuestion = {}): ResultatT[] {
-  let r = resultats;
-  if (q.mesures) {
-    const principale = r.filter((x) => (x.role_mesure ?? "principale") === "principale");
-    r = principale.length ? principale : r.filter((x) => x.role_mesure === "repli");
-  }
-  const globaux = r.filter((x) => x.niveau === "global");
-  return globaux.length ? globaux : r;
+  if (!q.mesures) return globauxDabord(resultats);
+  const ordre = [
+    resultats.filter((x) => (x.role_mesure ?? "principale") === "principale"),
+    resultats.filter((x) => x.role_mesure === "repli"),
+    resultats.filter((x) => x.role_mesure === "test-auteurs"),
+  ].map(globauxDabord).filter((g) => g.length);
+  return ordre.find((g) => sensDeLEtude(g).sens !== "indetermine") ?? ordre[0] ?? [];
 }
 
 /**

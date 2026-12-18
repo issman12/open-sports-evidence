@@ -66,7 +66,11 @@ export const CeQuiAEteEtudie = z.object({
 });
 
 /* 4. Résultats : on recopie, on ne juge pas. Le sens est calculé ensuite par la règle publique. */
-export const Groupe = z.object({ valeur: ValeurRecopiee, unite: z.string() });
+export const Groupe = z.object({
+  valeur: ValeurRecopiee,
+  unite: z.string(),
+  effectif: ValeurRecopiee.optional().describe("Taille du groupe telle que publiée (matchs, joueurs…), quand l'article la donne"),
+});
 export const Effet = z.object({
   type: z.string().min(2).describe("Ex. « risk ratio », « mean difference »"),
   nature: z.enum(["rapport", "difference"]).describe("Rapport : pas de différence = 1 ; différence : = 0"),
@@ -89,9 +93,18 @@ export const Resultat = z.object({
     .optional()
     .describe("global : toute l'étude ; sous-groupe : une partie (une compétition, un groupe d'âge…)"),
   role_mesure: z
-    .enum(["principale", "repli", "secondaire"])
+    .enum(["principale", "repli", "test-auteurs", "secondaire"])
     .optional()
     .describe("Quand le thème déclare ses mesures (questions.yaml, mesures) : laquelle est recopiée"),
+  lecture_effet: z
+    .enum(["a-moins-b", "b-moins-a", "a-sur-b", "b-sur-a", "baisse-sans-signe"])
+    .optional()
+    .describe("Comment l'effet publié se lit ; par défaut A moins B (différence) ou A sur B (rapport). L'effet est recopié tel quel"),
+  comparaison_principale: z
+    .enum(["oui", "non", NonRapporte.value])
+    .optional()
+    .describe("Quand l'étude compare plusieurs groupes B : est-ce la comparaison principale selon les auteurs ?"),
+  autres_citations: z.array(Citation).optional().describe("Citations en plus, quand les chiffres sont dans plusieurs phrases"),
   valeur_haute_favorable: OuiNon.optional().describe(
     "Une valeur plus grande va-t-elle dans le sens « favorable » défini par la question (questions.yaml, favorable) ?",
   ),
@@ -127,6 +140,7 @@ export const DonneesCode = z.object({
   code: OuiNon,
   lien_code: z.string().nullable(),
   preenregistrement: OuiNonNR,
+  detail: z.string().optional().describe("Précision libre (ex. « données sur demande », lien qui ne s'ouvre pas)"),
 });
 export const Financement = z.object({ financement: ValeurRecopiee, conflits: ValeurRecopiee });
 export const Replication = z.object({ statut: z.enum(["oui", "non", "inconnu"]), detail: z.string().nullable() });
