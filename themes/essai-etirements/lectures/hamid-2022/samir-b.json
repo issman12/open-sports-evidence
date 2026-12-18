@@ -1,0 +1,136 @@
+{
+  "etude": "hamid-2022",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Hamid, S.",
+      "Novak, T.",
+      "Larsen, M."
+    ],
+    "annee": 2022,
+    "titre": "Ankle-focused warm-up and sprains in female handball: a randomised trial",
+    "revue": "Example Journal of Sports Medicine",
+    "doi": "10.0000/example.hamid-2022",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "acces-libre",
+    "url": "https://example.org/sample-papers/hamid-2022.pdf"
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-randomise",
+    "population": {
+      "sexe": "femmes",
+      "age": "15 to 30",
+      "niveau": "youth and senior",
+      "description": "960 handball players, women"
+    },
+    "sport": "handball",
+    "lieu": "Norway and Denmark",
+    "periode": "2020-2021 season",
+    "effectifs": {
+      "inclus": "960",
+      "analyses": "902",
+      "perdus": "58"
+    },
+    "type_detail": "Cluster-randomised by team"
+  },
+  "resultats": [
+    {
+      "question": "entorses",
+      "comparaison": "teams with an ankle-focused warm-up versus their usual warm-up",
+      "mesure": "ankle sprains per 1,000 hours",
+      "groupe_a": {
+        "valeur": "1.9",
+        "unite": "sprains per 1,000 h"
+      },
+      "groupe_b": {
+        "valeur": "1.8",
+        "unite": "sprains per 1,000 h"
+      },
+      "effet": {
+        "type": "risk ratio",
+        "nature": "rapport",
+        "valeur": "1.04",
+        "marge_basse": "0.78",
+        "marge_haute": "1.39",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "non",
+      "portee": "all teams; women only",
+      "citation": {
+        "texte": "The programme did not reduce ankle sprains (RR 1.04, 95% CI 0.78–1.39).",
+        "ou": "Abstract"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-randomise",
+    "globale": "bon",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "bon",
+        "justification": "960 players over a season.",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "bon",
+        "justification": "Data shared; analysis registered.",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "bon",
+        "justification": "No inconsistency found.",
+        "citation": null
+      },
+      {
+        "critere": "tirage-au-sort",
+        "note": "bon",
+        "justification": "Teams randomised by an independent statistician.",
+        "citation": null
+      },
+      {
+        "critere": "donnees-manquantes",
+        "note": "bon",
+        "justification": "6% of players lost.",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "moyen",
+        "justification": "Sprains recorded by physiotherapists aware of the allocation.",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "oui",
+    "lien_donnees": "https://example.org/data/hamid-2022",
+    "code": "oui",
+    "lien_code": "https://example.org/code/hamid-2022",
+    "preenregistrement": "oui"
+  },
+  "financement": {
+    "financement": "National research council (declared)",
+    "conflits": "One author advises an ankle-brace manufacturer (declared)"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "samir-b",
+    "place": "A",
+    "agent": "Gemini CLI",
+    "modele": "Gemini",
+    "date": "2026-11-25",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

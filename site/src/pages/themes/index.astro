@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import CarteTheme from "../../components/CarteTheme.astro";
+import CarteAVenir from "../../components/CarteAVenir.astro";
+import { themes } from "../../lib/donnees.ts";
+import { aVenir } from "../../lib/a-venir.ts";
+import "../../styles/accueil.css";
+const tous = themes();
+---
+<Base titre="Themes" rubrique="themes" bandeau={tous.some((t) => t.theme.fictif) ? "The sample theme, its studies and figures are made up, to test the platform." : null}>
+  <div class="terrain"><div class="haut g" style="padding-block:clamp(36px,5vw,64px)"><div class="in" style="display:block">
+    <h1 style="max-width:16ch">Themes</h1>
+    <p class="chapeau">Each theme starts from a question you hear in the stands, broken down into precise questions. Its protocol is published before any study is read.</p>
+  </div></div></div>
+  <section class="g"><div class="in">
+    <div class="themes">
+      {tous.map((t) => <CarteTheme t={t} />)}
+      {aVenir().map((a) => <CarteAVenir a={a} />)}
+    </div>
+  </div></section>
+</Base>

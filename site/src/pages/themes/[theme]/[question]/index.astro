@@ -1,0 +1,165 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { themes, type ThemeSite } from "../../../../lib/donnees.ts";
+import { lireNombre, motContexte, sensDuResultat } from "../../../../../../regles/index.ts";
+import { CLASSE_VERDICT, ICONE_SENS, MOTS_QUALITE_TITRE, MOTS_STATUT_FICHE, MOTS_TYPE, MOTS_VERDICT, avecUnite, lien, nr, pluriel, precisionsResultat } from "../../../../lib/textes.ts";
+import "../../../../styles/question.css";
+
+export function getStaticPaths() {
+  return themes().flatMap((t) => t.questions.map((q) => ({ params: { theme: t.theme.id, question: q.id }, props: { t, qid: q.id } })));
+}
+const { t, qid } = Astro.props as { t: ThemeSite; qid: string };
+const q = t.questions.find((x) => x.id === qid)!;
+const v = t.verdicts.get(q.id)!;
+const c = CLASSE_VERDICT[v.verdict];
+const etude = (id: string) => t.etudes.find((e) => e.id === id)!;
+const fiches = t.fiches.filter((f) => f.resultats.some((r) => r.question === q.id));
+const dansVerdict = new Map(v.etudes.map((e) => [e.etude, e]));
+const mot = (s: string) => (s === "indetermine" ? "undetermined" : q.sens[s as keyof typeof q.sens]);
+
+// Graphique : un point par résultat qui publie un effet chiffré, de la nature la plus fréquente (rapport ou différence).
+const lignes = fiches.flatMap((f) => f.resultats.filter((r) => r.question === q.id).map((r) => ({ f, r })));
+const natures = lignes.map(({ r }) => (r.effet === "non-rapporte" ? null : r.effet.nature)).filter(Boolean);
+const nature = natures.filter((n) => n === "difference").length > natures.length / 2 ? "difference" : "rapport";
+const typeEffet = lignes.map(({ r }) => (r.effet === "non-rapporte" ? null : r.effet.nature === nature ? r.effet.type : null)).find(Boolean) ?? (nature === "rapport" ? "ratio" : "difference");
+const D = lignes.map(({ f, r }) => {
+  const e = r.effet === "non-rapporte" || r.effet.nature !== nature ? null : r.effet;
+  const val = lireNombre(e?.valeur), lo = lireNombre(e?.marge_basse), hi = lireNombre(e?.marge_haute);
+  const nom = etude(f.etude).court + (lignes.filter((x) => x.f === f).length > 1 ? ` (${r.portee})` : "");
+  return val !== null && lo !== null && hi !== null ? { n: nom, v: val, lo, hi, t: `${e!.valeur} (${e!.marge_basse} to ${e!.marge_haute})` } : { n: nom, v: null, t: `no ${typeEffet} with margin published` };
+});
+const axe = { nature, gauche: q.sens.baisse, droite: q.sens.hausse };
+const aria = D.map((d) => (d.v === null ? `${d.n}: ${d.t}` : `${d.n}: ${d.t}`)).join(". ");
+const enCours = t.retenues.filter((e) => e.questions.includes(q.id) && e.etat_lecture !== "verifiee");
+const moins = v.etudes.filter((e) => !e.comptePleinement);
+---
+<Base titre={q.court} rubrique="themes" bandeau={t.theme.fictif ? "Sample theme: this question, its studies and figures are made up, to test the platform." : null}>
+<div class="terrain">
+<div class="tete g"><div class="in">
+  <div>
+    <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a><span aria-hidden="true">/</span><span>{q.court}</span></nav>
+    {t.theme.fictif && <span class="etiq-fictif">Sample theme, made up</span>}
+    <h1>{q.titre}</h1>
+    <div class={`verdict v-${c}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[v.verdict]}</div>
+    <p class="pourquoi">{v.pourquoi}</p>
+    {q.voir_aussi.length > 0 && <p class="note-calc">Read with: {q.voir_aussi.map((x, i) => <>{i > 0 && "; "}<a href={lien.question(t.theme.id, x.question)}>{t.questions.find((y) => y.id === x.question)?.court ?? x.question}</a> ({x.raison})</>)}. This does not change the verdict above.</p>}
+    {v.correction
+      ? <p class="note-calc">Corrected by a human: {MOTS_VERDICT[v.correction.verdict]}. Reason: {v.correction.raison} (the rule gives {MOTS_VERDICT[v.correction.verdictCalcule]}).</p>
+      : <p class="note-calc">Computed automatically by the public rule. No human has changed this verdict.</p>}
+  </div>
+  <aside class="calcul">
+    <h2>How the verdict was computed</h2>
+    <p>Anyone can redo this calculation from the study records.</p>
+    <ol>
+      {v.etapes.map((e, i) => i === v.etapes.length - 1
+        ? <li class="res"><svg class={`vglyph v-${c}`} aria-hidden="true"><use href={`#v-${c}`} /></svg><div><b>{e}</b></div></li>
+        : <li><div>{e}</div></li>)}
+    </ol>
+    <a href="/method/#verdicts">Read the full rule <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
+  </aside>
+</div></div>
+</div>
+
+{D.some((d) => d.v !== null) && (
+<section class="g"><div class="in">
+  <div class="intro"><h2 class="titre">The results side by side</h2><p>Each line is one study. {nature === "rapport" ? `A value below 1 means ${q.sens.baisse}; when the margin crosses 1, the study cannot rule out "no difference".` : `A value below 0 means ${q.sens.baisse}; when the margin crosses 0, the study cannot rule out "no difference".`}</p></div>
+  <figure class="foret" style="margin:0">
+    <div class="foret-fig" id="foret" role="img" aria-label={aria}></div>
+    <figcaption class="bas"><span>The mark is the published {typeEffet}; the line is its margin of uncertainty.</span><span>Figures copied from each paper, never recalculated by us.</span></figcaption>
+  </figure>
+</div></section>
+)}
+
+<section class="bande g"><div class="in">
+  <div class="intro"><h2 class="titre">The {pluriel(fiches.length, "verified study", "verified studies")}</h2><p>Every number and sentence below is copied from the paper; the direction is worked out by a public rule. <b>Margin (95%)</b>: the range where the true value most probably lies.</p></div>
+  <div class="etudes">
+    {fiches.map((f) => {
+      const e = etude(f.etude);
+      const dv = dansVerdict.get(f.etude)!;
+      const ce = f.ce_qui_a_ete_etudie;
+      return (
+        <article class={`etude ${dv.comptePleinement ? "" : "moins"}`}>
+          <div class="e-tete"><div><h3>{e.citation_courte}</h3><div class="e-meta">{MOTS_TYPE[ce.type]} · {ce.population.description} · {nr(ce.lieu)}</div></div>
+            <div class="puces"><span class={`puce q-${f.qualite.globale}`}>{MOTS_QUALITE_TITRE[f.qualite.globale]} quality</span>{f.acces.texte !== "integral" && <span class="puce resume">Abstract only</span>}{f.identite.relue_par_pairs === "non" && <span class="puce resume">Not peer reviewed</span>}</div></div>
+          {f.resultats.filter((r) => r.question === q.id).map((r) => {
+            const s = sensDuResultat(r);
+            const eff = r.effet === "non-rapporte" ? null : r.effet;
+            return (
+              <>
+                <p class="comp">{r.comparaison} · <b>{r.mesure}</b> · {r.portee}{precisionsResultat(r).map((x) => <> · <i>{x}</i></>)}</p>
+                <dl class="chiffres">
+                  <div><dt>{q.groupes?.a ?? "Exposed group"}</dt><dd>{avecUnite(r.groupe_a.valeur, r.groupe_a.unite)}</dd></div>
+                  <div><dt>{q.groupes?.b ?? "Comparison group"}</dt><dd>{avecUnite(r.groupe_b.valeur, r.groupe_b.unite)}</dd></div>
+                  <div><dt>{eff ? eff.type[0].toUpperCase() + eff.type.slice(1) : "Effect"}</dt><dd>{eff ? nr(eff.valeur) : "not published"}</dd></div>
+                  <div><dt>Margin{eff && eff.niveau_marge !== "non-rapporte" ? ` (${eff.niveau_marge})` : ""}</dt><dd>{eff && eff.marge_basse !== "non-rapporte" ? `${eff.marge_basse} to ${eff.marge_haute}` : "not published"}</dd></div>
+                  <div><dt>Significant, per authors</dt><dd>{{ oui: "Yes", non: "No", "non-teste": "Not tested", "non-rapporte": "Not reported" }[r.significatif_selon_auteurs]}</dd></div>
+                </dl>
+                <blockquote>"{r.citation.texte}"{r.citation.traduction && <span class="trad">Translation by the agent: "{r.citation.traduction}"</span>}<footer><span>{r.citation.ou}</span><span class="trouve"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Quote found in the {f.acces.texte === "integral" ? "paper" : "abstract"}</span></footer></blockquote>
+                <div class="sens">Direction worked out by the rule: <b><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[s.sens]}`} /></svg>{mot(s.sens)}</b> ({s.raison})</div>
+              </>
+            );
+          })}
+          {!dv.comptePleinement && <div class="sens">Counts less in the verdict: {dv.raisonsMoins.join(", ")}.</div>}
+          {dv.groupe && <div class="sens">Uses mostly the same matches as {dv.groupe.filter((x) => x !== f.etude).map((x) => etude(x).citation_courte).join(", ")}: together they count as one study.</div>}
+          <div class="e-pied"><span>{MOTS_STATUT_FICHE[f.verification.statut]}</span><a href={lien.etude(t.theme.id, f.etude)}>Open the study record <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a></div>
+        </article>
+      );
+    })}
+    {fiches.length === 0 && <p>No verified study answers this question yet.</p>}
+  </div>
+</div></section>
+
+<section class="g"><div class="in deux">
+  <div>
+    <h2 class="titre">What could change this verdict</h2>
+    <ul class="liste">
+      <li><b>More studies that count fully</b>: the rule needs at least 3, agreeing, in at least 2 different {motContexte(q.contexte, 2)}, for "Solid".</li>
+      {moins.filter((m) => m.raisonsMoins.includes("abstract only")).length > 0 && <li><b>The full text of {moins.filter((m) => m.raisonsMoins.includes("abstract only")).map((m) => etude(m.etude).citation_courte).join(", ")}</b>, if it can be read, would let {moins.filter((m) => m.raisonsMoins.includes("abstract only")).length === 1 ? "it" : "them"} count fully.</li>}
+      <li><b>An error found in a record</b>: every record has a "Report an error" button.</li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="titre">Still in progress</h2>
+    {enCours.length
+      ? <ul class="liste">{enCours.map((e) => <li><i class={e.etat_lecture === "en-lecture" ? "r d" : "r"} aria-hidden="true"></i><b>{e.citation_courte}</b>: {e.etat_lecture === "en-lecture" ? "being read" : "to read, waiting for a contributor"}.</li>)}</ul>
+      : <p>No other study is waiting for this question.</p>}
+    <a class="suite" href="/contribute/#guichet">Lend your agent to read one <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
+  </div>
+</div></section>
+
+<script is:inline define:vars={{ D, axe }}>
+{
+const box = document.getElementById("foret");
+if (box) {
+  const pts = D.filter((d) => d.v !== null);
+  const log = axe.nature === "rapport";
+  const tr = (x) => (log ? Math.log(x) : x);
+  let x0, x1;
+  if (log) { x0 = Math.min(0.5, ...pts.map((d) => d.lo * 0.9)); x1 = Math.max(2, ...pts.map((d) => d.hi * 1.1)); }
+  else { const m = Math.max(...pts.map((d) => Math.max(Math.abs(d.lo), Math.abs(d.hi)))) * 1.3 || 1; x0 = -m; x1 = m; }
+  const ticks = log ? [0.5, 1, 2].concat(x1 > 2.5 ? [4] : []) : [x0, 0, x1].map((t) => Math.round(t * 100) / 100);
+  const ech = (t) => `${t}`;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, narrow = W < 560;
+    const L = narrow ? 110 : 170, R = narrow ? 20 : 210, T = 24, B = 44;
+    const X = (v) => L + ((tr(v) - tr(x0)) / (tr(x1) - tr(x0))) * (W - L - R);
+    const zero = log ? 1 : 0, rowH = (H - T - B) / D.length;
+    let s = `<line x1="${X(zero)}" x2="${X(zero)}" y1="${T - 8}" y2="${H - B + 4}" stroke="var(--ink)" stroke-width="1.5"/><text class="doux" x="${X(zero)}" y="${T - 12}" text-anchor="middle">no difference</text>`;
+    ticks.forEach((t) => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="${H - B + 4}" y2="${H - B + 9}" stroke="var(--doux)"/><text class="doux" x="${X(t)}" y="${H - B + 26}" text-anchor="middle">${ech(t)}</text>`; });
+    s += `<line x1="${L}" x2="${W - R}" y1="${H - B + 4}" y2="${H - B + 4}" stroke="var(--trait)"/>`;
+    s += `<text class="doux" x="${L}" y="${H - 6}">${narrow ? "←" : "← " + axe.gauche}</text><text class="doux" x="${W - R}" y="${H - 6}" text-anchor="end">${narrow ? "→" : axe.droite + " →"}</text>`;
+    D.forEach((d, i) => {
+      const y = T + rowH * (i + 0.5);
+      s += `<text x="0" y="${y + 5}">${d.n}</text>`;
+      if (d.v !== null) {
+        s += `<line x1="${X(d.lo)}" x2="${X(d.hi)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><line x1="${X(d.v)}" x2="${X(d.v)}" y1="${y - 11}" y2="${y + 11}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+        s += narrow ? `<text class="doux" x="0" y="${y + 24}">${d.t}</text>` : `<text x="${W - R + 24}" y="${y + 5}">${d.t}</text>`;
+      } else s += narrow ? `<text class="doux" x="0" y="${y + 24}">${d.t}</text>` : `<text class="doux" x="${W - R + 24}" y="${y + 5}">${d.t}</text>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+  };
+  new ResizeObserver(draw).observe(box);
+}
+}
+</script>
+</Base>

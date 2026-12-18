@@ -1,0 +1,44 @@
+{
+  "$id": "urn:open-sports-evidence:schema:decisions",
+  "title": "decisions",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "point": {
+        "type": "string",
+        "minLength": 3
+      },
+      "choix": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ],
+        "description": "La lecture dont la réponse est retenue"
+      },
+      "raison": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Une phrase, en anglais, publiée sur la fiche"
+      },
+      "par": {
+        "type": "string",
+        "minLength": 2
+      },
+      "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "required": [
+      "point",
+      "choix",
+      "raison",
+      "par",
+      "date"
+    ]
+  }
+}

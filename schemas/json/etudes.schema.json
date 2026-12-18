@@ -1,0 +1,81 @@
+{
+  "$id": "urn:open-sports-evidence:schema:etudes",
+  "title": "etudes",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "court": {
+        "type": "string",
+        "description": "Ex. « Okafor 2021 »"
+      },
+      "citation_courte": {
+        "type": "string",
+        "description": "Ex. « Okafor and Reyes 2021 »"
+      },
+      "titre": {
+        "type": "string"
+      },
+      "doi": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "statut": {
+        "type": "string",
+        "enum": [
+          "retenue",
+          "ecartee",
+          "a-trier"
+        ]
+      },
+      "raison_exclusion": {
+        "type": "string"
+      },
+      "acces": {
+        "type": "string",
+        "enum": [
+          "libre",
+          "payant",
+          "inconnu"
+        ]
+      },
+      "etat_lecture": {
+        "type": "string",
+        "enum": [
+          "a-lire",
+          "en-lecture",
+          "verifiee"
+        ]
+      },
+      "questions": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "article_essai": {
+        "description": "Thème fictif seulement : article inventé, dans le dossier du thème, qui remplace le vrai article pour tester la plateforme",
+        "type": "string",
+        "pattern": "^articles\\/[a-z0-9-]+\\.txt$"
+      }
+    },
+    "required": [
+      "id",
+      "court",
+      "citation_courte",
+      "titre",
+      "doi",
+      "statut",
+      "acces"
+    ]
+  }
+}

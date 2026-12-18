@@ -1,0 +1,156 @@
+{
+  "etude": "okafor-2021",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Okafor, A.",
+      "Reyes, M."
+    ],
+    "annee": 2021,
+    "titre": "Static stretching before running and injury risk: a randomised trial in recreational runners",
+    "revue": "Example Journal of Sport Science",
+    "doi": "10.0000/example.okafor-2021",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "version-auteur",
+    "detail": "Authors' accepted version on their university repository",
+    "url": "https://example.org/sample-papers/okafor-2021.pdf"
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-randomise",
+    "population": {
+      "sexe": "les-deux",
+      "age": "18 to 55",
+      "niveau": "recreational",
+      "description": "410 recreational runners, women (48%) and men"
+    },
+    "sport": "running",
+    "lieu": "Lagos (Nigeria) and Guadalajara (Mexico)",
+    "periode": "March 2019 to February 2020",
+    "effectifs": {
+      "inclus": "410",
+      "analyses": "410",
+      "perdus": "26"
+    }
+  },
+  "resultats": [
+    {
+      "question": "blessures-musculaires",
+      "comparaison": "runners who stretched before running versus runners who did not",
+      "mesure": "runners injured over 6 months",
+      "groupe_a": {
+        "valeur": "21",
+        "unite": "%"
+      },
+      "groupe_b": {
+        "valeur": "23",
+        "unite": "%"
+      },
+      "effet": {
+        "type": "risk ratio",
+        "nature": "rapport",
+        "valeur": "0.92",
+        "marge_basse": "0.70",
+        "marge_haute": "1.21",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "non",
+      "portee": "all runners",
+      "citation": {
+        "texte": "No significant difference in injury incidence was observed between groups.",
+        "ou": "Results, p. 7"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-randomise",
+    "globale": "moyen",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "bon",
+        "justification": "410 runners over 6 months: large enough to detect a moderate effect.",
+        "citation": {
+          "texte": "A sample of 400 was required to detect a 35% relative reduction.",
+          "ou": "Methods, p. 4"
+        }
+      },
+      {
+        "critere": "transparence",
+        "note": "moyen",
+        "justification": "Analysis registered in advance, but data and code not shared.",
+        "citation": {
+          "texte": "Data are available from the corresponding author on reasonable request.",
+          "ou": "Data availability"
+        }
+      },
+      {
+        "critere": "coherence",
+        "note": "moyen",
+        "justification": "One possible inconsistency, currently with the authors (see Anomalies).",
+        "citation": null
+      },
+      {
+        "critere": "tirage-au-sort",
+        "note": "bon",
+        "justification": "Computer-generated sequence, concealed from the coaches.",
+        "citation": {
+          "texte": "Allocation was concealed using sealed opaque envelopes.",
+          "ou": "Methods, p. 3"
+        }
+      },
+      {
+        "critere": "donnees-manquantes",
+        "note": "faible",
+        "justification": "Runners lost to follow-up are not described.",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "faible",
+        "justification": "Injuries reported by the runners themselves, who knew their group.",
+        "citation": {
+          "texte": "Injuries were self-reported via a weekly online questionnaire.",
+          "ou": "Methods, p. 4"
+        }
+      }
+    ]
+  },
+  "anomalies": [
+    {
+      "description": "Possible inconsistency in the number of runners; details kept private until the authors have had 15 days to reply.",
+      "endroits": [
+        "Abstract",
+        "Methods, p. 3"
+      ],
+      "citations": []
+    }
+  ],
+  "donnees_code": {
+    "donnees": "non",
+    "lien_donnees": null,
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "oui"
+  },
+  "financement": {
+    "financement": "None declared",
+    "conflits": "None declared"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "marie-d",
+    "place": "A",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-12-03",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

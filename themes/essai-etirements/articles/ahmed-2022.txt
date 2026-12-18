@@ -1,0 +1,32 @@
+MADE-UP SAMPLE PAPER. This article does not exist. It was written for the Open Sports Evidence sample theme, to test the platform. Every name, number and finding below is invented.
+
+Pre-training stretching and muscle strains in amateur rugby league: a cluster-randomised trial
+
+Ahmed, S., Clarke, J.
+Example Journal of Sport Science, 2022. doi:10.0000/example.ahmed-2022
+
+Abstract
+We tested whether a 10-minute static stretching routine before training reduces muscle strains in amateur rugby league players. Twenty-four clubs were randomised to stretching or usual warm-up. Over one season, the strain rate was 2.9 per 1,000 hours of play with stretching and 3.4 per 1,000 hours without (rate ratio 0.85, 95% CI 0.61 to 1.19). Pre-training stretching did not significantly reduce muscle strains.
+
+1. Introduction
+Muscle strains are the most common time-loss injury in amateur rugby league. Many coaches ask players to stretch before training, but the evidence for this habit comes mostly from small studies in other sports.
+
+2. Methods
+2.1 Design and participants. We ran a cluster-randomised trial in 24 amateur rugby league clubs in northern England during the 2021 season (March to September 2021). Clubs, not players, were randomised. All male players aged 18 to 40 who trained at least once a week were eligible. In total, 612 players were enrolled.
+2.2 Randomisation. Clubs were allocated 1:1 by a computer-generated list held by a statistician who had no contact with the clubs.
+2.3 Intervention. Clubs in the stretching group added a 10-minute static stretching routine (hamstrings, quadriceps, calves and hip flexors, 3 x 30 seconds each) before every training session. Control clubs kept their usual warm-up.
+2.4 Outcome. The main outcome was the number of muscle strains per 1,000 hours of play (training and matches). Club physiotherapists recorded strains using the same form in both groups; they knew which group their club was in.
+2.5 Sample size. We aimed for 600 players to detect a 30% reduction in strain rate.
+2.6 Registration and data. The trial was registered before the first player was enrolled (ISRCTN00000000). Anonymised data and analysis code are available at https://example.org/sample-data/ahmed-2022.
+2.7 Funding. This study was funded by the Example Rugby Foundation. The authors declare no conflict of interest.
+
+3. Results
+3.1 Participants. Of the 612 players enrolled, 571 completed the season and were analysed (41 lost to follow-up: 22 in the stretching group and 19 in the control group).
+3.2 Muscle strains. The strain rate was 2.9 per 1,000 hours in the stretching group and 3.4 per 1,000 hours in the control group (rate ratio 0.85, 95% CI 0.61 to 1.19; p = 0.34). Pre-training stretching did not significantly reduce the rate of muscle strains.
+3.3 Adherence. Clubs in the stretching group completed the routine before 81% of training sessions.
+
+4. Discussion
+In amateur rugby league, a short static stretching routine before training did not clearly reduce muscle strains. The confidence interval is wide: a modest benefit cannot be ruled out. Because physiotherapists were not blinded, their recording may have differed between groups.
+
+5. Limitations
+Only men were included, all from one region. Strains were recorded by club physiotherapists who knew the group allocation.

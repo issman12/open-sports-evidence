@@ -1,0 +1,24 @@
+name: New theme
+description: Propose a question for a new theme.
+title: "New theme: "
+labels: ["theme proposal"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: The question the theme would answer, in plain words. For example "Does stretching before exercise prevent injuries?"
+    validations:
+      required: true
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Why it matters
+      description: Who asks this question (athletes, coaches, physios…), and what is unclear today.
+    validations:
+      required: true
+  - type: textarea
+    id: etudes
+    attributes:
+      label: Studies you know (optional)
+      description: Key studies, reviews, or researchers working on it.

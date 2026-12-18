@@ -1,0 +1,57 @@
+{
+  "etude": "ahmed-2022",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": ["Ahmed, S.", "Clarke, J."],
+    "annee": 2022,
+    "titre": "Pre-training stretching and muscle strains in amateur rugby league: a cluster-randomised trial",
+    "revue": "Example Journal of Sport Science",
+    "doi": "10.0000/example.ahmed-2022",
+    "url": null
+  },
+  "acces": { "texte": "integral", "source": "acces-libre", "url": null },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-randomise",
+    "type_detail": "Cluster-randomised trial: clubs, not players, were randomised",
+    "population": {
+      "sexe": "hommes",
+      "age": "18 to 40",
+      "niveau": "amateur",
+      "description": "Male amateur rugby league players in 24 clubs who trained at least once a week"
+    },
+    "sport": "rugby league",
+    "lieu": "northern England",
+    "periode": "March to September 2021",
+    "effectifs": { "inclus": "612", "analyses": "571", "perdus": "41" }
+  },
+  "resultats": [
+    {
+      "question": "blessures-musculaires",
+      "comparaison": "clubs that added a 10-minute static stretching routine before training versus clubs that kept their usual warm-up",
+      "mesure": "muscle strains per 1,000 hours of play",
+      "groupe_a": { "valeur": "2.9", "unite": "strains per 1,000 hours" },
+      "groupe_b": { "valeur": "3.4", "unite": "strains per 1,000 hours" },
+      "effet": { "type": "rate ratio", "nature": "rapport", "valeur": "0.85", "marge_basse": "0.61", "marge_haute": "1.19", "niveau_marge": "95%" },
+      "significatif_selon_auteurs": "non",
+      "portee": "all players, training and matches",
+      "citation": { "texte": "Pre-training stretching did not significantly reduce the rate of muscle strains.", "ou": "Results, 3.2" }
+    }
+  ],
+  "qualite": {
+    "module": "essai-randomise",
+    "globale": "moyen",
+    "criteres": [
+      { "critere": "taille", "note": "bon", "justification": "571 players analysed, close to the 600 planned to detect a 30% reduction.", "citation": { "texte": "We aimed for 600 players to detect a 30% reduction in strain rate.", "ou": "Methods, 2.5" } },
+      { "critere": "transparence", "note": "bon", "justification": "Registered before enrolment, with data and code shared.", "citation": { "texte": "The trial was registered before the first player was enrolled", "ou": "Methods, 2.6" } },
+      { "critere": "coherence", "note": "bon", "justification": "Numbers add up: 612 enrolled, 41 lost, 571 analysed.", "citation": null },
+      { "critere": "tirage-au-sort", "note": "bon", "justification": "Clubs allocated by a computer-generated list held by an independent statistician.", "citation": { "texte": "Clubs were allocated 1:1 by a computer-generated list held by a statistician who had no contact with the clubs.", "ou": "Methods, 2.2" } },
+      { "critere": "donnees-manquantes", "note": "bon", "justification": "About 7% lost, similar in both groups.", "citation": { "texte": "41 lost to follow-up: 22 in the stretching group and 19 in the control group", "ou": "Results, 3.1" } },
+      { "critere": "mesure", "note": "moyen", "justification": "Same form in both groups, but the physiotherapists knew the group of their club.", "citation": { "texte": "they knew which group their club was in", "ou": "Methods, 2.4" } }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": { "donnees": "oui", "lien_donnees": "https://example.org/sample-data/ahmed-2022", "code": "oui", "lien_code": "https://example.org/sample-data/ahmed-2022", "preenregistrement": "oui" },
+  "financement": { "financement": "Example Rugby Foundation", "conflits": "The authors declare no conflict of interest." },
+  "replication": { "statut": "inconnu", "detail": null },
+  "tracabilite": { "compte": "x", "place": "A", "agent": "x", "modele": "x", "date": "2026-12-11", "version_consignes": "2.0", "version_protocole": "2.0", "version_schema": "1.0" }
+}

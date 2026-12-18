@@ -1,0 +1,14 @@
+# Recherche du thème d'essai (fictif) : chiffres inventés.
+date: 2026-12-01
+bases: [OpenAlex, Europe PMC]
+requetes:
+  - (stretching OR "warm-up") AND (injury OR sprain OR strain) AND (sport OR athletes)
+  - (stretching) AND (sprint OR "sprint time")
+inclusion:
+  - Compares athletes who stretch before exercise with athletes who do not
+  - Reports an injury or sprint outcome
+exclusion:
+  - Review or opinion article
+  - No comparison group
+revues_de_reference: []
+comptes: { trouvees: 312, lues_en_detail: 48 }

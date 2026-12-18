@@ -1,0 +1,24 @@
+{
+  "etude": "hamid-2022",
+  "theme": "essai-etirements",
+  "reponses": [
+    {
+      "point": "qualite.tirage-au-sort",
+      "valeur": "faible",
+      "citation": {
+        "texte": "Teams were allocated to the two programmes before the season.",
+        "ou": "Methods, p. 2"
+      }
+    }
+  ],
+  "tracabilite": {
+    "compte": "marie-d",
+    "place": "C",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-11-29",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

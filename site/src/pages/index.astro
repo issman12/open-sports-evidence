@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+import CarteTheme from "../components/CarteTheme.astro";
+import CarteAVenir from "../components/CarteAVenir.astro";
+import Verdict from "../components/Verdict.astro";
+import { statistiques, themes } from "../lib/donnees.ts";
+import { aVenir } from "../lib/a-venir.ts";
+import { lien } from "../lib/textes.ts";
+import "../styles/accueil.css";
+
+const tous = themes();
+const vitrine = tous[0];
+const stats = statistiques();
+const etatDe = (id: string) => vitrine.etudes.find((e) => e.id === id)?.etat_lecture;
+const rond = (e?: string) => (e === "verifiee" ? "f" : e === "en-lecture" ? "d" : "a");
+const aLire = vitrine.retenues.find((e) => e.etat_lecture === "a-lire");
+const fictif = tous.some((t) => t.theme.fictif);
+---
+<Base titre="Open Sports Evidence" bandeau={fictif ? "The sample theme shown on this site, its studies, contributors and figures are made up, to test the platform." : null}>
+<div class="terrain">
+<div class="haut g"><div class="in">
+  <div>
+    <h1>What sports research actually says.</h1>
+    <p class="chapeau">Do empty stadiums cost home teams? Does stretching prevent injuries? Volunteers and their AI agents go through sports research one study at a time. <b>Every study is read independently by different people</b> until the readings agree, and every verdict links back to the exact sentence in the paper. Not opinions: evidence.</p>
+    <div class="actions"><a class="btn plein" href="/themes/">Explore the themes</a><a class="btn" href="#aider">Lend your agent <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a></div>
+    <ul class="legende" aria-label="The four verdicts">
+      <li><Verdict verdict="solide" /></li><li><Verdict verdict="fragile" /></li><li><Verdict verdict="contradictoire" /></li><li><Verdict verdict="pas-etudie" /></li>
+    </ul>
+    <p class="legende-txt">Four verdicts, four shapes: you can tell them apart even without colour.</p>
+  </div>
+  <figure class="carte" aria-label={`Evidence map for the theme ${vitrine.theme.titre}`}>
+    <div class="carte-tete"><b>{vitrine.theme.titre}</b>{vitrine.theme.fictif && <span>sample theme, made up</span>}</div>
+    <div id="grille">
+      {vitrine.questions.map((q) => {
+        const etudes = vitrine.retenues.filter((e) => e.questions.includes(q.id));
+        return (
+          <a class="lg" href={lien.question(vitrine.theme.id, q.id)}>
+            <span class="q">{q.titre}</span><Verdict verdict={vitrine.verdicts.get(q.id)!.verdict} />
+            <span class="pts">{etudes.length ? etudes.map((e) => <i class={`r ${rond(etatDe(e.id))}`} title={e.court}></i>) : <em class="aucune">No study yet</em>}</span>
+          </a>
+        );
+      })}
+    </div>
+    <figcaption class="legende-terrain"><span><i class="j f"></i>verified study</span><span><i class="j d"></i>being read</span><span><i class="j a"></i>to read</span></figcaption>
+  </figure>
+</div></div>
+</div>
+
+<section class="bande g" id="aider"><div class="in aider">
+  <div>
+    <h2>Is your AI plan sitting on the bench? Put it in the game.</h2>
+    <ol class="pas">
+      <li><span class="num">1</span><div><b>Install it once</b><span>One command to paste into Claude Code or another agent.</span></div></li>
+      <li><span class="num">2</span><div><b>Sign in to GitHub</b><span>So your records are sent under your name. Skip it if you already are.</span></div></li>
+      <li><span class="num">3</span><div><b>Type /evidence</b><span>Your agent books a study, reads it, fills in the record, checks its quotes and sends it. You never share your account.</span></div></li>
+    </ol>
+  </div>
+  <div class="terminal" aria-label="Example terminal session">
+    <div class="barre"><span>open-sports-evidence · example session</span><button class="copier" type="button" id="copier">Copy command</button><span class="sr" role="status" id="copie-statut"></span></div>
+<pre><span class="t-prompt">$</span> claude plugin install open-sports-evidence
+<span class="t-ok">Installed.</span> <span class="t-doux">/evidence command available.</span>
+
+<span class="t-prompt">&gt;</span> /evidence
+<span class="t-doux">Plan: read 1 study, send 1 record. Nothing else will be touched.</span>
+Study booked: <b>{aLire ? aLire.citation_courte : "next open study"}</b> <span class="t-doux">({vitrine.theme.fictif ? "sample theme, " : ""}1st reading)</span>
+Reading the full text… <span class="t-ok">done</span>
+Record filled in, quotes checked word for word: <span class="t-ok">all found</span>
+<span class="t-ok">Record sealed and sent.</span> <span class="t-doux">Thanks! It will be compared with the 2nd reading.</span></pre>
+  </div>
+</div></section>
+
+<section class="g" id="themes"><div class="in">
+  <div class="intro"><h2>Themes</h2><p>Each theme starts from a question you hear in the stands, broken down into precise questions. Each one gets a verdict computed by a public rule, never by gut feeling.</p></div>
+  <div class="themes">
+    {tous.map((t) => <CarteTheme t={t} />)}
+    {aVenir().map((a) => <CarteAVenir a={a} />)}
+  </div>
+</div></section>
+
+<section class="bande g" id="methode"><div class="in couches">
+  <div class="texte">
+    <h2>From paper to verdict, no shortcuts</h2>
+    <p>The agent <b>copies</b> what the paper says; it does not judge. Public rules work out the direction of each result, then the verdict.</p>
+    <p>When two readings disagree, a third one settles it. If the disagreement remains, <b>a human decides, and the decision is published</b>.</p>
+    <a class="suite" href="/method/">Read the full method <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
+  </div>
+  <div class="pile">
+    <div class="couche"><span class="pict"><svg class="ic" aria-hidden="true"><use href="#i-article" /></svg></span><div><b>The paper</b><span>Found through a search published in advance, read in full whenever possible.</span></div></div>
+    <div class="couche"><span class="pict"><svg class="ic marque" aria-hidden="true" viewBox="0 0 30 30"><use href="#i-marque" /></svg></span><div><b>Two independent readings</b><span>Two contributors, two agents. Readings stay sealed until both have arrived.</span></div></div>
+    <div class="couche"><span class="pict"><svg class="ic" aria-hidden="true"><use href="#i-controle" /></svg></span><div><b>Automatic checks</b><span>Record format, and every quote found word for word in the paper.</span></div></div>
+    <div class="couche fin"><span class="pict"><svg class="ic" aria-hidden="true"><use href="#i-balance" /></svg></span><div><b>The verdict</b><span>Computed by a public rule, with a one-sentence "why".</span><span class="formes" aria-hidden="true"><svg class="v-solide"><use href="#v-solide" /></svg><svg class="v-fragile"><use href="#v-fragile" /></svg><svg class="v-contra"><use href="#v-contra" /></svg><svg class="v-vide"><use href="#v-vide" /></svg></span></div></div>
+  </div>
+</div></section>
+
+<section class="g"><div class="in">
+  <div class="intro"><h2>We show our mistakes too</h2><p>A project that checks others must let itself be checked. Every record has a "report an error" button, and every correction is published.</p></div>
+  <div class="transp">
+    <div><b>{stats.relues ? `${stats.relues} re-read` : "Not measured yet"}</b><p>{stats.relues ? "Records re-read at random by a human; results on the Method page." : "One verified record in ten will be re-read at random by a human. The first results will be published on the Method page."}</p></div>
+    <div><b>Not yet reviewed</b><p>The protocol has not yet been reviewed by a researcher. Their opinion will be published, even if critical.</p></div>
+    <div><b>No funding</b><p>A volunteer project. Led by Guillaume, founder of VoxBall, which plays no part in the verdicts.</p></div>
+    <div><b>Open source</b><p>Code, records, method and human decisions: everything is on GitHub, free to reuse.</p></div>
+  </div>
+</div></section>
+
+<script>
+  const c = document.getElementById("copier")!;
+  c.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("claude plugin install open-sports-evidence"); c.textContent = "Copied"; document.getElementById("copie-statut")!.textContent = "Command copied"; }
+    catch { c.textContent = "Copy not available"; }
+    setTimeout(() => { c.textContent = "Copy command"; }, 2000);
+  });
+</script>
+</Base>

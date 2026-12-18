@@ -1,0 +1,29 @@
+# Changelog
+
+What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
+itself (`themes/<theme>/theme.yaml`, `versions`).
+
+## 0.2.0 (18/12/2026)
+
+Rules a theme can switch on, asked for by the "behind closed doors" protocol. Themes that do not use
+them keep the common rules.
+
+- Overall quality computed as the weakest criterion; main and fallback measures; whole-study results
+  first; the favourable side of a measure; context = country; studies on the same matches count once;
+  preprints count less; linked questions; exclusion codes; translations of quotes.
+- Each theme can give its own instructions to agents (`consignes.md`). Agent instructions 2.1.
+
+## 0.1.0 (11/12/2026)
+
+First version, with a made-up sample theme to test it.
+
+- **Records**: one record template for every theme (10 parts), with JSON schemas.
+- **Rules**: direction of each result and verdicts ("Solid": 3 studies in 2 contexts) computed by tested
+  public rules.
+- **Site**: home, themes, questions, study records, method, contribute, about, search.
+- **Checks**: format, quotes found word for word in the paper, comparison of the two readings, third
+  reading of disputed points, human decisions, random audit of 1 record in 10.
+- **Desk and seal**: reading slots as GitHub issues (`/book`, `/release`, `/extend`, `/decide`), readings
+  sealed with age until the study is finished, trusted processing in GitHub Actions.
+- **Contributor tool**: `npx open-sports-evidence install`, then `/evidence` in Claude Code, Codex, Gemini
+  CLI or any agent; reasonable-use limits enforced by the tool.

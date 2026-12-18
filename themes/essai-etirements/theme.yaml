@@ -1,0 +1,23 @@
+# Thème d'essai FICTIF : sert à tester la plateforme. Toutes les études, chiffres et contributeurs sont inventés.
+id: essai-etirements
+titre: Stretching before exercise
+question: Does stretching before exercise prevent injuries, or hurt performance?
+introduction: >-
+  Coaches, physios and amateur athletes all have an opinion on warming up with stretches.
+  Here is what the studies we found actually measured, question by question.
+statut: lecture
+fictif: true
+version_protocole: "2.0"
+date_maj: 2026-12-07
+protocole_relu_par: null
+versions:
+  - version: "1.0"
+    date: 2026-12-07
+    changements: First trial on 12 studies. Not published; it showed what the method was missing.
+  - version: "2.0"
+    date: 2026-12-07
+    changements: Results copied rather than judged; direction and verdicts computed by public rules; quality checklist added.
+trous:
+  - No study compares women and men under the same conditions.
+  - No study looks at athletes over 35.
+  - Contact sports other than rugby are missing.

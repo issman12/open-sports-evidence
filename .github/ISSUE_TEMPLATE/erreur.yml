@@ -1,0 +1,25 @@
+name: Error in a record
+description: Something in a study record is wrong or missing.
+title: "Error in "
+labels: ["error-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The fastest way is the **Report an error** button on the record itself: it fills in this form for you.
+        Issues are public: do not include personal information.
+  - type: input
+    id: fiche
+    attributes:
+      label: Record
+      description: The study, or the address of its page.
+      placeholder: https://…/themes/…/studies/…/
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: What is wrong
+      description: Which part of the record, what it says, and what the paper says. Quote the paper if you can, with the page or section.
+    validations:
+      required: true

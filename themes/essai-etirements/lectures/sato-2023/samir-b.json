@@ -1,0 +1,133 @@
+{
+  "etude": "sato-2023",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Sato,, X."
+    ],
+    "annee": 2023,
+    "titre": "Static stretching and sprint performance in youth football players",
+    "revue": "Example Review of Sport Physiology",
+    "doi": "10.0000/example.sato-2023",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "acces-libre",
+    "url": "https://example.org/sample-papers/sato-2023.pdf"
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-croise",
+    "population": {
+      "sexe": "hommes",
+      "age": "non-rapporte",
+      "niveau": "youth footballers, boys, 15 to 18",
+      "description": "72 youth footballers, boys, 15 to 18"
+    },
+    "sport": "football",
+    "lieu": "non-rapporte",
+    "periode": "non-rapporte",
+    "effectifs": {
+      "inclus": "72",
+      "analyses": "72",
+      "perdus": "0"
+    }
+  },
+  "resultats": [
+    {
+      "question": "sprint",
+      "comparaison": "sprint after static stretching compared with sprint without stretching",
+      "mesure": "20 m sprint time",
+      "groupe_a": {
+        "valeur": "3.21",
+        "unite": "s"
+      },
+      "groupe_b": {
+        "valeur": "3.18",
+        "unite": "s"
+      },
+      "effet": {
+        "type": "mean difference",
+        "nature": "difference",
+        "valeur": "0,03",
+        "marge_basse": "0.01",
+        "marge_haute": "0.05",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "oui",
+      "portee": "all participants",
+      "citation": {
+        "texte": "Static stretching impaired 20-m sprint time (+0.03 s, 95% CI 0.01–0.05).",
+        "ou": "Abstract"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-croise",
+    "globale": "bon",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "bon",
+        "justification": "72 participants, each tested in both conditions (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "moyen",
+        "justification": "Data not shared (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "bon",
+        "justification": "No inconsistency found (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "ordre-au-hasard",
+        "note": "bon",
+        "justification": "Order of conditions randomised (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "delai",
+        "note": "bon",
+        "justification": "48 hours between conditions (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "bon",
+        "justification": "Timing gates, same protocol in both conditions (second reader's wording).",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "non",
+    "lien_donnees": null,
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "non"
+  },
+  "financement": {
+    "financement": "None declared",
+    "conflits": "None declared"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "samir-b",
+    "place": "B",
+    "agent": "Gemini CLI",
+    "modele": "Gemini",
+    "date": "2026-11-24",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

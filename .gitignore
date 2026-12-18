@@ -1,0 +1,7 @@
+.astro/
+.claude/settings.local.json
+.impeccable/config.local.json
+dist/
+node_modules/
+site/src/donnees/places.json
+ose/dist/

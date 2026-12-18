@@ -1,0 +1,75 @@
+/* Styles propres à la page « methode » (repris de maquettes/site-v2/methode.html). */
+html{scroll-behavior:smooth}
+
+
+.tete{padding-block:clamp(36px,6vw,72px) clamp(40px,5vw,64px)}
+.tete .in{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px 64px;align-items:start}
+@media(max-width:1000px){.tete .in{grid-template-columns:minmax(0,1fr)}}
+.tete h1{font:500 clamp(40px,5.6vw,72px)/1.04 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:14ch}
+.tete .chapeau{font-size:clamp(17px,1.5vw,19px);color:var(--doux);margin:20px 0 0;max-width:36em}
+.version{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;padding-top:16px;border-top:1px solid var(--trait);font-size:15px;color:var(--doux)}
+.version b{color:#fff;font-weight:600}
+.version .att{display:inline-flex;align-items:center;gap:8px;color:#f4bf72}
+.resume{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,.04)}
+.resume h2{font:500 21px/1.2 "Source Serif 4 Variable",Georgia,serif;margin:0 0 6px}
+.resume ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.resume li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.5}
+.resume li::before{counter-increment:r;content:counter(r);width:24px;height:24px;border-radius:50%;background:#8be3b4;color:#0d3a2b;display:grid;place-items:center;font-size:12px;font-weight:700}
+
+.corps{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:clamp(40px,6vw,72px)}
+@media(max-width:900px){.corps{grid-template-columns:minmax(0,1fr)}.sommaire{display:none}}
+.sommaire{position:sticky;top:24px;align-self:start;font-size:15px}
+.sommaire b{display:block;font-weight:600;margin-bottom:10px}
+.sommaire ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--trait)}
+.sommaire a{display:block;padding:5px 0 5px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--doux);text-decoration:none}
+.sommaire a:hover{color:var(--ink);border-left-color:var(--vert)}
+
+.bloc{margin-bottom:64px;scroll-margin-top:24px;max-width:860px}
+.bloc h2{font:500 clamp(28px,3vw,38px)/1.12 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.022em;margin:0 0 10px;text-wrap:balance}
+.bloc>p{margin:0 0 16px;max-width:60ch}
+.bloc .aide{color:var(--doux)}
+.bloc ol{padding-left:24px;max-width:60ch}
+.bloc ol li{margin:6px 0;padding-left:4px}
+.bloc h3{font:600 18px/1.3 "Schibsted Grotesk Variable",sans-serif;margin:26px 0 8px}
+
+.parcours{list-style:none;margin:24px 0 0;padding:0;counter-reset:p}
+.parcours li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding-bottom:22px;position:relative}
+.parcours li::before{counter-increment:p;content:counter(p);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:500 19px "Source Serif 4 Variable",Georgia,serif;background:var(--bg);position:relative;z-index:1}
+.parcours li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:1.5px dashed var(--doux)}
+.parcours li:last-child::before{background:#0d3a2b;color:#fff;border-color:#0d3a2b}
+.parcours b{display:block;font-size:18px;margin-top:9px}
+.parcours span{color:var(--doux);font-size:16px}
+
+.colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+@media(max-width:700px){.colonnes{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--trait);border-radius:12px;padding:18px 20px}
+.col.oui{background:var(--vert-pale);border-color:transparent}
+.col h3{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.col ul{margin:0;padding-left:20px}
+.col li{margin:6px 0;font-size:16px}
+
+.scroll{overflow-x:auto}
+table.regle{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+table.regle th{text-align:left;font-size:14px;color:var(--doux);font-weight:600;padding:10px 14px 10px 0;border-bottom:1px solid var(--ink)}
+table.regle td{padding:14px 14px 14px 0;border-bottom:1px solid var(--trait);vertical-align:top}
+table.regle td:first-child{white-space:nowrap;font-weight:600}
+.sens{display:inline-flex;align-items:center;gap:8px}
+.sens svg{width:16px;height:16px;stroke-width:2.6}
+@media(max-width:600px){table.regle thead{display:none}table.regle tr{display:grid;padding:10px 0;border-bottom:1px solid var(--trait)}table.regle td{border:0;padding:3px 0}}
+.encadre{background:var(--bande);border-radius:12px;padding:18px 20px;margin-top:18px;font-size:16px;max-width:62ch}
+.encadre b{font-weight:600}
+
+
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--ink);margin-top:18px}
+.chiffres div{padding:18px 20px 6px 0}
+.chiffres b{display:block;font:500 40px/1 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.02em}
+.chiffres span{display:block;margin-top:8px;color:var(--doux);font-size:15px}
+.note{font-size:14px;color:var(--doux);margin-top:12px}
+
+.limites{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--trait)}
+.limites li{padding:14px 0;border-bottom:1px solid var(--trait)}
+.limites b{font-weight:600}
+.versions{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--trait)}
+.versions li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--trait);font-size:16px}
+.versions li span:first-child{font-weight:600}
+@media(max-width:600px){.versions li{grid-template-columns:minmax(0,1fr)}}

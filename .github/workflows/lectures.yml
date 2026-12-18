@@ -1,0 +1,61 @@
+# Les lectures sous scellé (docs/plateforme/conception.md, point 5.4).
+#
+# À l'ouverture d'une pull request : le robot la contrôle avec le code de la branche principale, sans
+# jamais exécuter le code proposé (« pull_request_target » sans récupérer la pull request : ses fichiers
+# sont lus comme des données, par l'API). Si c'est une lecture en règle, il la fusionne.
+# Puis, et chaque jour : le traitement de confiance ouvre les scellés avec la clé secrète, contrôle,
+# compare, et publie les fiches. Chaque utilisation de la clé est visible dans l'historique des Actions.
+name: Readings
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: ["themes/*/lectures/**"]
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: robot-main
+  cancel-in-progress: false
+
+jobs:
+  readings:
+    name: Sealed readings
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Toujours la branche principale : jamais le code de la pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23"
+          cache: npm
+      - run: npm ci
+
+      - id: recevoir
+        name: Check and merge the reading
+        if: github.event_name == 'pull_request_target'
+        run: node --experimental-strip-types outils/robot.ts recevoir
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get the merged reading
+        if: steps.recevoir.outputs.traitement == 'oui'
+        run: git pull --ff-only origin "${{ github.event.repository.default_branch }}"
+      - name: Trusted process
+        if: github.event_name != 'pull_request_target' || steps.recevoir.outputs.traitement == 'oui'
+        run: node --experimental-strip-types outils/robot.ts traiter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OSE_AGE_SECRET_KEY: ${{ secrets.OSE_AGE_SECRET_KEY }}
+      - name: Save changes
+        run: bash outils/guichet/enregistrer.sh "Readings robot (trusted process)"
+        env:
+          BRANCHE: ${{ github.event.repository.default_branch }}

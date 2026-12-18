@@ -1,0 +1,100 @@
+# Contrôles automatiques (docs/plateforme/conception.md, point 4 ; docs/plateforme/technique.md).
+# Ils tournent à chaque pull request et à chaque envoi sur main. Une pull request ne peut être
+# fusionnée que s'ils sont tous verts (protection de la branche, réglée avec l'étape C5).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Records, rules and site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Actions figées par leur empreinte de commit (et non par une étiquette, qui peut être déplacée).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23"
+          cache: npm
+      - run: npm ci
+
+      - id: themes
+        name: Themes, readings and human decisions follow the templates
+        run: npm run valider
+      - id: schemas
+        name: JSON schemas are up to date
+        if: ${{ !cancelled() }}
+        run: npm run schemas && git diff --exit-code -- schemas/json
+      - id: fiches
+        name: Published records match their readings
+        if: ${{ !cancelled() }}
+        run: npm run fiches -- --verifier
+      - id: tests
+        name: Rules and checks pass their tests
+        if: ${{ !cancelled() }}
+        run: npm test
+      - id: types
+        name: Code type check
+        if: ${{ !cancelled() }}
+        run: npm run check
+      - id: robot
+        name: Robot and command-line tools start with Node
+        if: ${{ !cancelled() }}
+        run: |
+          node --experimental-strip-types outils/robot.ts aide
+          npm run -s tirage -- check
+          npm run -s fiches -- --verifier
+          npm run -s ose -- help > /dev/null
+          npm run -s ose:construire
+          node ose/dist/ose.mjs instructions > /dev/null
+          (cd ose && npm pack --dry-run)
+      - id: site
+        name: Site builds
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - id: liens
+        name: No broken internal link
+        if: ${{ !cancelled() && steps.site.outcome == 'success' }}
+        run: npm run liens
+
+      - name: Summary
+        if: ${{ always() }}
+        env:
+          R_THEMES: ${{ steps.themes.outcome }}
+          R_SCHEMAS: ${{ steps.schemas.outcome }}
+          R_FICHES: ${{ steps.fiches.outcome }}
+          R_TESTS: ${{ steps.tests.outcome }}
+          R_TYPES: ${{ steps.types.outcome }}
+          R_ROBOT: ${{ steps.robot.outcome }}
+          R_SITE: ${{ steps.site.outcome }}
+          R_LIENS: ${{ steps.liens.outcome }}
+        run: |
+          mot() { case "$1" in success) echo "✅ passed";; failure) echo "❌ failed";; skipped) echo "⏭️ skipped";; *) echo "⚪ $1";; esac; }
+          {
+            echo "## Open Sports Evidence checks"
+            echo
+            echo "| Check | Result | If it failed |"
+            echo "|---|---|---|"
+            echo "| Themes, readings and decisions follow the templates | $(mot "$R_THEMES") | The log lists each file and what to fix. |"
+            echo "| JSON schemas are up to date | $(mot "$R_SCHEMAS") | Run \`npm run schemas\` and commit the result. |"
+            echo "| Published records match their readings | $(mot "$R_FICHES") | Run \`npm run fiches\` and commit the result. |"
+            echo "| Rules and checks pass their tests | $(mot "$R_TESTS") | Run \`npm test\` to see which test fails. |"
+            echo "| Code type check | $(mot "$R_TYPES") | Run \`npm run check\`. |"
+            echo "| Robot and tools start with Node | $(mot "$R_ROBOT") | A syntax Node cannot run directly: see the log. |"
+            echo "| Site builds | $(mot "$R_SITE") | Run \`npm run build\`. |"
+            echo "| No broken internal link | $(mot "$R_LIENS") | The log lists each broken link. |"
+          } >> "$GITHUB_STEP_SUMMARY"

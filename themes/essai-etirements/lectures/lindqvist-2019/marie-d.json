@@ -1,0 +1,139 @@
+{
+  "etude": "lindqvist-2019",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Lindqvist, E.",
+      "Berg, P.",
+      "Holm, K."
+    ],
+    "annee": 2019,
+    "titre": "Dynamic warm-up and muscle injuries in amateur football: a cluster-randomised trial",
+    "revue": "Example Journal of Sports Medicine",
+    "doi": "10.0000/example.lindqvist-2019",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "acces-libre",
+    "url": "https://example.org/sample-papers/lindqvist-2019.pdf"
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-randomise",
+    "population": {
+      "sexe": "hommes",
+      "age": "18 to 35",
+      "niveau": "amateur",
+      "description": "1,240 amateur footballers, men"
+    },
+    "sport": "football",
+    "lieu": "Sweden",
+    "periode": "2016-2017 season",
+    "effectifs": {
+      "inclus": "1,240",
+      "analyses": "1,198",
+      "perdus": "42"
+    },
+    "type_detail": "Cluster-randomised by team"
+  },
+  "resultats": [
+    {
+      "question": "blessures-musculaires",
+      "comparaison": "teams that stretched before exercise versus teams that did not",
+      "mesure": "muscle injuries per 1,000 hours of play",
+      "groupe_a": {
+        "valeur": "4.1",
+        "unite": "injuries per 1,000 h"
+      },
+      "groupe_b": {
+        "valeur": "5.3",
+        "unite": "injuries per 1,000 h"
+      },
+      "effet": {
+        "type": "risk ratio",
+        "nature": "rapport",
+        "valeur": "0.77",
+        "marge_basse": "0.61",
+        "marge_haute": "0.97",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "oui",
+      "portee": "all teams studied",
+      "citation": {
+        "texte": "The intervention reduced the rate of muscle injuries (RR 0.77, 95% CI 0.61–0.97).",
+        "ou": "Abstract; Results, p. 5"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-randomise",
+    "globale": "bon",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "bon",
+        "justification": "1,240 players over a full season.",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "bon",
+        "justification": "Data shared in a public repository.",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "bon",
+        "justification": "No inconsistency found.",
+        "citation": null
+      },
+      {
+        "critere": "tirage-au-sort",
+        "note": "bon",
+        "justification": "Teams allocated by computer-generated sequence.",
+        "citation": {
+          "texte": "Teams were randomised using a computer-generated sequence.",
+          "ou": "Methods, p. 3"
+        }
+      },
+      {
+        "critere": "donnees-manquantes",
+        "note": "bon",
+        "justification": "3% of players lost.",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "moyen",
+        "justification": "Injuries recorded by team staff who knew the allocation.",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "oui",
+    "lien_donnees": "https://example.org/data/lindqvist-2019",
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "oui"
+  },
+  "financement": {
+    "financement": "Swedish Football Association (declared)",
+    "conflits": "None declared"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "marie-d",
+    "place": "A",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-11-28",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

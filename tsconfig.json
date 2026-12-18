@@ -1,0 +1,24 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "site/**/*",
+    "schemas/**/*",
+    "outils/**/*",
+    "tests/**/*",
+    "regles/**/*",
+    "ose/src/**/*"
+  ],
+  "exclude": [
+    "dist",
+    "maquettes"
+  ]
+}

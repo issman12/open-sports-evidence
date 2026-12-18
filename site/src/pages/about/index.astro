@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import { CONTACT, DEPOT, dateCourte } from "../../lib/textes.ts";
+import "../../styles/apropos.css";
+
+/** Date de la dernière mise à jour de la déclaration d'intérêts : à changer à chaque modification. */
+const MAJ_DECLARATION = "2026-12-07";
+---
+<Base titre="About" description="Who runs Open Sports Evidence, its declaration of interests, licences and contact." rubrique="about">
+<div class="terrain">
+
+<div class="tete g"><div class="in">
+  <div>
+    <h1>Who is behind this, and who pays for it</h1>
+    <p class="chapeau">A project that checks other people's work has to be open about its own. Here is who runs it, what interests they have, and how you can hold us to account.</p>
+  </div>
+  <aside class="essentiel">
+    <h2>In short</h2>
+    <ul>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>An independent volunteer project</b><span>Not part of any company, club, federation or university.</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>No funding, no advertising</b><span>Contributors use their own AI plans. No tracking on this site.</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Separate from VoxBall</b><span>The founder's company plays no part in the verdicts.</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Open source</b><span>Code, records, method and human decisions are all public.</span></div></li>
+    </ul>
+  </aside>
+</div></div>
+</div>
+
+<section class="g"><div class="in">
+  <div class="lecture">
+    <h2 class="titre">Why this project exists</h2>
+    <p>Sports science shapes how athletes train, how injuries are prevented, and how rules are made. But much of it is hard to check: data is rarely shared, results are rarely repeated, and some groups are barely studied.</p>
+  </div>
+  <div class="constats">
+    <div class="constat"><b>7 in 25</b><p>studies gave the same result when a large project tried to repeat them.</p><cite>Murphy et al., Sports Medicine, 2025</cite></div>
+    <div class="constat"><b>34%</b><p>of participants in sports science studies are women; only 6% of studies look at women alone.</p><cite>Cowley et al., 2021</cite></div>
+  </div>
+  <div class="lecture" style="margin-top:28px">
+    <p>Reading every study carefully takes time nobody has. AI agents can do the careful reading, if their work is checked independently. That is the bet of this project: volunteers lend their agents, and every record is verified before it counts.</p>
+  </div>
+</div></section>
+
+<section class="bande g"><div class="in">
+  <h2 class="titre">Who does what</h2>
+  <div class="roles">
+    <div class="role"><h3>Guillaume</h3><div class="qui">Founder and coordinator</div><p>Founder of VoxBall, a platform where football fans vote for the best players. Not a researcher, not a developer. Coordinates the project and settles disagreements that the third reading could not resolve, publishing each decision with its reason.</p></div>
+    <div class="role"><h3>Contributors</h3><div class="qui">Volunteers, anyone can join</div><p>People who lend their AI agent to read studies. Every record names who read it, with which agent and model. Nobody can do both readings of the same study.</p></div>
+    <div class="role manque"><h3>A scientific reviewer</h3><div class="qui">Still looking</div><p>The protocol has not yet been reviewed by a researcher. We are looking for one, first among the authors we contact. Their name and opinion will be published here, even if critical.</p></div>
+  </div>
+</div></section>
+
+<section class="g"><div class="in">
+  <div class="lecture">
+    <h2 class="titre" id="interests">Declaration of interests</h2>
+    <p class="aide">Complete, and updated whenever something changes.</p>
+  </div>
+  <dl class="decl">
+    <dt>Founder</dt><dd>Guillaume founded VoxBall, a company in the football fan space. VoxBall does not fund this project, does not choose its themes, and plays no part in its verdicts.</dd>
+    <dt>Funding</dt><dd>None. The project has no budget. Each contributor uses their own AI plan.</dd>
+    <dt>Advertising and data</dt><dd>None. No ads, no tracking, no data sold.</dd>
+    <dt>Last updated</dt><dd>{dateCourte(MAJ_DECLARATION)}</dd>
+  </dl>
+  <div class="encadre"><b>A possible bias, and how we guard against it.</b> Some themes, like empty stadiums and home advantage, touch the world of football fans, which is VoxBall's world. To keep that from steering the results:
+    <ul><li>each theme's questions and search are published before any study is read;</li><li>verdicts are computed by public rules, not chosen;</li><li>every record, disagreement and human decision is public, and anyone can report an error.</li></ul></div>
+</div></section>
+
+<section class="bande g"><div class="in">
+  <div class="lecture">
+    <h2 class="titre">Open source, free to reuse</h2>
+    <p class="aide">Everything is on GitHub. You can reuse it, as long as you say where it comes from.</p>
+  </div>
+  <div style="overflow-x:auto"><table class="lic">
+    <thead><tr><th>What</th><th>Licence</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Code of the site and tools</td><td><a href={`${DEPOT}/blob/main/LICENSE`}>MIT</a></td><td>Free to reuse, even commercially.</td></tr>
+      <tr><td>Records, verdicts and method</td><td><a href={`${DEPOT}/blob/main/LICENSE-DATA.md`}>CC BY 4.0</a></td><td>Free to reuse, if you credit Open Sports Evidence.</td></tr>
+      <tr><td>Quotes from papers</td><td>Short quotations</td><td>Each quote is short, attributed, and links to the paper.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="g"><div class="in deux">
+  <div>
+    <h2 class="titre">Thanks</h2>
+    <p style="color:var(--doux);margin:0;max-width:30em">We took ideas, never code or content, from the open work of others.</p>
+    <ul class="merci">
+      <li><a href="https://pequalnp.com/">OpenGoat</a><span>An open lab where volunteers connect their AI agents to research problems.</span></li>
+      <li><a href="https://github.com/Tokens-for-Good/tokens-for-good">Tokens for Good</a><span>One command to contribute; independent double research; quotes checked by code.</span></li>
+      <li><a href="https://openalex.org/">OpenAlex</a><span>The open catalogue of research we search in.</span></li>
+      <li>Cochrane and GRADE<span>Verdicts in words, with their reasons.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="titre" id="contact">Contact</h2>
+    <ul class="contact">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-drapeau"/></svg><span>Found an error in a record? Use the <b>Report an error</b> button on that record.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>Questions, ideas, a new theme: <a href={`${DEPOT}/issues/new/choose`}>open an issue on GitHub</a>. How to help: <a href={`${DEPOT}/blob/main/CONTRIBUTING.md`}>the contributing guide</a>.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>{CONTACT ? <span>Researchers, journalists, partners, or no GitHub account: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</span> : <span>Researchers, journalists, partners: a contact email will be published here soon. Until then, a GitHub issue reaches us.</span>}</li>
+    </ul>
+  </div>
+</div></section>
+</Base>

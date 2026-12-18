@@ -1,0 +1,6 @@
+SAMPLE PAPER (MADE UP, FOR TESTS): Dynamic warm-up and muscle injuries in amateur football: a cluster-randomised trial
+Lindqvist, E., Berg, P., Holm, K.. Example Journal of Sports Medicine, 2019.
+
+Lorem section 1. The intervent-
+ion reduced the rate of muscle injuries (RR 0.77, 95% CI 0.61–0.97). Further text follows here.
+Lorem section 2. Teams were randomised using a computer-generated sequence. Further text follows here.

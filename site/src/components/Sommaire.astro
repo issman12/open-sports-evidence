@@ -1,0 +1,17 @@
+---
+/** Sommaire fixe d'une page longue, qui surligne la section en cours. */
+interface Props { entrees: { id: string; texte: string }[] }
+const { entrees } = Astro.props;
+---
+<nav class="sommaire" aria-label="On this page">
+  <b>On this page</b>
+  <ol>{entrees.map((e) => <li><a href={`#${e.id}`}>{e.texte}</a></li>)}</ol>
+  <slot />
+</nav>
+<script>
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.sommaire a[href^="#"]')];
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) for (const a of liens) a.toggleAttribute("aria-current", a.getAttribute("href") === `#${e.target.id}`);
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  for (const a of liens) { const c = document.querySelector(a.getAttribute("href")!); if (c) obs.observe(c); }
+</script>

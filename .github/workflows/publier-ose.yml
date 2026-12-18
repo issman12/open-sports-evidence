@@ -1,0 +1,44 @@
+# Publie l'outil du contributeur sur npm (paquet open-sports-evidence), à la main ou avec une étiquette ose-v*.
+# Il faut le secret NPM_TOKEN (voir docs/plateforme/mise-en-service.md, « Publier l'outil ose »).
+name: Publish ose
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["ose-v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publier-ose
+
+jobs:
+  publier:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23"
+          cache: npm
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - run: npm test
+      - run: npm run -s ose:construire
+      - name: Publish
+        working-directory: ose
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # La preuve d'origine (provenance) n'est possible que depuis un dépôt public.
+          PROVENANCE: ${{ github.event.repository.private && 'non' || 'oui' }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "open-sports-evidence@$VERSION" version >/dev/null 2>&1; then
+            echo "Version $VERSION is already published: change the version in ose/package.json first."
+            exit 1
+          fi
+          if [ "$PROVENANCE" = "oui" ]; then npm publish --access public --provenance; else npm publish --access public; fi

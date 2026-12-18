@@ -1,0 +1,129 @@
+{
+  "etude": "duarte-2017",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Duarte, R.",
+      "Pires, L.",
+      "Matos, J."
+    ],
+    "annee": 2017,
+    "titre": "Pre-match stretching habits and hamstring injuries in rugby union",
+    "revue": "Example Bulletin of Sports Traumatology",
+    "doi": "10.0000/example.duarte-2017",
+    "url": null
+  },
+  "acces": {
+    "texte": "resume-seulement",
+    "source": "resume-seulement",
+    "detail": "Paywalled; authors contacted on 2 Dec, no reply yet",
+    "url": null
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "observationnelle",
+    "population": {
+      "sexe": "hommes",
+      "age": "non-rapporte",
+      "niveau": "semi-professional",
+      "description": "86 semi-professional rugby players, men"
+    },
+    "sport": "rugby",
+    "lieu": "Portugal",
+    "periode": "2 seasons",
+    "effectifs": {
+      "inclus": "86",
+      "analyses": "non-rapporte",
+      "perdus": "non-rapporte"
+    }
+  },
+  "resultats": [
+    {
+      "question": "blessures-musculaires",
+      "comparaison": "players who stretched before matches versus players who did not",
+      "mesure": "hamstring injuries per season",
+      "groupe_a": {
+        "valeur": "0.12",
+        "unite": "injuries per player per season"
+      },
+      "groupe_b": {
+        "valeur": "0.21",
+        "unite": "injuries per player per season"
+      },
+      "effet": "non-rapporte",
+      "significatif_selon_auteurs": "oui",
+      "portee": "1 club",
+      "citation": {
+        "texte": "Players who stretched before matches had fewer hamstring injuries (p = 0.04).",
+        "ou": "Abstract"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "observationnelle",
+    "globale": "faible",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "faible",
+        "justification": "86 players from a single club.",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "faible",
+        "justification": "No data, no registration mentioned in the abstract.",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "moyen",
+        "justification": "Abstract only: consistency cannot be fully checked.",
+        "citation": null
+      },
+      {
+        "critere": "confusion",
+        "note": "faible",
+        "justification": "No other explanation is said to be taken into account in the abstract.",
+        "citation": null
+      },
+      {
+        "critere": "selection",
+        "note": "moyen",
+        "justification": "One club, all players followed.",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "moyen",
+        "justification": "Injuries recorded by club medical staff.",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "non",
+    "lien_donnees": null,
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "non-rapporte"
+  },
+  "financement": {
+    "financement": "non-rapporte",
+    "conflits": "non-rapporte"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "marie-d",
+    "place": "A",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-12-02",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

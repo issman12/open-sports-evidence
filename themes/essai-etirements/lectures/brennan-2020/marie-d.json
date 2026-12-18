@@ -1,0 +1,133 @@
+{
+  "etude": "brennan-2020",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Brennan, X."
+    ],
+    "annee": 2020,
+    "titre": "Acute static stretching slows 30-m sprint in trained sprinters",
+    "revue": "Example Review of Sport Physiology",
+    "doi": "10.0000/example.brennan-2020",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "acces-libre",
+    "url": "https://example.org/sample-papers/brennan-2020.pdf"
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-croise",
+    "population": {
+      "sexe": "les-deux",
+      "age": "non-rapporte",
+      "niveau": "trained sprinters, women and men",
+      "description": "48 trained sprinters, women and men"
+    },
+    "sport": "athletics",
+    "lieu": "non-rapporte",
+    "periode": "non-rapporte",
+    "effectifs": {
+      "inclus": "48",
+      "analyses": "48",
+      "perdus": "0"
+    }
+  },
+  "resultats": [
+    {
+      "question": "sprint",
+      "comparaison": "sprint after static stretching versus sprint without stretching",
+      "mesure": "30 m sprint time",
+      "groupe_a": {
+        "valeur": "4.38",
+        "unite": "s"
+      },
+      "groupe_b": {
+        "valeur": "4.34",
+        "unite": "s"
+      },
+      "effet": {
+        "type": "mean difference",
+        "nature": "difference",
+        "valeur": "0.04",
+        "marge_basse": "0.02",
+        "marge_haute": "0.06",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "oui",
+      "portee": "all participants",
+      "citation": {
+        "texte": "Sprint time increased by 0.04 s after static stretching (95% CI 0.02–0.06).",
+        "ou": "Results, table 2"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-croise",
+    "globale": "moyen",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "moyen",
+        "justification": "48 participants, each tested in both conditions.",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "moyen",
+        "justification": "Data not shared.",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "bon",
+        "justification": "No inconsistency found.",
+        "citation": null
+      },
+      {
+        "critere": "ordre-au-hasard",
+        "note": "bon",
+        "justification": "Order of conditions randomised.",
+        "citation": null
+      },
+      {
+        "critere": "delai",
+        "note": "moyen",
+        "justification": "48 hours between conditions.",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "bon",
+        "justification": "Timing gates, same protocol in both conditions.",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "non",
+    "lien_donnees": null,
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "non"
+  },
+  "financement": {
+    "financement": "None declared",
+    "conflits": "None declared"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "marie-d",
+    "place": "A",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-11-20",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

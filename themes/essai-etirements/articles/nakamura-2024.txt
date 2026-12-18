@@ -1,0 +1,28 @@
+MADE-UP SAMPLE PAPER. This article does not exist. It was written for the Open Sports Evidence sample theme, to test the platform. Every name, number and finding below is invented.
+
+Stretching routines and muscle injuries in university football: a prospective cohort study
+
+Nakamura, H., Silva, R., Okoye, T.
+Example Journal of Sport Science, 2024. doi:10.0000/example.nakamura-2024
+
+Abstract
+We followed 338 university football players (women and men) over two seasons and compared those who reported stretching before every session with those who did not. Muscle injuries occurred in 18% of regular stretchers and 26% of non-stretchers (adjusted odds ratio 0.71, 95% CI 0.48 to 1.05). The difference was not statistically significant after adjustment.
+
+1. Introduction
+University football players train often and get injured often. Whether stretching before training protects them is still debated.
+
+2. Methods
+2.1 Design. This was a prospective cohort study in 14 university football teams in Japan and Brazil, from April 2021 to March 2023. Players chose their own warm-up; nobody was assigned to stretch.
+2.2 Participants. We included 338 players aged 18 to 25 (151 women and 187 men). 309 players were followed for both seasons and analysed; 29 left their team and were lost to follow-up.
+2.3 Exposure. Each week, players reported whether they had stretched before every training session ("regular stretchers") or not.
+2.4 Outcome. Team doctors recorded every muscle injury that stopped a player from training for at least one day, using the same definition for everyone.
+2.5 Analysis. We adjusted for age, sex, previous injury and training hours. Other differences between players who stretch and those who do not, such as general carefulness, could not be measured.
+2.6 Data. Data are available from the corresponding author on reasonable request. The analysis plan was not registered in advance.
+2.7 Funding. No specific funding was received. One author is a consultant for a sportswear company.
+
+3. Results
+3.1 Muscle injuries. Muscle injuries occurred in 18% of regular stretchers and 26% of non-stretchers (adjusted odds ratio 0.71, 95% CI 0.48 to 1.05). The association was not statistically significant after adjustment.
+3.2 Women and men. The adjusted odds ratio was 0.69 in women and 0.73 in men; the study was not designed to compare them.
+
+4. Discussion
+Players who stretched regularly had somewhat fewer muscle injuries, but the result is uncertain and may reflect other habits of careful players.

@@ -1,0 +1,62 @@
+/* Styles propres à la page « apropos » (repris de maquettes/site-v2/apropos.html). */
+.tete{padding-block:clamp(36px,6vw,80px) clamp(40px,5vw,72px)}
+.tete .in{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px 64px;align-items:center}
+@media(max-width:980px){.tete .in{grid-template-columns:minmax(0,1fr)}}
+.tete h1{font:500 clamp(42px,6vw,78px)/1.03 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:13ch}
+.tete .chapeau{font-size:clamp(17px,1.5vw,20px);color:var(--doux);margin:20px 0 0;max-width:34em}
+.essentiel{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,.04)}
+.essentiel h2{font:500 21px/1.2 "Source Serif 4 Variable",Georgia,serif;margin:0 0 6px}
+.essentiel ul{list-style:none;margin:0;padding:0}
+.essentiel li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.5}
+.essentiel li svg{width:18px;height:18px;color:#8be3b4;margin-top:2px;stroke-width:2.6}
+.essentiel b{font-weight:600;display:block}
+.essentiel span{color:#bcd3c8}
+
+section{padding-block:clamp(48px,7vw,88px)}
+section.bande{background:var(--bande)}
+h2.titre{font:500 clamp(30px,3.6vw,44px)/1.1 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+.lecture{max-width:60ch}
+.lecture p{margin:0 0 14px}
+.lecture p.aide{color:var(--doux)}
+
+.constats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+@media(max-width:760px){.constats{grid-template-columns:minmax(0,1fr)}}
+.constat{border-top:2px solid var(--ink);padding-top:16px}
+.constat b{display:block;font:500 clamp(56px,7vw,88px)/.95 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.03em}
+.constat p{margin:12px 0 6px;font-size:17px;max-width:26em}
+.constat cite{font-style:normal;font-size:14px;color:var(--doux)}
+
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{border:1px solid var(--trait);border-radius:12px;padding:20px 22px;background:var(--carte)}
+.role h3{font:500 22px/1.2 "Source Serif 4 Variable",Georgia,serif;margin:0}
+.role .qui{font-size:14px;color:var(--doux);margin:4px 0 10px}
+.role p{margin:0;font-size:16px}
+.role.manque{border-style:dashed;background:transparent}
+.role.manque .qui{color:var(--fragile)}
+
+dl.decl{display:grid;grid-template-columns:220px minmax(0,1fr);margin:20px 0 0;border-top:1px solid var(--ink)}
+dl.decl dt,dl.decl dd{padding:14px 0;border-bottom:1px solid var(--trait);margin:0}
+dl.decl dt{font-weight:600;padding-right:16px}
+@media(max-width:640px){dl.decl{grid-template-columns:minmax(0,1fr)}dl.decl dt{border-bottom:0;padding-bottom:0}}
+.encadre{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:18px 20px;margin-top:20px;font-size:16px}
+.encadre b{font-weight:600}
+.encadre ul{margin:8px 0 0;padding-left:20px}
+.encadre li{margin:4px 0}
+
+table.lic{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+table.lic th{text-align:left;font-size:13px;color:var(--doux);font-weight:600;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+table.lic td{padding:13px 12px 13px 0;border-bottom:1px solid var(--trait);vertical-align:top}
+table.lic td:first-child{font-weight:600}
+@media(max-width:600px){table.lic thead{display:none}table.lic tr{display:grid;padding:10px 0;border-bottom:1px solid var(--trait)}table.lic td{border:0;padding:2px 0}}
+
+.merci{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--trait)}
+.merci li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--trait);font-size:16px}
+.merci li a{font-weight:600}
+.merci li span{color:var(--doux)}
+@media(max-width:640px){.merci li{grid-template-columns:minmax(0,1fr)}}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px}
+@media(max-width:900px){.deux{grid-template-columns:minmax(0,1fr)}}
+.contact{list-style:none;margin:18px 0 0;padding:0}
+.contact li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:16px}
+.contact svg{width:20px;height:20px;margin-top:2px;color:var(--vert)}

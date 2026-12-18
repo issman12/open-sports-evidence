@@ -1,0 +1,25 @@
+# Questions du thème d'essai (fictif). « sens » : les mots du site pour dire chaque sens d'un résultat.
+- id: sprint
+  titre: Does stretching just before a sprint slow you down?
+  court: Sprint speed
+  mesure: sprint time
+  sens: { baisse: faster, hausse: slower, pas-d-effet: no clear difference, mitige: depends on the group or measure }
+  contexte: sport
+- id: entorses
+  titre: Does stretching before exercise reduce sprains?
+  court: Sprains
+  mesure: sprains per 1,000 hours of play
+  sens: { baisse: fewer sprains, hausse: more sprains, pas-d-effet: no clear difference, mitige: depends on the group or measure }
+  contexte: sport
+- id: blessures-musculaires
+  titre: Does stretching before exercise reduce muscle injuries?
+  court: Muscle injuries
+  mesure: muscle injuries
+  sens: { baisse: fewer injuries, hausse: more injuries, pas-d-effet: no clear difference, mitige: depends on the group or measure }
+  contexte: sport
+- id: femmes
+  titre: Are the effects the same for women?
+  court: Women vs men
+  mesure: any of the measures above, compared between women and men
+  sens: { baisse: smaller effect in women, hausse: larger effect in women, pas-d-effet: no clear difference, mitige: depends on the group or measure }
+  contexte: sport

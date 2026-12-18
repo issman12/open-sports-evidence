@@ -1,0 +1,800 @@
+{
+  "$id": "urn:open-sports-evidence:schema:lecture",
+  "title": "lecture",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "etude": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "theme": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "identite": {
+      "type": "object",
+      "properties": {
+        "auteurs": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "annee": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 5
+        },
+        "revue": {
+          "type": "string",
+          "minLength": 2
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relue_par_pairs": {
+          "description": "Publiée dans une revue à comité de lecture (oui), ou prépublication, document de travail (non)",
+          "type": "string",
+          "enum": [
+            "oui",
+            "non",
+            "non-rapporte"
+          ]
+        }
+      },
+      "required": [
+        "auteurs",
+        "annee",
+        "titre",
+        "revue",
+        "doi",
+        "url"
+      ]
+    },
+    "acces": {
+      "type": "object",
+      "properties": {
+        "texte": {
+          "type": "string",
+          "enum": [
+            "integral",
+            "resume-seulement"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "acces-libre",
+            "version-auteur",
+            "preprint",
+            "copie-des-auteurs",
+            "acces-universitaire",
+            "resume-seulement"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "url": {
+          "default": null,
+          "description": "Adresse légale du texte lu (PDF, page web). Obligatoire pour un texte intégral en accès libre : le contrôle le télécharge pour retrouver les citations.",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "texte",
+        "source"
+      ]
+    },
+    "ce_qui_a_ete_etudie": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "essai-randomise",
+            "essai-croise",
+            "observationnelle",
+            "quasi-experience",
+            "autre"
+          ]
+        },
+        "type_detail": {
+          "type": "string"
+        },
+        "population": {
+          "type": "object",
+          "properties": {
+            "sexe": {
+              "type": "string",
+              "enum": [
+                "hommes",
+                "femmes",
+                "les-deux",
+                "non-rapporte"
+              ]
+            },
+            "age": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "const": "non-rapporte"
+                }
+              ]
+            },
+            "niveau": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "const": "non-rapporte"
+                }
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "sexe",
+            "age",
+            "niveau",
+            "description"
+          ]
+        },
+        "sport": {
+          "type": "string",
+          "minLength": 2
+        },
+        "lieu": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "const": "non-rapporte"
+            }
+          ]
+        },
+        "periode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "const": "non-rapporte"
+            }
+          ]
+        },
+        "effectifs": {
+          "type": "object",
+          "properties": {
+            "inclus": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "const": "non-rapporte"
+                }
+              ]
+            },
+            "analyses": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "const": "non-rapporte"
+                }
+              ]
+            },
+            "perdus": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "const": "non-rapporte"
+                }
+              ]
+            }
+          },
+          "required": [
+            "inclus",
+            "analyses",
+            "perdus"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "population",
+        "sport",
+        "lieu",
+        "periode",
+        "effectifs"
+      ]
+    },
+    "resultats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "comparaison": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Ex. « teams that stretched versus teams that did not »"
+          },
+          "mesure": {
+            "type": "string",
+            "minLength": 3
+          },
+          "groupe_a": {
+            "type": "object",
+            "properties": {
+              "valeur": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "string",
+                    "const": "non-rapporte"
+                  }
+                ]
+              },
+              "unite": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "valeur",
+              "unite"
+            ],
+            "description": "Le groupe exposé (ex. avec étirements)"
+          },
+          "groupe_b": {
+            "type": "object",
+            "properties": {
+              "valeur": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "string",
+                    "const": "non-rapporte"
+                  }
+                ]
+              },
+              "unite": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "valeur",
+              "unite"
+            ],
+            "description": "Le groupe de comparaison"
+          },
+          "effet": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 2,
+                    "description": "Ex. « risk ratio », « mean difference »"
+                  },
+                  "nature": {
+                    "type": "string",
+                    "enum": [
+                      "rapport",
+                      "difference"
+                    ],
+                    "description": "Rapport : pas de différence = 1 ; différence : = 0"
+                  },
+                  "valeur": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "string",
+                        "const": "non-rapporte"
+                      }
+                    ]
+                  },
+                  "marge_basse": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "string",
+                        "const": "non-rapporte"
+                      }
+                    ]
+                  },
+                  "marge_haute": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "string",
+                        "const": "non-rapporte"
+                      }
+                    ]
+                  },
+                  "niveau_marge": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "string",
+                        "const": "non-rapporte"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "nature",
+                  "valeur",
+                  "marge_basse",
+                  "marge_haute",
+                  "niveau_marge"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "non-rapporte"
+              }
+            ]
+          },
+          "significatif_selon_auteurs": {
+            "type": "string",
+            "enum": [
+              "oui",
+              "non",
+              "non-teste",
+              "non-rapporte"
+            ]
+          },
+          "portee": {
+            "type": "string",
+            "minLength": 2
+          },
+          "niveau": {
+            "description": "global : toute l'étude ; sous-groupe : une partie (une compétition, un groupe d'âge…)",
+            "type": "string",
+            "enum": [
+              "global",
+              "sous-groupe"
+            ]
+          },
+          "role_mesure": {
+            "description": "Quand le thème déclare ses mesures (questions.yaml, mesures) : laquelle est recopiée",
+            "type": "string",
+            "enum": [
+              "principale",
+              "repli",
+              "secondaire"
+            ]
+          },
+          "valeur_haute_favorable": {
+            "description": "Une valeur plus grande va-t-elle dans le sens « favorable » défini par la question (questions.yaml, favorable) ?",
+            "type": "string",
+            "enum": [
+              "oui",
+              "non"
+            ]
+          },
+          "citation": {
+            "type": "object",
+            "properties": {
+              "texte": {
+                "type": "string",
+                "minLength": 3,
+                "description": "Texte copié mot pour mot, dans la langue de l'article"
+              },
+              "ou": {
+                "type": "string",
+                "minLength": 2,
+                "description": "Section, page ou tableau (ex. « Results, p. 7 »)"
+              },
+              "traduction": {
+                "description": "Traduction de l'agent (anglais), quand l'article n'est pas en anglais ; jamais contrôlée mot pour mot",
+                "type": "string",
+                "minLength": 3
+              }
+            },
+            "required": [
+              "texte",
+              "ou"
+            ]
+          }
+        },
+        "required": [
+          "question",
+          "comparaison",
+          "mesure",
+          "groupe_a",
+          "groupe_b",
+          "effet",
+          "significatif_selon_auteurs",
+          "portee",
+          "citation"
+        ]
+      }
+    },
+    "qualite": {
+      "type": "object",
+      "properties": {
+        "module": {
+          "type": "string",
+          "description": "Clé du module dans qualite.yaml (ex. « essai-randomise »)"
+        },
+        "criteres": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "critere": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "note": {
+                "type": "string",
+                "enum": [
+                  "bon",
+                  "moyen",
+                  "faible"
+                ]
+              },
+              "justification": {
+                "type": "string",
+                "minLength": 5
+              },
+              "citation": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "texte": {
+                        "type": "string",
+                        "minLength": 3,
+                        "description": "Texte copié mot pour mot, dans la langue de l'article"
+                      },
+                      "ou": {
+                        "type": "string",
+                        "minLength": 2,
+                        "description": "Section, page ou tableau (ex. « Results, p. 7 »)"
+                      },
+                      "traduction": {
+                        "description": "Traduction de l'agent (anglais), quand l'article n'est pas en anglais ; jamais contrôlée mot pour mot",
+                        "type": "string",
+                        "minLength": 3
+                      }
+                    },
+                    "required": [
+                      "texte",
+                      "ou"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "critere",
+              "note",
+              "justification",
+              "citation"
+            ]
+          }
+        },
+        "globale": {
+          "type": "string",
+          "enum": [
+            "bon",
+            "moyen",
+            "faible"
+          ]
+        }
+      },
+      "required": [
+        "module",
+        "criteres"
+      ]
+    },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 5
+          },
+          "endroits": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texte": {
+                  "type": "string",
+                  "minLength": 3,
+                  "description": "Texte copié mot pour mot, dans la langue de l'article"
+                },
+                "ou": {
+                  "type": "string",
+                  "minLength": 2,
+                  "description": "Section, page ou tableau (ex. « Results, p. 7 »)"
+                },
+                "traduction": {
+                  "description": "Traduction de l'agent (anglais), quand l'article n'est pas en anglais ; jamais contrôlée mot pour mot",
+                  "type": "string",
+                  "minLength": 3
+                }
+              },
+              "required": [
+                "texte",
+                "ou"
+              ]
+            }
+          }
+        },
+        "required": [
+          "description",
+          "endroits"
+        ]
+      }
+    },
+    "donnees_code": {
+      "type": "object",
+      "properties": {
+        "donnees": {
+          "type": "string",
+          "enum": [
+            "oui",
+            "non"
+          ],
+          "description": "« oui » seulement si le lien s'ouvre et les fichiers sont visibles ; « sur demande » = non"
+        },
+        "lien_donnees": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "oui",
+            "non"
+          ]
+        },
+        "lien_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preenregistrement": {
+          "type": "string",
+          "enum": [
+            "oui",
+            "non",
+            "non-rapporte"
+          ]
+        }
+      },
+      "required": [
+        "donnees",
+        "lien_donnees",
+        "code",
+        "lien_code",
+        "preenregistrement"
+      ]
+    },
+    "financement": {
+      "type": "object",
+      "properties": {
+        "financement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "const": "non-rapporte"
+            }
+          ]
+        },
+        "conflits": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "const": "non-rapporte"
+            }
+          ]
+        }
+      },
+      "required": [
+        "financement",
+        "conflits"
+      ]
+    },
+    "replication": {
+      "type": "object",
+      "properties": {
+        "statut": {
+          "type": "string",
+          "enum": [
+            "oui",
+            "non",
+            "inconnu"
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "statut",
+        "detail"
+      ]
+    },
+    "specifique": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "tracabilite": {
+      "type": "object",
+      "properties": {
+        "compte": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "place": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 2
+        },
+        "modele": {
+          "type": "string",
+          "minLength": 2
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "version_consignes": {
+          "type": "string"
+        },
+        "version_protocole": {
+          "type": "string"
+        },
+        "version_schema": {
+          "type": "string",
+          "const": "1.0"
+        }
+      },
+      "required": [
+        "compte",
+        "place",
+        "agent",
+        "modele",
+        "date",
+        "version_consignes",
+        "version_protocole",
+        "version_schema"
+      ]
+    }
+  },
+  "required": [
+    "etude",
+    "theme",
+    "identite",
+    "acces",
+    "ce_qui_a_ete_etudie",
+    "resultats",
+    "qualite",
+    "anomalies",
+    "donnees_code",
+    "financement",
+    "replication",
+    "tracabilite"
+  ]
+}

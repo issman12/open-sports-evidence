@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/recherche.css";
+---
+<Base titre="Search" indexer={false} description="Search the themes, questions and study records of Open Sports Evidence.">
+  <div class="terrain"><div class="tete-recherche g"><div class="in">
+    <h1>Search</h1>
+    <form class="champ" role="search" id="f-recherche" action="/search/">
+      <label class="sr" for="q">Search the site</label>
+      <svg class="ic" aria-hidden="true"><use href="#i-loupe" /></svg>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="A study, an author, a question…" />
+    </form>
+    <p class="aide-r">Searches every theme, question and study record. Works without any server: nothing you type leaves your browser.</p>
+  </div></div></div>
+  <section class="g"><div class="in">
+    <p class="compte" id="compte" role="status" aria-live="polite"></p>
+    <ol class="resultats" id="resultats"></ol>
+  </div></section>
+</Base>
+<script>
+  type Res = { url: string; excerpt: string; meta: { title?: string } };
+  const champ = document.getElementById("q") as HTMLInputElement;
+  const liste = document.getElementById("resultats")!;
+  const compte = document.getElementById("compte")!;
+  let pf: any = null;
+  try {
+    const chemin = "/pagefind/pagefind.js";
+    pf = await import(/* @vite-ignore */ chemin);
+    await pf.options({ excerptLength: 24 });
+  } catch {
+    compte.textContent = "Search is only available on the built site (run npm run build, then npm run preview).";
+  }
+  let jeton = 0;
+  async function chercher(q: string) {
+    const ici = ++jeton;
+    history.replaceState(null, "", q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!pf) return;
+    if (!q.trim()) { liste.replaceChildren(); compte.textContent = ""; return; }
+    const r = await pf.debouncedSearch(q, {}, 200);
+    if (r === null || ici !== jeton) return;
+    const donnees: Res[] = await Promise.all(r.results.slice(0, 20).map((x: any) => x.data()));
+    if (ici !== jeton) return;
+    compte.textContent = r.results.length === 0 ? `No result for "${q}".` : `${r.results.length} ${r.results.length === 1 ? "page" : "pages"} found${r.results.length > 20 ? ", showing the first 20" : ""}.`;
+    liste.replaceChildren(...donnees.map((d) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = d.url; a.textContent = (d.meta.title ?? d.url).replace(/ · Open Sports Evidence$/, "");
+      const p = document.createElement("p");
+      p.innerHTML = d.excerpt; // Pagefind renvoie un extrait déjà échappé, avec <mark>
+      const u = document.createElement("span"); u.className = "url"; u.textContent = d.url;
+      li.append(a, u, p);
+      return li;
+    }));
+  }
+  champ.addEventListener("input", () => chercher(champ.value));
+  document.getElementById("f-recherche")!.addEventListener("submit", (e) => { e.preventDefault(); chercher(champ.value); });
+  const depart = new URLSearchParams(location.search).get("q");
+  if (depart) { champ.value = depart; chercher(depart); }
+  champ.focus();
+</script>

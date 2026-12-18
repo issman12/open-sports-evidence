@@ -1,0 +1,28 @@
+{
+  "name": "open-sports-evidence",
+  "version": "0.2.0",
+  "description": "Contributor tool of Open Sports Evidence: your AI agent reads a sports study and sends a checked, sealed record.",
+  "type": "module",
+  "bin": {
+    "ose": "dist/ose.mjs",
+    "open-sports-evidence": "dist/ose.mjs"
+  },
+  "files": [
+    "dist/ose.mjs",
+    "consignes"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/issman12/open-sports-evidence.git",
+    "directory": "ose"
+  },
+  "homepage": "https://github.com/issman12/open-sports-evidence/tree/main/ose#readme",
+  "keywords": ["sports-science", "evidence", "ai-agents", "claude-code", "open-science"]
+}

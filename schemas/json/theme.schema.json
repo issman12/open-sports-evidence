@@ -1,0 +1,136 @@
+{
+  "$id": "urn:open-sports-evidence:schema:theme",
+  "title": "theme",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 3
+    },
+    "question": {
+      "type": "string",
+      "minLength": 10,
+      "description": "La grande question du thème, en anglais simple"
+    },
+    "introduction": {
+      "type": "string",
+      "minLength": 10
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "propose",
+        "preparation",
+        "protocole-publie",
+        "lecture",
+        "publie"
+      ]
+    },
+    "fictif": {
+      "type": "boolean",
+      "description": "true pour un thème d'essai : le site affiche partout « made up »"
+    },
+    "version_protocole": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "date_maj": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "protocole_relu_par": {
+      "description": "Nom du chercheur relecteur, ou null",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "versions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "changements": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "date",
+          "changements"
+        ]
+      }
+    },
+    "trous": {
+      "default": [],
+      "description": "Ce que personne n'a étudié, constaté lors de la recherche",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regles": {
+      "default": {
+        "non_relues": "comptent",
+        "regroupement": "aucun"
+      },
+      "type": "object",
+      "properties": {
+        "non_relues": {
+          "default": "comptent",
+          "description": "comptent-moins : une étude non relue par des pairs ne peut pas faire monter un verdict",
+          "type": "string",
+          "enum": [
+            "comptent",
+            "comptent-moins"
+          ]
+        },
+        "regroupement": {
+          "default": "aucun",
+          "description": "competitions-saisons : les études qui partagent plus de la moitié de leurs couples compétition + saison comptent pour une",
+          "type": "string",
+          "enum": [
+            "aucun",
+            "competitions-saisons"
+          ]
+        }
+      }
+    },
+    "exclusions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^E\\d+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 3
+      }
+    }
+  },
+  "required": [
+    "id",
+    "titre",
+    "question",
+    "introduction",
+    "statut",
+    "fictif",
+    "version_protocole",
+    "date_maj",
+    "protocole_relu_par",
+    "versions"
+  ]
+}

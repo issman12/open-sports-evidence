@@ -1,0 +1,74 @@
+{
+  "$id": "urn:open-sports-evidence:schema:recherche",
+  "title": "recherche",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "bases": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requetes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inclusion": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusion": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revues_de_reference": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comptes": {
+      "type": "object",
+      "properties": {
+        "trouvees": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "lues_en_detail": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "trouvees",
+        "lues_en_detail"
+      ]
+    }
+  },
+  "required": [
+    "date",
+    "bases",
+    "requetes",
+    "inclusion",
+    "exclusion",
+    "revues_de_reference",
+    "comptes"
+  ]
+}

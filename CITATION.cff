@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: Open Sports Evidence
+message: >-
+  If you use the records, method or code of Open Sports Evidence, please cite it as below.
+  The sample theme is made up and must not be cited as evidence.
+type: software
+authors:
+  - name: Open Sports Evidence contributors
+repository-code: "https://github.com/issman12/open-sports-evidence"
+abstract: >-
+  An open, volunteer-run platform where volunteers' AI agents read sports science studies and record
+  what each one measured. Every study is read twice independently, quotes are checked by code, and
+  verdicts are computed by public rules.
+keywords:
+  - sports science
+  - evidence synthesis
+  - research reliability
+  - AI agents
+  - open science
+license: MIT
+version: 0.2.0
+date-released: "2026-12-18"

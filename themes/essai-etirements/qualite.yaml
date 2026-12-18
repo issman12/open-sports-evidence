@@ -1,0 +1,24 @@
+# Outils de qualité du thème d'essai (fictif) : socle commun + module selon le type d'étude.
+socle:
+  - { id: taille, titre: Size, aide: Number of athletes and seasons studied }
+  - { id: transparence, titre: Transparency, aide: Data, code, analysis registered in advance }
+  - { id: coherence, titre: Consistency, aide: No internal contradiction or figures that do not add up }
+modules:
+  essai-randomise:
+    outil: Inspired by RoB 2
+    criteres:
+      - { id: tirage-au-sort, titre: Random allocation, aide: Were groups formed by chance? }
+      - { id: donnees-manquantes, titre: Missing data, aide: Were few participants lost along the way? }
+      - { id: mesure, titre: Measuring the outcome, aide: Is the outcome measured the same way in both groups? }
+  essai-croise:
+    outil: Inspired by RoB 2 for crossover trials
+    criteres:
+      - { id: ordre-au-hasard, titre: Random order, aide: Was the order of conditions decided by chance? }
+      - { id: delai, titre: Wash-out, aide: Was there enough time between the two conditions? }
+      - { id: mesure, titre: Measuring the outcome, aide: Is the outcome measured the same way in both conditions? }
+  observationnelle:
+    outil: Inspired by ROBINS-E
+    criteres:
+      - { id: confusion, titre: Other explanations, aide: Were other explanations taken into account? }
+      - { id: selection, titre: Selection, aide: Were participants chosen in a way that could bias the result? }
+      - { id: mesure, titre: Measuring the outcome, aide: Is the outcome measured the same way for everyone? }

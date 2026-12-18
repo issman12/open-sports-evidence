@@ -1,0 +1,91 @@
+/* Open Sports Evidence : style commun à toutes les pages de la maquette.
+   Règle des formes : carrés = verdicts ; ronds = étapes de lecture ; qualité = étiquette écrite. */
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1214);--ink:light-dark(#111418,#eef1f2);--doux:light-dark(#5b636b,#9aa5ad);--trait:light-dark(#e6e9eb,#262c31);
+--bande:light-dark(#f4f6f6,#151a1d);--carte:light-dark(#ffffff,#13181b);
+--vert:light-dark(#0f6b4c,#4cc493);--vert-pale:light-dark(#e3f1eb,#163329);
+--solide:light-dark(#1d4f7a,#7db4e3);--fragile:light-dark(#9a5b00,#e7a54a);--contra:light-dark(#a1264f,#ef7aa2);--vide:light-dark(#5f676e,#9aa5ad);
+--terrain:#0d3a2b;--terrain-carte:rgba(255,255,255,.04);--terrain-trait:rgba(255,255,255,.16);--terrain-doux:#bcd3c8;--terrain-vert:#8be3b4;
+--terminal:#0f1417;--terminal-ink:#d9e2e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk Variable",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,li,dd,blockquote{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+::selection{background:var(--vert);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px;border-radius:4px}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Lien d'évitement */
+.saut{position:absolute;left:16px;top:-60px;z-index:20;background:#fff;color:#0d3a2b;font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
+.saut:focus{top:12px}
+
+/* Bande vert pelouse (en-tête, haut de page) */
+.terrain{--bg:var(--terrain);--ink:#ffffff;--doux:var(--terrain-doux);--trait:var(--terrain-trait);--carte:#114634;--bande:rgba(255,255,255,.06);--vert:var(--terrain-vert);--solide:#a9d0f2;--fragile:#f4bf72;--contra:#f69bbd;--vide:#bcd3c8;background:var(--terrain);color:#fff}
+.terrain ::selection{background:var(--terrain-vert);color:var(--terrain)}
+.exemple{background:rgba(0,0,0,.18);color:var(--terrain-doux);font-size:14px;padding-block:8px;text-align:center}
+
+/* En-tête identique sur toutes les pages */
+header.site .barre{border-bottom:1px solid var(--trait);padding-block:12px}
+header.site .in{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px/1 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.01em;text-decoration:none;min-height:44px}
+.logo svg{width:30px;height:30px}
+nav.principale{display:flex;gap:0 22px;font-size:16px;flex-wrap:wrap}
+nav.principale a{text-decoration:none;color:var(--doux);display:inline-flex;align-items:center;min-height:44px}
+nav.principale a:hover,nav.principale a[aria-current]{color:var(--ink)}
+nav.principale a[aria-current]{text-decoration:underline;text-decoration-color:var(--vert);text-decoration-thickness:2px;text-underline-offset:8px}
+.droite{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lien-gh{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:var(--doux);text-decoration:none;font-size:15px;min-height:44px;min-width:44px}
+.lien-gh:hover{color:var(--ink)}
+@media(max-width:760px){
+  header.site .in{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  nav.principale{grid-column:1/-1;order:3;gap:0 20px}
+  .droite .btn{display:none}
+  .lien-gh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px "Schibsted Grotesk Variable",sans-serif;text-decoration:none;border-radius:8px;padding:12px 18px;border:1px solid var(--ink);color:var(--ink);background:transparent;min-height:46px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--bande)}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.btn.plein:hover{background:var(--vert);border-color:var(--vert);color:#fff}
+.btn.petit{padding:8px 14px;min-height:44px;font-size:15px}
+.terrain .btn:hover{background:rgba(255,255,255,.08)}
+.terrain .btn.plein{color:var(--terrain)}
+.terrain .btn.plein:hover{background:var(--terrain-vert);border-color:var(--terrain-vert);color:var(--terrain)}
+.suite{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
+
+/* Verdicts : carrés, toujours avec leur mot */
+.vd{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.vd svg{width:16px;height:16px;flex:none}
+.v-solide{color:var(--solide)}.v-fragile{color:var(--fragile)}.v-contra{color:var(--contra)}.v-vide{color:var(--vide)}
+
+/* Étapes de lecture : ronds */
+.r{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none;border:2px dashed var(--vide);vertical-align:-3px}
+.r.f{background:var(--vert);border:2px solid var(--vert)}
+.r.d{background:linear-gradient(90deg,var(--vert) 50%,transparent 50%);border:2px solid var(--vert)}
+
+/* Qualité : étiquette écrite */
+.puce{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.q-bon{color:var(--vert)}.q-moyen{color:var(--fragile)}.q-faible{color:var(--contra)}
+
+/* Fil d'Ariane : cibles assez grandes au doigt */
+.fil-ariane{align-items:center}
+.fil-ariane a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Sommaire fixe : section en cours */
+.sommaire a[aria-current]{color:var(--ink);border-left-color:var(--vert);font-weight:600}
+
+/* Pied de page */
+footer.pied{background:var(--terrain);color:var(--terrain-doux);padding-block:28px 40px;font-size:14px}
+footer.pied a{color:#fff;display:inline-block;padding-block:6px}
+footer.pied .in{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer.pied .merci{flex-basis:100%;order:3}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}

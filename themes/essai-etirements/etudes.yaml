@@ -1,0 +1,131 @@
+# Études du thème d'essai (FICTIF) : toutes inventées. Extrait : 10 retenues, 3 exemples d'études écartées.
+- id: lindqvist-2019
+  court: Lindqvist 2019
+  citation_courte: Lindqvist, Berg and Holm 2019
+  titre: 'Dynamic warm-up and muscle injuries in amateur football: a cluster-randomised trial'
+  doi: 10.0000/example.lindqvist-2019
+  statut: retenue
+  acces: libre
+  questions:
+  - blessures-musculaires
+  etat_lecture: verifiee
+- id: okafor-2021
+  court: Okafor 2021
+  citation_courte: Okafor and Reyes 2021
+  titre: 'Static stretching before running and injury risk: a randomised trial in recreational runners'
+  doi: 10.0000/example.okafor-2021
+  statut: retenue
+  acces: libre
+  questions:
+  - blessures-musculaires
+  etat_lecture: verifiee
+- id: duarte-2017
+  court: Duarte 2017
+  citation_courte: Duarte et al. 2017
+  titre: Pre-match stretching habits and hamstring injuries in rugby union
+  doi: 10.0000/example.duarte-2017
+  statut: retenue
+  acces: payant
+  questions:
+  - blessures-musculaires
+  etat_lecture: verifiee
+- id: hamid-2022
+  court: Hamid 2022
+  citation_courte: Hamid, Novak and Larsen 2022
+  titre: 'Ankle-focused warm-up and sprains in female handball: a randomised trial'
+  doi: 10.0000/example.hamid-2022
+  statut: retenue
+  acces: libre
+  questions:
+  - entorses
+  etat_lecture: verifiee
+- id: brennan-2020
+  court: Brennan 2020
+  citation_courte: Brennan and Clarke 2020
+  titre: Acute static stretching slows 30-m sprint in trained sprinters
+  doi: 10.0000/example.brennan-2020
+  statut: retenue
+  acces: libre
+  questions:
+  - sprint
+  etat_lecture: verifiee
+- id: sato-2023
+  court: Sato 2023
+  citation_courte: Sato, Ito and Mori 2023
+  titre: Static stretching and sprint performance in youth football players
+  doi: 10.0000/example.sato-2023
+  statut: retenue
+  acces: libre
+  questions:
+  - sprint
+  etat_lecture: verifiee
+- id: ferreira-2018
+  court: Ferreira 2018
+  citation_courte: Ferreira and Lopes 2018
+  titre: Stretching protocols and sprint in university athletes
+  doi: 10.0000/example.ferreira-2018
+  statut: retenue
+  acces: payant
+  questions:
+  - sprint
+  etat_lecture: verifiee
+- id: ahmed-2022
+  court: Ahmed 2022
+  citation_courte: Ahmed and Clarke 2022
+  titre: Pre-training stretching and muscle strains in amateur rugby league
+  doi: 10.0000/example.ahmed-2022
+  article_essai: articles/ahmed-2022.txt
+  statut: retenue
+  acces: libre
+  questions:
+  - blessures-musculaires
+  etat_lecture: a-lire
+- id: nakamura-2024
+  court: Nakamura 2024
+  citation_courte: Nakamura et al. 2024
+  titre: Stretching routines and muscle injuries in university football
+  doi: 10.0000/example.nakamura-2024
+  article_essai: articles/nakamura-2024.txt
+  statut: retenue
+  acces: libre
+  questions:
+  - blessures-musculaires
+  etat_lecture: a-lire
+- id: petrov-2020
+  court: Petrov 2020
+  citation_courte: Petrov and Ivanova 2020
+  titre: Warm-up stretching and ankle sprains in volleyball
+  doi: 10.0000/example.petrov-2020
+  article_essai: articles/petrov-2020.txt
+  statut: retenue
+  acces: payant
+  questions:
+  - entorses
+  etat_lecture: a-lire
+- id: gomez-2019
+  court: Gomez 2019
+  citation_courte: Gomez 2019
+  titre: 'Stretching and injuries: a narrative review'
+  doi: 10.0000/example.gomez-2019
+  statut: ecartee
+  acces: libre
+  questions: []
+  raison_exclusion: Review or opinion article
+- id: weber-2021
+  court: Weber 2021
+  citation_courte: Weber and Lang 2021
+  titre: 'Flexibility in elite gymnasts: a descriptive study'
+  doi: 10.0000/example.weber-2021
+  statut: ecartee
+  acces: libre
+  questions: []
+  raison_exclusion: No comparison group
+- id: kim-2020
+  court: Kim 2020
+  citation_courte: Kim et al. 2020
+  titre: Foam rolling and recovery after matches
+  doi: 10.0000/example.kim-2020
+  statut: ecartee
+  acces: payant
+  questions: []
+  raison_exclusion: Does not compare stretching before exercise with no stretching

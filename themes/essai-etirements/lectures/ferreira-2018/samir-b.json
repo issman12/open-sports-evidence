@@ -1,0 +1,133 @@
+{
+  "etude": "ferreira-2018",
+  "theme": "essai-etirements",
+  "identite": {
+    "auteurs": [
+      "Ferreira, X."
+    ],
+    "annee": 2018,
+    "titre": "Stretching protocols and sprint in university athletes",
+    "revue": "Example Review of Sport Physiology",
+    "doi": "10.0000/example.ferreira-2018",
+    "url": null
+  },
+  "acces": {
+    "texte": "integral",
+    "source": "acces-universitaire",
+    "url": null
+  },
+  "ce_qui_a_ete_etudie": {
+    "type": "essai-croise",
+    "population": {
+      "sexe": "hommes",
+      "age": "non-rapporte",
+      "niveau": "university athletes, men",
+      "description": "36 university athletes, men"
+    },
+    "sport": "athletics",
+    "lieu": "non-rapporte",
+    "periode": "non-rapporte",
+    "effectifs": {
+      "inclus": "36",
+      "analyses": "36",
+      "perdus": "0"
+    }
+  },
+  "resultats": [
+    {
+      "question": "sprint",
+      "comparaison": "sprint after static stretching compared with sprint without stretching",
+      "mesure": "30 m sprint time",
+      "groupe_a": {
+        "valeur": "4.61",
+        "unite": "s"
+      },
+      "groupe_b": {
+        "valeur": "4.56",
+        "unite": "s"
+      },
+      "effet": {
+        "type": "mean difference",
+        "nature": "difference",
+        "valeur": "0,05",
+        "marge_basse": "0.01",
+        "marge_haute": "0.09",
+        "niveau_marge": "95%"
+      },
+      "significatif_selon_auteurs": "oui",
+      "portee": "all participants",
+      "citation": {
+        "texte": "Sprint time was 0.05 s slower after static stretching (95% CI 0.01–0.09).",
+        "ou": "Discussion, p. 6"
+      }
+    }
+  ],
+  "qualite": {
+    "module": "essai-croise",
+    "globale": "moyen",
+    "criteres": [
+      {
+        "critere": "taille",
+        "note": "moyen",
+        "justification": "36 participants, each tested in both conditions (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "transparence",
+        "note": "moyen",
+        "justification": "Data not shared (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "coherence",
+        "note": "bon",
+        "justification": "No inconsistency found (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "ordre-au-hasard",
+        "note": "bon",
+        "justification": "Order of conditions randomised (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "delai",
+        "note": "moyen",
+        "justification": "48 hours between conditions (second reader's wording).",
+        "citation": null
+      },
+      {
+        "critere": "mesure",
+        "note": "bon",
+        "justification": "Timing gates, same protocol in both conditions (second reader's wording).",
+        "citation": null
+      }
+    ]
+  },
+  "anomalies": [],
+  "donnees_code": {
+    "donnees": "non",
+    "lien_donnees": null,
+    "code": "non",
+    "lien_code": null,
+    "preenregistrement": "non"
+  },
+  "financement": {
+    "financement": "None declared",
+    "conflits": "None declared"
+  },
+  "replication": {
+    "statut": "non",
+    "detail": null
+  },
+  "tracabilite": {
+    "compte": "samir-b",
+    "place": "B",
+    "agent": "Gemini CLI",
+    "modele": "Gemini",
+    "date": "2026-11-26",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

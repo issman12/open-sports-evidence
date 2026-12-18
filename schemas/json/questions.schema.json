@@ -1,0 +1,143 @@
+{
+  "$id": "urn:open-sports-evidence:schema:questions",
+  "title": "questions",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "minItems": 1,
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "titre": {
+        "type": "string",
+        "minLength": 10
+      },
+      "court": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Étiquette courte (ex. « Sprint speed »)"
+      },
+      "mesure": {
+        "type": "string",
+        "minLength": 2
+      },
+      "sens": {
+        "type": "object",
+        "properties": {
+          "baisse": {
+            "type": "string",
+            "minLength": 2
+          },
+          "hausse": {
+            "type": "string",
+            "minLength": 2
+          },
+          "pas-d-effet": {
+            "type": "string",
+            "minLength": 2
+          },
+          "mitige": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "baisse",
+          "hausse",
+          "pas-d-effet",
+          "mitige"
+        ]
+      },
+      "contexte": {
+        "type": "string",
+        "minLength": 2,
+        "description": "Ce qui compte comme contexte différent pour le verdict (ex. « sport ») ; « pays » : lu dans specifique.competitions[].pays"
+      },
+      "favorable": {
+        "description": "Ce que veut dire « favorable » pour une mesure (ex. « favours the home team ») ; voir valeur_haute_favorable",
+        "type": "string",
+        "minLength": 3
+      },
+      "groupes": {
+        "description": "Ce que sont toujours les groupes A et B",
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "minLength": 3
+          },
+          "b": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "mesures": {
+        "description": "Seule la mesure principale (ou le premier repli disponible) fait le verdict",
+        "type": "object",
+        "properties": {
+          "principale": {
+            "type": "string",
+            "minLength": 3
+          },
+          "repli": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "secondaires": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        },
+        "required": [
+          "principale"
+        ]
+      },
+      "voir_aussi": {
+        "default": [],
+        "description": "Autres questions à lire avec celle-ci (affiché, ne change pas le verdict)",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "raison": {
+              "type": "string",
+              "minLength": 5
+            }
+          },
+          "required": [
+            "question",
+            "raison"
+          ]
+        }
+      }
+    },
+    "required": [
+      "id",
+      "titre",
+      "court",
+      "mesure",
+      "sens",
+      "contexte"
+    ]
+  }
+}

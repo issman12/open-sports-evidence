@@ -1,0 +1,16 @@
+---
+/** Un thème annoncé, encore en préparation. */
+import { DEPOT } from "../lib/textes.ts";
+interface Props { a: { titre: string; sous_titre: string; texte: string; jalons: { texte: string; etat: string }[] } }
+const { a } = Astro.props;
+const rond = { fait: "r f", cours: "r d", "a-faire": "r" } as Record<string, string>;
+---
+<div class="theme prepa">
+  <div class="etiq"><span>In preparation</span></div>
+  <h3>{a.titre}</h3>
+  <p>{a.texte}</p>
+  <ol class="jalons">
+    {a.jalons.map((j) => <li class={j.etat === "fait" ? "fait" : j.etat === "cours" ? "cours" : ""}><i class={rond[j.etat]} aria-hidden="true"></i>{j.texte}</li>)}
+  </ol>
+  <a class="suite" href={DEPOT}>Follow progress on GitHub <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
+</div>

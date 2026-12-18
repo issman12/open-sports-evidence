@@ -1,0 +1,195 @@
+---
+import Base from "../../../../../layouts/Base.astro";
+import Sommaire from "../../../../../components/Sommaire.astro";
+import { themes, type ThemeSite } from "../../../../../lib/donnees.ts";
+import { sensDuResultat } from "../../../../../../../regles/index.ts";
+import { DEPOT, ICONE_SENS, MOTS_ACCES, MOTS_QUALITE_TITRE, MOTS_STATUT_FICHE, MOTS_TYPE, avecUnite, dateCourte, lien, nr, precisionsResultat } from "../../../../../lib/textes.ts";
+import "../../../../../styles/etude.css";
+
+export function getStaticPaths() {
+  return themes().flatMap((t) => t.fiches.map((f) => ({ params: { theme: t.theme.id, etude: f.etude }, props: { t, eid: f.etude } })));
+}
+const { t, eid } = Astro.props as { t: ThemeSite; eid: string };
+const f = t.fiches.find((x) => x.etude === eid)!;
+const e = t.etudes.find((x) => x.id === eid)!;
+const ce = f.ce_qui_a_ete_etudie;
+const v = f.verification;
+const q = (id: string) => t.questions.find((x) => x.id === id)!;
+const principal = f.resultats[0];
+const sensP = principal ? sensDuResultat(principal) : null;
+const motSens = (qid: string, s: string) => (s === "indetermine" ? "undetermined" : q(qid).sens[s as "baisse"]);
+const effetP = principal && principal.effet !== "non-rapporte" ? principal.effet : null;
+const criteres = [...t.qualite.socle.map((c) => ({ ...c, groupe: "Common core" })), ...(t.qualite.modules[f.qualite.module]?.criteres ?? []).map((c) => ({ ...c, groupe: `${t.qualite.modules[f.qualite.module].outil} checklist` }))];
+const noteDe = (id: string) => f.qualite.criteres.find((c) => c.critere === id)!;
+const place = { A: "Reading A", B: "Reading B", C: "Reading C" } as const;
+const nomDuPoint = (point: string) => {
+  const [partie, cle] = point.split(".");
+  if (partie === "qualite") return `quality, ${(criteres.find((c) => c.id === cle)?.titre ?? cle).toLowerCase()}`;
+  if (partie === "effectifs") return `number of people ${({ inclus: "included", analyses: "analysed", perdus: "lost" } as Record<string, string>)[cle] ?? cle}`;
+  return point.replaceAll(".", ", ").replaceAll("-", " ");
+};
+const desaccordsTexte = v.desaccords.map((d) => nomDuPoint(d.point)).join("; ");
+const citer = `Open Sports Evidence (${f.verification.historique.at(-1)!.date.slice(0, 4)}). Record: ${e.citation_courte}, version ${f.version_fiche}, ${dateCourte(f.verification.historique.at(-1)!.date)}. Licence CC BY 4.0.`;
+const titreSignal = encodeURIComponent(`Error in record: ${e.citation_courte}`);
+const sections = [
+  { id: "etudie", texte: "What was studied" }, { id: "resultats", texte: "Results" }, { id: "qualite", texte: "Quality" },
+  { id: "anomalies", texte: "Anomalies" }, { id: "transparence", texte: "Data and funding" }, { id: "historique", texte: "History" }, { id: "citer", texte: "Cite this record" },
+];
+---
+<Base titre={e.citation_courte} rubrique="themes" bandeau={t.theme.fictif ? "Sample theme: this study, its authors and figures are made up, to test the platform." : null}>
+<div class="terrain">
+<div class="tete g"><div class="in">
+  <div>
+    <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a>{principal && <><span aria-hidden="true">/</span><a href={lien.question(t.theme.id, principal.question)}>{q(principal.question).court}</a></>}<span aria-hidden="true">/</span><span>{e.citation_courte}</span></nav>
+    <div class="etiqs">{t.theme.fictif && <span class="etiq fictif">Sample theme, made up</span>}<span class="etiq">Study record</span><span class="etiq">{MOTS_TYPE[ce.type].split(" (")[0]}</span></div>
+    <h1>{f.identite.titre}</h1>
+    <p class="ref"><b>{f.identite.auteurs.join(", ")}</b> · {f.identite.annee} · {f.identite.revue}{f.identite.doi && ` · DOI ${f.identite.doi}`}{f.identite.relue_par_pairs === "non" && " · not peer reviewed (preprint or working paper)"}</p>
+    <div class="actions">
+      {f.identite.doi && <a class="btn plein" href={`https://doi.org/${f.identite.doi}`}>Read the paper <svg class="ic" aria-hidden="true"><use href="#i-externe" /></svg></a>}
+      <button class="btn" type="button" data-signaler><svg class="ic" aria-hidden="true"><use href="#i-drapeau" /></svg>Report an error</button>
+    </div>
+    {principal && (
+      <dl class="cles-tete">
+        <div><dt>{principal.mesure[0].toUpperCase() + principal.mesure.slice(1)}</dt><dd>{avecUnite(principal.groupe_a.valeur, principal.groupe_a.unite)} vs {avecUnite(principal.groupe_b.valeur, principal.groupe_b.unite)}<small>exposed vs comparison group</small></dd></div>
+        <div><dt>{effetP ? effetP.type[0].toUpperCase() + effetP.type.slice(1) : "Effect"}</dt><dd>{effetP ? nr(effetP.valeur) : "not published"}<small>{effetP && effetP.marge_basse !== "non-rapporte" ? `margin ${effetP.marge_basse} to ${effetP.marge_haute}` : "no margin published"}</small></dd></div>
+        <div><dt>Direction, by the rule</dt><dd>{motSens(principal.question, sensP!.sens)}</dd></div>
+        <div><dt>Quality</dt><dd>{MOTS_QUALITE_TITRE[f.qualite.globale]}<small>{f.qualite.globale === "faible" || f.acces.texte !== "integral" ? "counts less in verdicts" : "counts fully in verdicts"}</small></dd></div>
+      </dl>
+    )}
+  </div>
+  <aside class="parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours">How this record was checked</h2>
+    <div class="statut"><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-marque" /></svg><div><b>{MOTS_STATUT_FICHE[v.statut]}</b><span>{v.relue_au_hasard ? "Re-read at random by a human" : "Not reviewed by a human"} · {v.signalement_en_cours ? "error report under review" : "no open error report"}</span></div></div>
+    <ol class="etapes">
+      {v.lectures.filter((l) => l.place !== "C").map((l) => <li><span class="pastille"><svg class="ic"><use href="#i-check" /></svg></span><div><b>{place[l.place]} · {dateCourte(l.date)}</b><span>@{l.compte} · {l.agent} with a {l.modele} model · instructions v{l.version_consignes}</span></div></li>)}
+      <li><span class="pastille"><svg class="ic"><use href="#i-check" /></svg></span><div><b>Automatic checks</b><span>Format valid · {v.controles.citations_trouvees} of {v.controles.citations_total} quotes found word for word</span></div></li>
+      {v.desaccords.length > 0 && <li><span class="pastille alerte"><svg class="ic"><use href="#i-alerte" /></svg></span><div><b>Disagreement on {v.desaccords.length} of {v.points_compares} points</b><span>{desaccordsTexte}</span></div></li>}
+      {v.lectures.filter((l) => l.place === "C").map((l) => <li><span class="pastille"><svg class="ic"><use href="#i-check" /></svg></span><div><b>Reading C · {dateCourte(l.date)}</b><span>@{l.compte} · only the disputed points</span></div></li>)}
+      {v.statut === "tranchee-humain" && <li><span class="pastille"><svg class="ic"><use href="#i-check" /></svg></span><div><b>Human decision</b><span>{v.desaccords.map((d) => d.reglement).join("; ")}</span></div></li>}
+    </ol>
+  </aside>
+</div></div>
+</div>
+
+<div class="g"><div class="in corps">
+  <Sommaire entrees={sections}><button class="btn signaler" type="button" data-signaler><svg class="ic" aria-hidden="true"><use href="#i-drapeau" /></svg>Report an error</button></Sommaire>
+  <div>
+    <section class="bloc" id="etudie">
+      <h2>What was studied</h2>
+      <p class="aide">Copied from the paper.</p>
+      <dl class="cles">
+        <dt>Design</dt><dd>{MOTS_TYPE[ce.type]}{ce.type_detail && ` · ${ce.type_detail}`}</dd>
+        <dt>Who</dt><dd>{ce.population.description}{ce.population.age !== "non-rapporte" && ` · aged ${ce.population.age}`}</dd>
+        <dt>Sport</dt><dd>{ce.sport}</dd>
+        <dt>Where and when</dt><dd>{nr(ce.lieu)} · {nr(ce.periode)}</dd>
+        <dt>Numbers</dt><dd>{nr(ce.effectifs.inclus)} included · {nr(ce.effectifs.analyses)} analysed · {nr(ce.effectifs.perdus)} lost</dd>
+        <dt>How we read it</dt><dd>{MOTS_ACCES[f.acces.source]}{f.acces.detail && ` · ${f.acces.detail}`}</dd>
+      </dl>
+    </section>
+
+    <section class="bloc" id="resultats">
+      <h2>Results, copied from the paper</h2>
+      <p class="aide">The agent copies the figures; it does not interpret them. The direction is then worked out by a public rule.</p>
+      {f.resultats.map((r) => {
+        const s = sensDuResultat(r);
+        const eff = r.effet === "non-rapporte" ? null : r.effet;
+        return (
+          <div class="resultat">
+            <p class="comp">{r.comparaison} · <b>{r.mesure}</b> · {r.portee}{precisionsResultat(r).map((x) => <> · <i>{x}</i></>)}</p>
+            <dl class="chiffres">
+              <div><dt>{q(r.question).groupes?.a ?? "Exposed group"}</dt><dd>{avecUnite(r.groupe_a.valeur, r.groupe_a.unite)}</dd></div>
+              <div><dt>{q(r.question).groupes?.b ?? "Comparison group"}</dt><dd>{avecUnite(r.groupe_b.valeur, r.groupe_b.unite)}</dd></div>
+              <div><dt>{eff ? eff.type[0].toUpperCase() + eff.type.slice(1) : "Effect"}</dt><dd>{eff ? nr(eff.valeur) : "not published"}</dd></div>
+              <div><dt>Margin</dt><dd>{eff && eff.marge_basse !== "non-rapporte" ? `${eff.marge_basse} to ${eff.marge_haute}` : "not published"}</dd></div>
+              <div><dt>Significant, per authors</dt><dd>{{ oui: "Yes", non: "No", "non-teste": "Not tested", "non-rapporte": "Not reported" }[r.significatif_selon_auteurs]}</dd></div>
+            </dl>
+            <blockquote>"{r.citation.texte}"{r.citation.traduction && <span class="trad">Translation by the agent: "{r.citation.traduction}"</span>}<footer><span>{r.citation.ou}</span><span class="trouve"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Quote found in the {f.acces.texte === "integral" ? "paper" : "abstract"}</span></footer></blockquote>
+            <div class="sens">Direction worked out by the rule: <b><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[s.sens]}`} /></svg>{motSens(r.question, s.sens)}</b> · used in the question <a href={lien.question(t.theme.id, r.question)}>{q(r.question).titre}</a></div>
+            {s.anomalie && <p class="aide">Possible anomaly sent to a human: {s.anomalie}</p>}
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="bloc" id="qualite">
+      <h2>Quality of the study</h2>
+      <p class="aide">A common core for every study, plus a checklist for this type of study. Each rating has its reason, and the sentence it rests on when there is one.</p>
+      <div class="qualite-tete"><span class={`puce grande q-${f.qualite.globale}`}>Overall: {MOTS_QUALITE_TITRE[f.qualite.globale].toLowerCase()}</span><span style="color:var(--doux);font-size:15px">{f.qualite.globale === "faible" ? "Counts less in verdicts" : "Counts fully in verdicts, if read in full"}</span></div>
+      {["Common core", criteres.at(-1)?.groupe].filter((g, i, a) => g && a.indexOf(g) === i).map((g) => (
+        <>
+          <div class="groupe">{g}</div>
+          {criteres.filter((c) => c.groupe === g).map((c) => {
+            const n = noteDe(c.id);
+            return <div class="critere"><b>{c.titre}</b><p>{n.justification}{n.citation && <q>{n.citation.texte}</q>}</p><span class={`note puce q-${n.note}`}>{MOTS_QUALITE_TITRE[n.note]}</span></div>;
+          })}
+        </>
+      ))}
+    </section>
+
+    <section class="bloc" id="anomalies">
+      <h2>Anomalies found in the paper</h2>
+      <p class="aide">We always write to the authors first, wait 15 days, then publish the anomaly with their reply, word for word.</p>
+      {f.suivi_anomalies.length === 0 && f.anomalies.length === 0 && <p>None found.</p>}
+      {f.suivi_anomalies.map((s, i) => (
+        <div class="anomalie">
+          <h3>{s.publiee ? f.anomalies[i]?.description : "1 possible anomaly is with the authors"}</h3>
+          <div class="ou">{s.publiee ? f.anomalies[i]?.endroits.join(" · ") : "Its details stay private until the authors have had 15 days to reply."}</div>
+          <ul class="fil-echange">
+            <li><span>{dateCourte(s.repere_le)}</span><span>Spotted during the readings.</span></li>
+            {s.auteurs_contactes_le && <li><span>{dateCourte(s.auteurs_contactes_le)}</span><span>Authors contacted by email with the details.</span></li>}
+            {s.reponse_des_auteurs && <li><span>Reply</span><span><q>{s.reponse_des_auteurs}</q></span></li>}
+            {s.publication_prevue_le && !s.publiee && <li><span>{dateCourte(s.publication_prevue_le)}</span><span>To be published here with the authors' reply, word for word, or a note that they did not reply.</span></li>}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="bloc" id="transparence">
+      <h2>Data, funding and replication</h2>
+      <dl class="cles">
+        <dt>Data</dt><dd>{f.donnees_code.donnees === "oui" ? <a href={f.donnees_code.lien_donnees!}>Shared</a> : 'Not shared. "Available on request" counts as not shared.'}</dd>
+        <dt>Code</dt><dd>{f.donnees_code.code === "oui" ? <a href={f.donnees_code.lien_code!}>Shared</a> : "Not shared"}</dd>
+        <dt>Pre-registration</dt><dd>{{ oui: "Yes", non: "No", "non-rapporte": "Not reported" }[f.donnees_code.preenregistrement]}</dd>
+        <dt>Funding</dt><dd>{nr(f.financement.financement)}</dd>
+        <dt>Conflicts of interest</dt><dd>{nr(f.financement.conflits)}</dd>
+        <dt>Replication</dt><dd>{f.replication.statut === "oui" ? f.replication.detail : "Not repeated or recalculated so far"}</dd>
+      </dl>
+    </section>
+
+    <section class="bloc" id="historique">
+      <h2>History of this record</h2>
+      <ul class="historique">{v.historique.map((h) => <li><span>{dateCourte(h.date)}</span><span>{h.texte}</span></li>)}</ul>
+      <div class="liens"><a href={`${DEPOT}/tree/main/themes/${t.theme.id}/lectures/${eid}`}>Raw readings</a><a href={`${DEPOT}/blob/main/themes/${t.theme.id}/fiches/${eid}.json`}>Download this record (JSON)</a></div>
+    </section>
+
+    <section class="bloc" id="citer">
+      <h2>Cite this record</h2>
+      <pre class="citer">{citer}</pre>
+    </section>
+  </div>
+</div></div>
+
+<dialog id="signal" aria-labelledby="t-signal"><form class="dlg" method="dialog" id="form-signal">
+  <h2 id="t-signal">Report an error</h2>
+  <p>Your report will be public on GitHub, so anyone can follow how it is handled. The record will show "error report under review" until it is settled.</p>
+  <label for="s-partie">Which part of the record?</label>
+  <select id="s-partie"><option>Results</option><option>Quality</option><option>What was studied</option><option>Anomalies</option><option>Other</option></select>
+  <label for="s-quoi">What is wrong, and what does the paper say?</label>
+  <textarea id="s-quoi" rows="4" placeholder="For example: the share injured without stretching is 24%, not 23% (table 2)."></textarea>
+  <div class="msg" id="s-msg" role="status" hidden></div>
+  <div class="boutons"><button class="btn" value="annuler" type="submit" formnovalidate>Cancel</button><button class="btn plein" type="button" id="s-envoyer" data-depot={DEPOT} data-titre={titreSignal} data-fiche={`${t.theme.id}/${eid}`}>Continue on GitHub</button></div>
+  <p style="margin:14px 0 0;font-size:14px">No GitHub account? See <a href="/about/#contact">how to reach us</a>.</p>
+</form></dialog>
+<script>
+  const d = document.getElementById("signal") as HTMLDialogElement;
+  for (const b of document.querySelectorAll("[data-signaler]")) b.addEventListener("click", () => { document.getElementById("s-msg")!.hidden = true; d.showModal(); });
+  const env = document.getElementById("s-envoyer")!;
+  env.addEventListener("click", () => {
+    const m = document.getElementById("s-msg")!, t = document.getElementById("s-quoi") as HTMLTextAreaElement, p = document.getElementById("s-partie") as HTMLSelectElement;
+    m.hidden = false;
+    if (!t.value.trim()) { m.textContent = "Please describe what is wrong before continuing."; t.focus(); return; }
+    const corps = encodeURIComponent(`Record: ${env.dataset.fiche}\nPart: ${p.value}\n\n${t.value.trim()}`);
+    location.href = `${env.dataset.depot}/issues/new?title=${env.dataset.titre}&labels=error-report&body=${corps}`;
+  });
+</script>
+</Base>

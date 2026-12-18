@@ -1,0 +1,143 @@
+{
+  "$id": "urn:open-sports-evidence:schema:qualite",
+  "title": "qualite",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "socle": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "aide": {
+            "type": "string"
+          },
+          "niveaux": {
+            "type": "object",
+            "properties": {
+              "bon": {
+                "type": "string",
+                "minLength": 3
+              },
+              "moyen": {
+                "type": "string",
+                "minLength": 3
+              },
+              "faible": {
+                "type": "string",
+                "minLength": 3
+              }
+            },
+            "required": [
+              "bon",
+              "moyen",
+              "faible"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "titre",
+          "aide"
+        ]
+      }
+    },
+    "modules": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "outil": {
+            "type": "string"
+          },
+          "criteres": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "titre": {
+                  "type": "string"
+                },
+                "aide": {
+                  "type": "string"
+                },
+                "niveaux": {
+                  "type": "object",
+                  "properties": {
+                    "bon": {
+                      "type": "string",
+                      "minLength": 3
+                    },
+                    "moyen": {
+                      "type": "string",
+                      "minLength": 3
+                    },
+                    "faible": {
+                      "type": "string",
+                      "minLength": 3
+                    }
+                  },
+                  "required": [
+                    "bon",
+                    "moyen",
+                    "faible"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "titre",
+                "aide"
+              ]
+            }
+          }
+        },
+        "required": [
+          "outil",
+          "criteres"
+        ]
+      }
+    },
+    "globale": {
+      "description": "plus-basse : la note globale est la plus basse des critères, sauf ceux exclus",
+      "type": "object",
+      "properties": {
+        "regle": {
+          "type": "string",
+          "const": "plus-basse"
+        },
+        "exclus": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      },
+      "required": [
+        "regle"
+      ]
+    }
+  },
+  "required": [
+    "socle",
+    "modules"
+  ]
+}

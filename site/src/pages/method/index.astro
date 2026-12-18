@@ -1,0 +1,167 @@
+---
+import Base from "../../layouts/Base.astro";
+import Sommaire from "../../components/Sommaire.astro";
+import { statistiques, themes } from "../../lib/donnees.ts";
+import { DEPOT, dateCourte } from "../../lib/textes.ts";
+import { SEUIL_CONTEXTES, SEUIL_ETUDES } from "../../../../regles/index.ts";
+import "../../styles/methode.css";
+
+/** Versions de la méthode commune à tous les thèmes (la plus récente d'abord). */
+const METHODE = {
+  version: "2.0",
+  versions: [
+    { version: "2.0", date: "2026-12-07", texte: "Results copied rather than judged; direction and verdicts computed by public rules; quality checklist added." },
+    { version: "1.0", date: "2026-12-07", texte: "First trial on 12 studies. Not published: it showed what the method was missing." },
+  ],
+};
+const s = statistiques();
+const fictif = themes().every((t) => t.theme.fictif);
+const sections = [{ id: "parcours", texte: "From paper to verdict" }, { id: "agent", texte: "What the agent does" }, { id: "sens", texte: "Direction of a result" }, { id: "verdicts", texte: "Verdicts" }, { id: "qualite", texte: "Study quality" }, { id: "recherche", texte: "Finding the studies" }, { id: "erreurs", texte: "Measured error rate" }, { id: "anomalies", texte: "Anomalies in papers" }, { id: "limites", texte: "Our limits" }, { id: "versions", texte: "Protocol versions" }];
+---
+<Base titre="Method" description="How Open Sports Evidence reads studies and computes verdicts, and where it can be wrong." rubrique="method">
+<div class="terrain">
+
+<div class="tete g"><div class="in">
+  <div>
+    <h1>How we work, and where we can be wrong</h1>
+    <p class="chapeau">Every rule on this page is public and written down before any study is read, so that anyone can check our work, redo it, and tell us when we got something wrong.</p>
+    <div class="version"><span>Protocol <b>version {METHODE.version}</b></span><span>Last change <b>{dateCourte(METHODE.versions[0].date)}</b></span><span class="att"><svg class="ic" aria-hidden="true"><use href="#i-alerte"/></svg>Not yet reviewed by a researcher</span></div>
+  </div>
+  <aside class="resume">
+    <h2>The method in 30 seconds</h2>
+    <ol>
+      <li>Each theme's questions and search are published before reading starts.</li>
+      <li>Each study is read by two different people, each with their own AI agent, who cannot see each other's work.</li>
+      <li>The agent copies what the paper says. It never judges.</li>
+      <li>Public rules turn the records into verdicts. Humans settle what the rules cannot.</li>
+    </ol>
+  </aside>
+</div></div>
+</div>
+
+<div class="g"><div class="in corps">
+  <Sommaire entrees={sections} />
+
+  <div>
+    <section class="bloc" id="parcours">
+      <h2>From paper to verdict, in seven steps</h2>
+      <ol class="parcours">
+        <li><div><b>A protocol, written first</b><span>For each theme: the questions, the rules for including or excluding a study, and the quality checklist. Published before any study is read.</span></div></li>
+        <li><div><b>A systematic search</b><span>In OpenAlex and Europe PMC, plus the references of existing reviews. Every excluded study gets a published reason.</span></div></li>
+        <li><div><b>Two independent readings</b><span>Two different contributors, ideally with different AI models, fill in the same record without seeing each other's work.</span></div></li>
+        <li><div><b>Automatic checks</b><span>The record must follow the format, and every quote must be found word for word in the paper. A record that fails is rejected.</span></div></li>
+        <li><div><b>Disagreements settled</b><span>A third reading covers only the points in disagreement. If it persists, a human decides, and the decision is published with its reason.</span></div></li>
+        <li><div><b>A verdict computed by a rule</b><span>Public rules work out the direction of each result, then the verdict for each question, with a one-sentence "why".</span></div></li>
+        <li><div><b>Published, and open to correction</b><span>Every record has a "Report an error" button, a full history, and the raw readings it was built from.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="bloc" id="agent">
+      <h2>What the agent does, and what it never does</h2>
+      <p class="aide">Language models are good at reading carefully and copying exactly. They are less reliable at judging. So we only ask them to copy.</p>
+      <div class="colonnes">
+        <div class="col oui"><h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>The agent copies</h3><ul><li>What was compared, and what was measured</li><li>The published figures on both sides, and the margin of uncertainty</li><li>Whether the authors call the result significant</li><li>The exact sentence, and where it is in the paper</li></ul></div>
+        <div class="col"><h3><svg class="ic" aria-hidden="true"><use href="#i-non"/></svg>The agent never</h3><ul><li>Decides whether a result goes up or down</li><li>Computes a figure the authors did not publish</li><li>Fills a gap from memory or from another study</li><li>Gives a verdict</li></ul></div>
+      </div>
+    </section>
+
+    <section class="bloc" id="sens">
+      <h2>The direction of a result</h2>
+      <p class="aide">Worked out by a rule from the copied figures, never chosen by the agent.</p>
+      <div class="scroll"><table class="regle">
+        <thead><tr><th>Direction</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sens"><svg class="ic" aria-hidden="true"><use href="#s-bas"/></svg>Decrease</span></td><td>The authors call it significant, and the whole margin of uncertainty is on the "less" side.</td></tr>
+          <tr><td><span class="sens"><svg class="ic" aria-hidden="true"><use href="#s-haut"/></svg>Increase</span></td><td>The authors call it significant, and the whole margin is on the "more" side.</td></tr>
+          <tr><td><span class="sens"><svg class="ic" aria-hidden="true"><use href="#s-egal"/></svg>No clear effect</span></td><td>Not significant, or the margin includes "no difference".</td></tr>
+          <tr><td><span class="sens"><svg class="ic" aria-hidden="true"><use href="#s-mixte"/></svg>Mixed</span></td><td>The study reports different directions depending on the group, league or measure.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="bloc" id="verdicts">
+      <h2>How a verdict is computed</h2>
+      <p class="aide">Inspired by GRADE, the international standard for rating the certainty of evidence. No average effect is computed in this version.</p>
+      <div class="scroll"><table class="regle">
+        <thead><tr><th>Verdict</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><span class="vd v-solide"><svg aria-hidden="true"><use href="#v-solide"/></svg>Solid</span></td><td>At least {SEUIL_ETUDES} studies that count fully point the same way, in at least {SEUIL_CONTEXTES} contexts (league, sport, population).</td></tr>
+          <tr><td><span class="vd v-fragile"><svg aria-hidden="true"><use href="#v-fragile"/></svg>Weak</span></td><td>The studies point the same way, but they are too few, or all in a single context.</td></tr>
+          <tr><td><span class="vd v-contra"><svg aria-hidden="true"><use href="#v-contra"/></svg>Conflicting</span></td><td>Studies that count fully point in different directions.</td></tr>
+          <tr><td><span class="vd v-vide"><svg aria-hidden="true"><use href="#v-vide"/></svg>Not studied</span></td><td>No study, or only studies that count less.</td></tr>
+        </tbody></table></div>
+      <div class="encadre"><b>Which studies count fully?</b> Studies rated good or moderate quality, read in full text. Low-quality studies and records made from the abstract only are shown, but count less. A human can correct a verdict; the correction is shown next to it, with its reason.</div>
+      <h3>Rules a theme can add</h3>
+      <p>Each theme's protocol can switch on stricter rules. The page of each theme says which ones it uses.</p>
+      <ul>
+        <li><b>Overall quality computed</b>: the weakest of the criteria (some, like transparency, can be left out), rather than an overall rating given by the reader.</li>
+        <li><b>Main measure</b>: only the main measure of a question, or a declared fallback when the paper does not publish it, makes the verdict. Secondary measures are shown.</li>
+        <li><b>Whole-study result first</b>: when a study publishes a result for all its data, its subgroups are shown but do not make it "mixed".</li>
+        <li><b>Favourable side</b>: figures are always copied as published; the rule reads them the right way round.</li>
+        <li><b>Context = country</b>: a study covering several countries brings each of them.</li>
+        <li><b>Same matches count once</b>: studies sharing more than half of their competitions and seasons count as one study, the best of them; if they disagree, a human is told.</li>
+        <li><b>Preprints count less</b>: studies not yet peer reviewed are shown, but cannot raise a verdict.</li>
+      </ul>
+    </section>
+
+    <section class="bloc" id="qualite">
+      <h2>Rating the quality of a study</h2>
+      <p>Every criterion is rated <span class="puce q-bon">Good</span><span class="puce q-moyen">Moderate</span><span class="puce q-faible">Low</span> with one sentence of justification and a quote from the paper.</p>
+      <h3>A common core, for every theme</h3>
+      <p>Size of the study · transparency (data, code, analysis registered in advance) · consistency (internal contradictions, figures that do not add up).</p>
+      <h3>A module depending on the type of study</h3>
+      <p>The official tool when one exists: RoB 2 for randomised trials, ROBINS-I or ROBINS-E for studies without random allocation. Otherwise a checklist written for the theme and reviewed by a researcher. Each theme announces its tools in its protocol, before reading starts.</p>
+    </section>
+
+    <section class="bloc" id="recherche">
+      <h2>Finding the studies</h2>
+      <p>The search strategy (databases, keywords, inclusion rules) is published in each theme's protocol before searching. The screening can be done by two independent agents. Each theme page shows how many studies were found, kept and excluded, with the reason for each exclusion.</p>
+      <h3>When a paper is behind a paywall</h3>
+      <ol>
+        <li>We look for a free and legal version: author's copy, preprint, university repository.</li>
+        <li>We write to the authors and ask politely for a copy.</li>
+        <li>We book the study for a contributor with legal access, who reads it with their own access and never shares the PDF.</li>
+        <li>Otherwise, the record is clearly marked "abstract only" and counts less.</li>
+      </ol>
+    </section>
+
+    <section class="bloc" id="erreurs">
+      <h2>Our measured error rate</h2>
+      <p class="aide">Records are not all reviewed by a human. So we re-read a random sample by hand and publish what we find.</p>
+      {s.relues === 0 ? (
+        <div class="encadre"><b>Not measured yet.</b> The first random re-reading starts with the first published batch: 1 record in 10, and at least 5 per theme. So far, the two readings disagreed on {s.desaccords} of {s.points} points compared ({s.tauxDesaccord}%), across {s.fiches} records{fictif && " of the sample theme"}.</div>
+      ) : (
+        <div class="chiffres">
+          <div><b>{s.relues}</b><span>records re-read at random by a human</span></div>
+          <div><b>{s.tauxDesaccord}%</b><span>of points disagreed between the two readings</span></div>
+          <div><b>{s.troisiemesLectures}</b><span>records that needed a third reading</span></div>
+          <div><b>{s.arbitrages}</b><span>settled by a human</span></div>
+        </div>
+      )}
+    </section>
+
+    <section class="bloc" id="anomalies">
+      <h2>Anomalies found in papers</h2>
+      <p>Readers sometimes spot inconsistencies in a paper: figures that do not match, internal contradictions. We call them anomalies, never mistakes, and we follow one rule:</p>
+      <div class="encadre"><b>The 15-day rule.</b> We first write to the authors, politely and with details. We wait 15 days. Then we publish the anomaly together with the authors' reply, word for word, or the fact that they did not reply.</div>
+    </section>
+
+    <section class="bloc" id="limites">
+      <h2>Our limits</h2>
+      <ul class="limites">
+        <li><b>Records are filled in by AI agents.</b> They are checked by independent readings and automatic tests, but not all are reviewed by a human.</li>
+        <li><b>Paywalled papers</b> are sometimes read from the abstract only.</li>
+        <li><b>No average effect.</b> We do not compute a meta-analysis in this version.</li>
+        <li><b>The protocol has not yet been reviewed by a researcher.</b> We are looking for one; their opinion will be published, even if critical.</li>
+        <li><b>Sealed readings can be opened by the project key.</b> Each reading stays encrypted until the other readings of the study arrive, so no contributor can see another's work. The person who manages the project's secret key could technically open a reading early. The key is only used by automatic processes, and every use is recorded in the public history of the project's GitHub Actions.</li>
+        <li><b>A small team.</b> The project is run by volunteers, with no funding.</li>
+      </ul>
+    </section>
+
+    <section class="bloc" id="versions">
+      <h2>Protocol versions</h2>
+      <ul class="versions">{METHODE.versions.map((v) => <li><span>{v.version} · {dateCourte(v.date)}</span><span>{v.texte}</span></li>)}</ul>
+      <p class="aide">Each theme also has its own protocol, with its own version, shown on the theme page. <a href={`${DEPOT}/tree/main/docs`}>Full history on GitHub</a>.</p>
+    </section>
+  </div>
+</div></div>
+</Base>

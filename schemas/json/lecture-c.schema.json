@@ -1,0 +1,126 @@
+{
+  "$id": "urn:open-sports-evidence:schema:lecture-c",
+  "title": "lecture-c",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "etude": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "theme": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "reponses": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Clé du point, telle que donnée par la comparaison (ex. « qualite.donnees-manquantes »)"
+          },
+          "valeur": {
+            "type": "string",
+            "minLength": 1,
+            "description": "La réponse, recopiée de l'article, dans le même format que la fiche"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "texte": {
+                    "type": "string",
+                    "minLength": 3,
+                    "description": "Texte copié mot pour mot, dans la langue de l'article"
+                  },
+                  "ou": {
+                    "type": "string",
+                    "minLength": 2,
+                    "description": "Section, page ou tableau (ex. « Results, p. 7 »)"
+                  },
+                  "traduction": {
+                    "description": "Traduction de l'agent (anglais), quand l'article n'est pas en anglais ; jamais contrôlée mot pour mot",
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "texte",
+                  "ou"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "point",
+          "valeur",
+          "citation"
+        ]
+      }
+    },
+    "tracabilite": {
+      "type": "object",
+      "properties": {
+        "compte": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "place": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 2
+        },
+        "modele": {
+          "type": "string",
+          "minLength": 2
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "version_consignes": {
+          "type": "string"
+        },
+        "version_protocole": {
+          "type": "string"
+        },
+        "version_schema": {
+          "type": "string",
+          "const": "1.0"
+        }
+      },
+      "required": [
+        "compte",
+        "place",
+        "agent",
+        "modele",
+        "date",
+        "version_consignes",
+        "version_protocole",
+        "version_schema"
+      ]
+    }
+  },
+  "required": [
+    "etude",
+    "theme",
+    "reponses",
+    "tracabilite"
+  ]
+}

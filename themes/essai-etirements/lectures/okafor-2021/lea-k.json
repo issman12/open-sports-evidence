@@ -1,0 +1,32 @@
+{
+  "etude": "okafor-2021",
+  "theme": "essai-etirements",
+  "reponses": [
+    {
+      "point": "effectifs.analyses",
+      "valeur": "384",
+      "citation": {
+        "texte": "384 runners completed the 6-month follow-up and were analysed.",
+        "ou": "Results, p. 6"
+      }
+    },
+    {
+      "point": "qualite.donnees-manquantes",
+      "valeur": "moyen",
+      "citation": {
+        "texte": "Loss to follow-up was 6.1% and 6.6% respectively.",
+        "ou": "Results, p. 6"
+      }
+    }
+  ],
+  "tracabilite": {
+    "compte": "lea-k",
+    "place": "C",
+    "agent": "Claude Code",
+    "modele": "Claude",
+    "date": "2026-12-06",
+    "version_consignes": "2.0",
+    "version_protocole": "2.0",
+    "version_schema": "1.0"
+  }
+}

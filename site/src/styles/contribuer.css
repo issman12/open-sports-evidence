@@ -1,0 +1,87 @@
+/* Styles propres à la page « contribuer » (repris de maquettes/site-v2/contribuer.html). */
+.tete{padding-block:clamp(36px,6vw,80px) clamp(40px,5vw,72px)}
+.tete .in{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px 64px;align-items:center}
+@media(max-width:980px){.tete .in{grid-template-columns:minmax(0,1fr)}}
+.tete h1{font:500 clamp(42px,6vw,78px)/1.03 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:13ch}
+.tete .chapeau{font-size:clamp(17px,1.5vw,20px);color:var(--doux);margin:20px 0 0;max-width:34em}
+.tete .chapeau b{color:#fff;font-weight:600}
+.commande{display:flex;align-items:center;gap:10px;margin-top:28px;background:#071f17;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 8px 8px 16px;max-width:560px}
+.commande code{font:15px "JetBrains Mono",ui-monospace,monospace;color:#d9efe4;flex:1;overflow-wrap:anywhere}
+.commande code span{color:#8be3b4}
+.copier{background:#8be3b4;color:#0d3a2b;border:0;border-radius:7px;font:600 14px "Schibsted Grotesk Variable",sans-serif;padding:9px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.sous{font-size:14px;color:var(--doux);margin-top:10px}
+.sous a{color:#fff}
+.besoin{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,.04)}
+.besoin h2{font:500 21px/1.2 "Source Serif 4 Variable",Georgia,serif;margin:0 0 6px}
+.besoin ul{list-style:none;margin:0;padding:0}
+.besoin li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.5}
+.besoin li svg{width:20px;height:20px;color:#8be3b4;margin-top:1px}
+.besoin li b{display:block;font-weight:600}
+.besoin li span{color:#bcd3c8}
+
+section{padding-block:clamp(48px,7vw,88px)}
+section.bande{background:var(--bande)}
+h2.titre{font:500 clamp(30px,3.6vw,44px)/1.1 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:32px}
+.intro p{color:var(--doux);margin:0;max-width:34em}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;counter-reset:e}
+@media(max-width:900px){.etapes{grid-template-columns:minmax(0,1fr)}}
+.etapes li{border-top:1px solid var(--trait);padding-top:18px}
+.etapes li::before{counter-increment:e;content:counter(e);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:16px;margin-bottom:12px}
+.etapes b{display:block;font-size:19px}
+.etapes p{color:var(--doux);margin:6px 0 12px;font-size:16px}
+.etapes code{display:block;background:var(--terminal);color:var(--terminal-ink);border-radius:8px;padding:12px 14px;font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+
+.transparence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.transparence{grid-template-columns:minmax(0,1fr)}}
+.tcol{border-radius:12px;padding:20px 22px;background:var(--carte);border:1px solid var(--trait)}
+.tcol.non{background:#0d3a2b;color:#fff;border-color:#0d3a2b}
+.tcol h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 18px "Schibsted Grotesk Variable",sans-serif}
+.tcol ul{margin:0;padding-left:20px}
+.tcol li{margin:6px 0;font-size:16px}
+.tcol.non li{color:#d5e6dd}
+
+.guichet{border:1px solid var(--trait);border-radius:14px;background:var(--carte);overflow:hidden}
+.g-tete{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--trait)}
+.g-tete b{font-weight:600}
+.filtres{display:flex;gap:6px;flex-wrap:wrap}
+.filtres button{font:500 14px "Schibsted Grotesk Variable",sans-serif;border:1px solid var(--trait);background:transparent;color:var(--doux);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:44px}
+.filtres button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.guichet table{width:100%;border-collapse:collapse;font-size:16px}
+.guichet th{text-align:left;font-size:13px;color:var(--doux);font-weight:600;padding:12px 20px;border-bottom:1px solid var(--trait)}
+.guichet td{padding:16px 20px;border-bottom:1px solid var(--trait);vertical-align:top}
+.guichet tr:last-child td{border-bottom:0}
+.guichet td.etude b{display:block;font-weight:600}
+.guichet td.etude span{color:var(--doux);font-size:14px}
+.etat{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.etat .r{width:14px;height:14px;border-radius:50%;border:2px dashed var(--vide);flex:none}
+.etat.lecture .r{background:linear-gradient(90deg,var(--vert) 50%,transparent 50%);border:2px solid var(--vert)}
+.etat.acces{color:var(--fragile)}
+.vide-filtre{padding:20px;color:var(--doux)}
+.guichet td.detail{color:var(--doux);font-size:15px}
+@media(max-width:700px){.guichet thead{display:none}.guichet tr{display:grid;padding:14px 20px;border-bottom:1px solid var(--trait)}.guichet td{border:0;padding:3px 0}}
+.regles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:24px}
+@media(max-width:820px){.regles{grid-template-columns:minmax(0,1fr)}}
+.regles div{border-top:1px solid var(--trait);padding-top:14px;font-size:16px}
+.regles b{display:block;font-weight:600}
+.regles span{color:var(--doux)}
+
+.contribs{width:100%;border-collapse:collapse;font-size:16px}
+.contribs th{text-align:left;font-size:13px;color:var(--doux);font-weight:600;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.contribs td{padding:13px 12px 13px 0;border-bottom:1px solid var(--trait)}
+.contribs td:first-child{font-weight:600}
+.contribs .n{text-align:right}
+.note{font-size:14px;color:var(--doux);margin-top:12px}
+.scroll{overflow-x:auto}
+
+details{border-bottom:1px solid var(--trait)}
+details:first-of-type{border-top:1px solid var(--trait)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:500 20px/1.3 "Source Serif 4 Variable",Georgia,serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:30px}
+details p{margin:0 0 18px;color:var(--doux);max-width:46em}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px}
+@media(max-width:900px){.deux{grid-template-columns:minmax(0,1fr)}}

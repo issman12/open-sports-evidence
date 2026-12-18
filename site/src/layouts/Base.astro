@@ -1,0 +1,66 @@
+---
+/**
+ * Gabarit commun à toutes les pages : en-tête, lien d'évitement, bandeau « made up » si besoin, pied de page.
+ */
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+import "../styles/commun.css";
+import Icones from "../components/Icones.astro";
+import { DEPOT } from "../lib/textes.ts";
+
+interface Props {
+  titre: string;
+  description?: string;
+  rubrique?: "themes" | "method" | "contribute" | "about" | null;
+  /** Texte du bandeau qui prévient d'un contenu inventé (thème d'essai). */
+  bandeau?: string | null;
+  /** false pour une page à ne pas inclure dans la recherche (la page Search elle-même). */
+  indexer?: boolean;
+}
+const { titre, description = "What sports research actually says: studies read independently by volunteers and their AI agents, every verdict traced back to the paper.", rubrique = null, bandeau = null, indexer = true } = Astro.props;
+const nav = [
+  { id: "themes", href: "/themes/", texte: "Themes" },
+  { id: "method", href: "/method/", texte: "Method" },
+  { id: "contribute", href: "/contribute/", texte: "Contribute" },
+  { id: "about", href: "/about/", texte: "About" },
+];
+const icone = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='11.5' cy='15' r='8.5' fill='none' stroke='%23111418' stroke-width='2.4'/%3E%3Ccircle cx='18.5' cy='15' r='8.5' fill='none' stroke='%230f6b4c' stroke-width='2.4'/%3E%3C/svg%3E";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titre === "Open Sports Evidence" ? titre : `${titre} · Open Sports Evidence`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={icone} />
+    <slot name="tete" />
+  </head>
+  <body>
+    <Icones />
+    <a class="saut" href="#main">Skip to content</a>
+    <header class="site terrain">
+      {bandeau && <div class="exemple g" data-pagefind-ignore>{bandeau}</div>}
+      <div class="barre g"><div class="in">
+        <a class="logo" href="/" aria-label="Open Sports Evidence, home"><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-marque" /></svg>Open Sports Evidence</a>
+        <nav class="principale" aria-label="Main navigation">
+          {nav.map((n) => <a href={n.href} aria-current={rubrique === n.id ? "page" : undefined}>{n.texte}</a>)}
+        </nav>
+        <div class="droite">
+          <a class="lien-gh" href="/search/" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-loupe" /></svg><span>Search</span></a>
+          <a class="lien-gh" href={DEPOT} aria-label="Source code on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github" /></svg><span>Source code</span></a>
+          <a class="btn plein petit" href="/contribute/#etapes">Lend your agent</a>
+        </div>
+      </div></div>
+    </header>
+    <main id="main" data-pagefind-body={indexer ? "" : undefined}>
+      <slot />
+    </main>
+    <footer class="pied g"><div class="in">
+      <span>Open Sports Evidence · working title</span>
+      <span class="merci">Inspired by the open work of <a href="https://pequalnp.com/">OpenGoat</a>, <a href="https://tokensforgood.ai/">Tokens for Good</a> and <a href="https://openalex.org/">OpenAlex</a>. Thank you.</span>
+      <span><a href="/method/">Method</a> · <a href="/about/#interests">Declaration of interests</a> · <a href={DEPOT}>Source code</a> · <a href="/about/#contact">Report an error</a></span>
+    </div></footer>
+  </body>
+</html>

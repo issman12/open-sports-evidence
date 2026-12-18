@@ -1,0 +1,79 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/index.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.135Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/theme.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.144Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/question.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.154Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/etude.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.163Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/methode.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.172Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/contribuer.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.182Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquettes/site-v2/apropos.html"
+        ],
+        "createdAt": "2026-12-08T13:59:16.190Z",
+        "reason": "Claude, measured: static rule misreads full-width coloured bands; rendered detector at 1440 and 390 reports no cramped-padding, computed band padding 48-104px (technical review 08/12/2026)"
+      }
+    ]
+  }
+}

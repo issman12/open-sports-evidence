@@ -1,0 +1,21 @@
+MADE-UP SAMPLE PAPER. This article does not exist. It was written for the Open Sports Evidence sample theme, to test the platform. Every name, number and finding below is invented. In the sample theme it plays the part of a paywalled paper.
+
+Warm-up stretching and ankle sprains in volleyball: a randomised crossover trial
+
+Petrov, D., Ivanova, M.
+Example Journal of Sport Science, 2020. doi:10.0000/example.petrov-2020
+
+Abstract
+Eight women's volleyball teams in Bulgaria used a stretching warm-up for one half-season and a dynamic warm-up without stretching for the other half, in random order. Ankle sprains were 1.1 per 1,000 hours with stretching and 1.0 per 1,000 hours without (rate ratio 1.10, 95% CI 0.62 to 1.95). We found no difference in ankle sprains between the two warm-ups.
+
+2. Methods
+2.1 Design. Randomised crossover trial in 8 semi-professional women's volleyball teams (112 players aged 17 to 31), September 2018 to May 2019. The order of the two warm-ups was decided for each team by drawing lots. There was a two-week break between the two periods.
+2.2 Outcome. Ankle sprains per 1,000 hours of play, recorded by the team doctor with the same form in both periods.
+2.3 Data. Data were not shared. The study was not registered.
+2.4 Funding. Funding was not reported.
+
+3. Results
+All 112 players were analysed. Ankle sprains were 1.1 per 1,000 hours with stretching and 1.0 per 1,000 hours without (rate ratio 1.10, 95% CI 0.62 to 1.95). We found no difference in ankle sprains between the two warm-ups.
+
+4. Limitations
+Only 8 teams took part. A two-week break may be too short for players to forget a routine.

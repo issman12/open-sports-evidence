@@ -1,0 +1,9 @@
+---
+/** Un verdict : toujours sa forme et son mot, jamais la couleur seule. */
+import type { Verdict } from "../../../regles/index.ts";
+import { CLASSE_VERDICT, MOTS_VERDICT } from "../lib/textes.ts";
+interface Props { verdict: Verdict; class?: string }
+const { verdict, class: classe = "" } = Astro.props;
+const c = CLASSE_VERDICT[verdict];
+---
+<span class={`vd v-${c} ${classe}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[verdict]}</span>
