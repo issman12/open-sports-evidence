@@ -180,3 +180,65 @@ describe("codes d'exclusion et traductions", () => {
     expect(listerCitations(l).map((c) => c.texte)).not.toContain("An English translation that is not in the paper.");
   });
 });
+
+describe("C9 : choix de la mesure, sens publié, comparaison principale (retours du test huis clos)", () => {
+  const sansTest = { effet: "non-rapporte" as const, significatif_selon_auteurs: "non-teste" as const };
+  it("mesure principale sans test ni marge : la mesure de repli, puis le test des auteurs", () => {
+    const principale = res({ role_mesure: "principale", ...sansTest });
+    const repli = res({ role_mesure: "repli", effet: HAUSSE });
+    const test = res({ role_mesure: "test-auteurs", effet: BAISSE });
+    expect(sensDeLEtude(resultatsRetenus([principale, repli, test], qPays)).sens).toBe("hausse");
+    expect(sensDeLEtude(resultatsRetenus([principale, test], qPays)).sens).toBe("baisse");
+    expect(sensDeLEtude(resultatsRetenus([principale], qPays)).sens).toBe("indetermine");
+    // La principale garde la priorité quand elle donne un sens.
+    expect(sensDeLEtude(resultatsRetenus([res({ role_mesure: "principale", effet: NUL, significatif_selon_auteurs: "non" }), test], qPays)).sens).toBe("pas-d-effet");
+  });
+  it("lecture_effet : l'effet recopié tel quel est remis dans le sens A comparé à B", () => {
+    const diff = (valeur: string, bas: string, haut: string) => ({ type: "difference", nature: "difference", valeur, marge_basse: bas, marge_haute: haut, niveau_marge: "95%" });
+    // « avant moins après » = 0.3 [0.1 ; 0.5] : après (A) est plus bas que avant (B).
+    expect(sensDuResultat(res({ effet: diff("0.3", "0.1", "0.5"), lecture_effet: "b-moins-a" })).sens).toBe("baisse");
+    expect(sensDuResultat(res({ effet: diff("0.3", "0.1", "0.5") })).sens).toBe("hausse");
+    // « une réduction de 1,47 tir » : une baisse écrite sans signe.
+    expect(sensDuResultat(res({ effet: diff("1,47", "0.9", "2.0"), lecture_effet: "baisse-sans-signe" })).sens).toBe("baisse");
+    // B sur A = 1.4 [1.1 ; 1.8] : A sur B est sous 1.
+    expect(sensDuResultat(res({ effet: HAUSSE, lecture_effet: "b-sur-a" })).sens).toBe("baisse");
+    // Avec le sens favorable, les deux règles se combinent.
+    expect(sensDuResultat(res({ effet: diff("0.3", "0.1", "0.5"), lecture_effet: "b-moins-a", valeur_haute_favorable: "non" })).sens).toBe("hausse");
+  });
+  it("plusieurs groupes B : la comparaison principale, sinon le plus grand groupe B", () => {
+    const vsPlein = res({ comparaison: "no fans vs full stadiums", effet: BAISSE, groupe_b: { valeur: "1.5", unite: "", effectif: "900" } });
+    const vsPartiel = res({ comparaison: "no fans vs partial crowds", effet: NUL, significatif_selon_auteurs: "non", groupe_b: { valeur: "1.4", unite: "", effectif: "300" } });
+    expect(sensDeLEtude(resultatsRetenus([{ ...vsPlein, comparaison_principale: "non-rapporte" }, { ...vsPartiel, comparaison_principale: "non-rapporte" }])).sens).toBe("baisse");
+    expect(sensDeLEtude(resultatsRetenus([{ ...vsPlein, comparaison_principale: "non" }, { ...vsPartiel, comparaison_principale: "oui" }])).sens).toBe("pas-d-effet");
+    expect(sensDeLEtude(resultatsRetenus([vsPlein, vsPartiel])).sens).toBe("mitige"); // sans le champ : règle commune
+  });
+});
+
+describe("C9 : contrôles", () => {
+  const themePays = () => {
+    const t = structuredClone(donnees!);
+    t.questions = t.questions.map((q) => ({ ...q, contexte: "pays" }));
+    t.theme.regles.regroupement = "competitions-saisons";
+    return t;
+  };
+  it("les champs « specifique » dont se servent les règles sont vérifiés", async () => {
+    const { controlerSpecifique } = await import("../outils/controles/format.ts");
+    expect(controlerSpecifique(undefined, donnees!)).toEqual([]); // thème sans ces règles : rien à vérifier
+    expect(controlerSpecifique(undefined, themePays())[0]).toContain("specifique.competitions");
+    const p = controlerSpecifique({ competitions: [{ nom: "Bundesliga", pays: "Germany" }], saisons: [{ competition: "1. Bundesliga", saison: "2019-20" }], matchs: { sans_public: "beaucoup" } }, themePays());
+    expect(p.join("\n")).toContain('"1. Bundesliga" must be written exactly like a name in specifique.competitions');
+    expect(p.join("\n")).toContain("specifique.matchs");
+    expect(controlerSpecifique({ competitions: [{ nom: "Bundesliga", pays: "Germany" }], saisons: [{ competition: "Bundesliga", saison: "2019-20" }], matchs: { sans_public: 306, public_plein: "non-rapporte" } }, themePays())).toEqual([]);
+  });
+  it("les citations en plus sont cherchées dans l'article, comme les autres", async () => {
+    const { listerCitations } = await import("../outils/controles/citations.ts");
+    const l = JSON.parse(readFileSync(`${ESSAI}/lectures/okafor-2021/marie-d.json`, "utf8"));
+    l.resultats[0].autres_citations = [{ texte: "A second sentence with the figures.", ou: "Table 2" }];
+    expect(listerCitations(l).map((c) => c.champ)).toContain("resultats[0].autres_citations[0]");
+  });
+  it("lecture_effet doit aller avec la nature de l'effet", () => {
+    const l = JSON.parse(readFileSync(`${ESSAI}/lectures/okafor-2021/marie-d.json`, "utf8"));
+    l.resultats[0].lecture_effet = "b-moins-a"; // l'effet d'Okafor est un rapport
+    expect(controlerLecture(l, donnees!).problemes.join()).toContain("does not match an effect of nature");
+  });
+});

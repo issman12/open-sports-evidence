@@ -9,9 +9,9 @@ import { Lecture, LectureC, SOURCES_LIBRES, type LectureCT, type LectureT } from
 import type { ThemeCharge } from "../themes.ts";
 
 /** Version en cours des consignes générales des agents (fixée avec /evidence, étape C6). */
-export const VERSION_CONSIGNES = "2.1";
+export const VERSION_CONSIGNES = "2.2";
 /** Versions des consignes encore acceptées : 2.1 n'ajoute que des champs facultatifs, utilisés par les thèmes qui les déclarent. */
-export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1"];
+export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2"];
 
 export type ResultatFormat<T> = { ok: true; lecture: T; problemes: [] } | { ok: false; lecture?: T; problemes: string[] };
 
@@ -29,6 +29,42 @@ function communs(l: LectureT | LectureCT, t: ThemeCharge, p: string[]) {
   if (!VERSIONS_CONSIGNES_ACCEPTEES.includes(l.tracabilite.version_consignes))
     p.push(`tracabilite.version_consignes: this reading uses instructions ${l.tracabilite.version_consignes}, the current ones are ${VERSION_CONSIGNES}. Update the project instructions and read again.`);
   return e;
+}
+
+/**
+ * Les champs « specifique » dont la plateforme se sert (contexte = pays, regroupement des études sur les
+ * mêmes matchs) : leur forme est vérifiée, pour qu'une faute ne casse pas une règle sans bruit.
+ */
+export function controlerSpecifique(s: Record<string, unknown> | undefined, t: ThemeCharge): string[] {
+  const p: string[] = [];
+  const pays = t.questions.some((q) => q.contexte === "pays");
+  const groupes = t.theme.regles.regroupement === "competitions-saisons";
+  if (!pays && !groupes) return p;
+  const objets = (v: unknown) => Array.isArray(v) && v.every((x) => x && typeof x === "object" && !Array.isArray(x));
+  const comp = s?.competitions;
+  if (!objets(comp) || !(comp as unknown[]).length) {
+    p.push("specifique.competitions: a list of the competitions studied, each with at least { nom, pays }");
+    return p;
+  }
+  const noms = new Set<string>();
+  (comp as Record<string, unknown>[]).forEach((c, i) => {
+    if (typeof c.nom !== "string" || c.nom.length < 2) p.push(`specifique.competitions[${i}].nom: the name of the competition`);
+    else noms.add(c.nom);
+    if (pays && (typeof c.pays !== "string" || c.pays.length < 2)) p.push(`specifique.competitions[${i}].pays: the country, in English (or "non-rapporte")`);
+  });
+  if (groupes) {
+    const sa = s?.saisons;
+    if (!objets(sa) || !(sa as unknown[]).length) p.push('specifique.saisons: a list of { competition, saison } couples (for example { "competition": "Bundesliga", "saison": "2019-20" })');
+    else (sa as Record<string, unknown>[]).forEach((x, i) => {
+      if (typeof x.competition !== "string" || !noms.has(x.competition)) p.push(`specifique.saisons[${i}].competition: "${String(x.competition ?? "")}" must be written exactly like a name in specifique.competitions`);
+      if (typeof x.saison !== "string" || x.saison.length < 4) p.push(`specifique.saisons[${i}].saison: the season or period, for example "2019-20"`);
+    });
+    const m = s?.matchs;
+    const nombre = (v: unknown) => typeof v === "number" || v === "non-rapporte" || (typeof v === "string" && /^[\d\s,]+$/.test(v));
+    if (m !== undefined && !(typeof m === "number" || (m && typeof m === "object" && Object.values(m).every(nombre))))
+      p.push('specifique.matchs: numbers of matches, for example { "sans_public": 306, "public_plein": 612 } ("non-rapporte" if unknown)');
+  }
+  return p;
 }
 
 /** Contrôle une lecture A ou B (contenu JSON déjà lu). */
@@ -56,12 +92,18 @@ export function controlerLecture(brut: unknown, t: ThemeCharge): ResultatFormat<
     const vus = l.qualite.criteres.map((c) => c.critere);
     for (const c of new Set(vus.filter((v, i) => vus.indexOf(v) !== i))) p.push(`qualite.criteres: "${c}" is rated twice`);
   }
+  p.push(...controlerSpecifique(l.specifique, t));
+  if (l.donnees_code.donnees === "oui" && l.donnees_code.lien_donnees && !/^https?:\/\//.test(l.donnees_code.lien_donnees)) p.push("donnees_code.lien_donnees: give the full address (https://…) of the shared data");
   if (!t.qualite.globale && !l.qualite.globale) p.push("qualite.globale: give the overall quality rating (bon, moyen or faible)");
 
   l.resultats.forEach((res, i) => {
     const q = t.questions.find((x) => x.id === res.question);
     if (!q) return;
     if (q.mesures && !res.role_mesure) p.push(`resultats[${i}].role_mesure: this theme declares its measures for "${q.id}": say whether this is the main measure ("principale"), a fallback ("repli") or a secondary one ("secondaire")`);
+    if (res.lecture_effet && res.effet !== "non-rapporte") {
+      const rapport = res.lecture_effet === "a-sur-b" || res.lecture_effet === "b-sur-a";
+      if (rapport !== (res.effet.nature === "rapport")) p.push(`resultats[${i}].lecture_effet: "${res.lecture_effet}" does not match an effect of nature "${res.effet.nature}"`);
+    }
     if (q.favorable && !res.valeur_haute_favorable) p.push(`resultats[${i}].valeur_haute_favorable: say whether a larger value ${q.favorable} ("oui") or not ("non")`);
   });
 

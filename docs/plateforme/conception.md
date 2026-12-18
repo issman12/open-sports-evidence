@@ -30,6 +30,7 @@ tout ce qu'elle affiche doit pouvoir être produit par la plateforme décrite ic
 | C6 | `ose` et `/evidence` | fait (11/12/2026), publié sur npm (open-sports-evidence 0.1.0) |
 | C7 | Fichiers open source | fait (11/12/2026) ; ouverture du dépôt après relecture |
 | C8 | Règles réglables par thème (besoins du protocole « huis clos ») | fait (18/12/2026) |
+| C9 | Retours du test du thème huis clos | fait (18/12/2026) |
 
 Mode d'emploi technique : `docs/plateforme/technique.md`.
 
@@ -569,3 +570,19 @@ Aussi : un fichier facultatif `themes/<thème>/consignes.md` (consignes propres 
 `specifique`) est téléchargé par `ose book` et montré à l'agent. Consignes générales : version 2.1
 (la 2.0 reste acceptée : la 2.1 n'ajoute que des champs facultatifs). Règles du sens et des verdicts :
 version 1.1. Tests : `tests/regles-theme.test.ts`.
+
+### 8.1 Retours du test du thème huis clos (C9)
+
+**Décision (Guillaume, 18/12/2026)**, après un test sur 3 études (protocole huis clos v1.2) :
+
+| Besoin | Champ | Ce que fait la plateforme |
+|---|---|---|
+| Mesure sans test | `role_mesure: test-auteurs` | Ordre pour le verdict : la principale si elle donne un sens (test ou marge), sinon un repli qui en donne un, sinon le test des auteurs, sinon indéterminé |
+| Effet publié « à l'envers » | par résultat `lecture_effet: a-moins-b / b-moins-a / a-sur-b / b-sur-a / baisse-sans-signe` | L'effet est recopié tel quel ; la règle du sens (1.2) le remet en « A comparé à B » ; contrôle : rapport ou différence cohérent |
+| Plusieurs groupes B | `comparaison_principale: oui / non / non-rapporte` ; `groupe_a.effectif`, `groupe_b.effectif` | Une ligne par portée : celle marquée « oui », sinon le plus grand groupe B |
+| Chiffres dans plusieurs phrases | `autres_citations` | Chaque citation est cherchée mot pour mot |
+| Données partagées | consigne 13 alignée sur le modèle ; `donnees_code.detail` | « oui » seulement si le lien s'ouvre et montre les fichiers |
+| Champs « specifique » | — | Vérifiés quand le thème s'en sert (pays, regroupement) : `competitions[].nom/pays`, `saisons[].competition` égal à un nom de compétition, `matchs` en nombres |
+| Niveaux de « transparence » et « cohérence » | `niveaux` dans `qualite.yaml` (déjà possible) | Écrits par le thème |
+
+Consignes 2.2 (2.0 et 2.1 restent acceptées). Outil `ose` 0.3.0.

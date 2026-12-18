@@ -47,11 +47,13 @@ export const lien = {
 };
 export const DEPOT = "https://github.com/issman12/open-sports-evidence";
 /** Ce qu'un résultat est, quand le thème le précise : sous-groupe, mesure de repli ou secondaire. */
-export function precisionsResultat(r: { niveau?: string; role_mesure?: string }): string[] {
+export function precisionsResultat(r: { niveau?: string; role_mesure?: string; comparaison_principale?: string }): string[] {
   const p: string[] = [];
   if (r.niveau === "sous-groupe") p.push("subgroup (shown; the whole-study result makes the direction)");
   if (r.role_mesure === "repli") p.push("fallback measure (the main measure is not published)");
+  if (r.role_mesure === "test-auteurs") p.push("the authors' own test (used when no measure gives a direction)");
   if (r.role_mesure === "secondaire") p.push("secondary measure (shown, not counted in the verdict)");
+  if (r.comparaison_principale === "non") p.push("not the authors' main comparison");
   return p;
 }
 
