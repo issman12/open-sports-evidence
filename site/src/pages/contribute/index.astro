@@ -6,7 +6,7 @@ import { placesDuGuichet } from "../../lib/places.ts";
 import "../../styles/contribuer.css";
 
 const tous = themes();
-const fictif = tous.every((t) => t.theme.fictif);
+const fictif = tous.filter((t) => t.fiches.length > 0).every((t) => t.theme.fictif);
 /**
  * Études ouvertes. Si l'état du guichet a été exporté (tickets GitHub), il fait foi : réservations,
  * 3e lectures et lectures faites. Sinon, on s'en tient à l'état écrit dans etudes.yaml.

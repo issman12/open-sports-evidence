@@ -40,13 +40,31 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a><span aria-hidden="true">/</span><span>{q.court}</span></nav>
     {t.theme.fictif && <span class="etiq-fictif">Sample theme, made up</span>}
     <h1>{q.titre}</h1>
+    {t.enAttente ? <>
+      <div class="verdict v-attente"><svg class="ic" aria-hidden="true"><use href="#i-horloge" /></svg>No verdict yet</div>
+      <p class="pourquoi">The search for studies has not started yet. This does not mean that nobody has studied the question: we have not looked yet.</p>
+    </> : <>
     <div class={`verdict v-${c}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[v.verdict]}</div>
     <p class="pourquoi">{v.pourquoi}</p>
-    {q.voir_aussi.length > 0 && <p class="note-calc">Read with: {q.voir_aussi.map((x, i) => <>{i > 0 && "; "}<a href={lien.question(t.theme.id, x.question)}>{t.questions.find((y) => y.id === x.question)?.court ?? x.question}</a> ({x.raison})</>)}. This does not change the verdict above.</p>}
     {v.correction
       ? <p class="note-calc">Corrected by a human: {MOTS_VERDICT[v.correction.verdict]}. Reason: {v.correction.raison} (the rule gives {MOTS_VERDICT[v.correction.verdictCalcule]}).</p>
       : <p class="note-calc">Computed automatically by the public rule. No human has changed this verdict.</p>}
+    </>}
+    {q.voir_aussi.length > 0 && <p class="note-calc">Read with: {q.voir_aussi.map((x, i) => <>{i > 0 && "; "}<a href={lien.question(t.theme.id, x.question)}>{t.questions.find((y) => y.id === x.question)?.court ?? x.question}</a> ({x.raison.replace(/\.$/, "")})</>)}. This does not change the verdict.</p>}
   </div>
+  {t.enAttente ? (
+  <aside class="calcul">
+    <h2>Fixed in advance</h2>
+    <p>Decided and published before the search, so that nobody can pick the measure that suits them.</p>
+    <ol>
+      {q.groupes && <li><div><b>Compared</b>: {q.groupes.a}, against {q.groupes.b}</div></li>}
+      <li><div><b>Main measure</b>: {q.mesures?.principale ?? q.mesure}</div></li>
+      {!!q.mesures?.repli.length && <li><div><b>If it is not published or not tested</b>: {q.mesures.repli.join(", then ")}</div></li>}
+      <li><div><b>For "Solid"</b>: at least 3 studies that agree, in at least 2 different {motContexte(q.contexte, 2)}</div></li>
+    </ol>
+    <a href={lien.protocole(t.theme.id)}>Read the protocol <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
+  </aside>
+  ) : (
   <aside class="calcul">
     <h2>How the verdict was computed</h2>
     <p>Anyone can redo this calculation from the study records.</p>
@@ -57,9 +75,11 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     </ol>
     <a href="/method/#verdicts">Read the full rule <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
   </aside>
+  )}
 </div></div>
 </div>
 
+{!t.enAttente && <>
 {D.some((d) => d.v !== null) && (
 <section class="g"><div class="in">
   <div class="intro"><h2 class="titre">The results side by side</h2><p>Each line is one study. {nature === "rapport" ? `A value below 1 means ${q.sens.baisse}; when the margin crosses 1, the study cannot rule out "no difference".` : `A value below 0 means ${q.sens.baisse}; when the margin crosses 0, the study cannot rule out "no difference".`}</p></div>
@@ -126,6 +146,7 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     <a class="suite" href="/contribute/#guichet">Lend your agent to read one <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
   </div>
 </div></section>
+</>}
 
 <script is:inline define:vars={{ D, axe }}>
 {

@@ -1,0 +1,20 @@
+/* Page « protocole » d'un thème. */
+.proto h2{font-size:clamp(26px,2.8vw,36px)}
+.proto h3{font:500 21px/1.3 "Source Serif 4 Variable",Georgia,serif;margin:28px 0 8px}
+.proto .aide{color:var(--doux);max-width:46em;margin:10px 0 18px}
+.proto ul,.proto ol{padding-left:20px;max-width:52em}
+.proto li{margin:8px 0}
+.proto dl{margin:0}
+.proto dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:7px 0}
+.proto dt{color:var(--doux);font-size:15px}
+.proto dd{margin:0}
+.bloc-q{border-top:1px solid var(--trait);padding:4px 0 14px}
+.bloc-q h3{margin:14px 0 6px}.bloc-q h3 a{color:var(--ink)}
+.requetes code{font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+.criteres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.crit{border:1px solid var(--trait);border-radius:12px;background:var(--carte);padding:18px 20px}
+.crit p{color:var(--doux);margin:6px 0 10px;font-size:15px}
+.crit dl{font-size:15px;border-top:1px solid var(--trait);padding-top:6px}
+.crit dl div{grid-template-columns:82px minmax(0,1fr)}
+.versions{list-style:none;padding:0!important}
+@media(max-width:560px){.proto dl div{grid-template-columns:minmax(0,1fr)}}

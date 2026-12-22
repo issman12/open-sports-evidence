@@ -42,6 +42,7 @@ export const avecUnite = (valeur: string, unite: string) => (valeur === "non-rap
 
 export const lien = {
   theme: (t: string) => `/themes/${t}/`,
+  protocole: (t: string) => `/themes/${t}/protocol/`,
   question: (t: string, q: string) => `/themes/${t}/${q}/`,
   etude: (t: string, e: string) => `/themes/${t}/studies/${e}/`,
 };

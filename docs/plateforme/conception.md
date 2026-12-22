@@ -31,6 +31,7 @@ tout ce qu'elle affiche doit pouvoir être produit par la plateforme décrite ic
 | C7 | Fichiers open source | fait (11/12/2026) ; ouverture du dépôt après relecture |
 | C8 | Règles réglables par thème (besoins du protocole « huis clos ») | fait (18/12/2026) |
 | C9 | Retours du test du thème huis clos | fait (18/12/2026) |
+| — | Protocole huis clos publié sur le site | fait (22/12/2026) |
 
 Mode d'emploi technique : `docs/plateforme/technique.md`.
 
@@ -586,3 +587,11 @@ version 1.1. Tests : `tests/regles-theme.test.ts`.
 | Niveaux de « transparence » et « cohérence » | `niveaux` dans `qualite.yaml` (déjà possible) | Écrits par le thème |
 
 Consignes 2.2 (2.0 et 2.1 restent acceptées). Outil `ose` 0.3.0.
+
+### 8.2 Un thème dont le protocole est publié, mais pas encore cherché
+
+Au statut `protocole-publie`, le site affiche « No verdict yet » et jamais « Not studied » : ne pas avoir
+cherché n'est pas la même chose que n'avoir rien trouvé. La carte des preuves et les chiffres de la
+recherche sont remplacés par les prochaines étapes. Passer au statut `lecture` une fois la recherche faite
+et `recherche.yaml` rempli. Chaque thème a une page `/themes/<thème>/protocol/`, construite à partir de
+ses fichiers YAML ; `limites` (theme.yaml) y affiche les limites connues du protocole.

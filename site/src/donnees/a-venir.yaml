@@ -1,9 +1,3 @@
 # Thèmes annoncés sur le site mais dont le dossier n'existe pas encore dans themes/.
-# Le contenu du thème huis clos est préparé par une autre session (protocole/huis-clos.md).
-- titre: Does playing without fans change the result of a match?
-  sous_titre: Empty stadiums and home advantage
-  texte: The first real theme. Its protocol is published before any study is read, so you can check our questions and rules first.
-  jalons:
-    - { texte: Questions drafted, etat: fait }
-    - { texte: Search strategy and quality checklist being written, etat: cours }
-    - { texte: "Protocol published, then first readings", etat: a-faire }
+# Forme : - { titre, sous_titre, texte, jalons: [{ texte, etat: fait | cours | a-faire }] }
+[]

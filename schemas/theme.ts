@@ -16,6 +16,7 @@ export const Theme = z.object({
   protocole_relu_par: z.string().nullable().describe("Nom du chercheur relecteur, ou null"),
   versions: z.array(z.object({ version: z.string(), date: DateIso, changements: z.string() })).min(1),
   trous: z.array(z.string()).default([]).describe("Ce que personne n'a étudié, constaté lors de la recherche"),
+  limites: z.array(z.string().min(5)).default([]).describe("Limites connues du protocole, en anglais, affichées sur la page du protocole"),
   /** Règles propres au thème ; sans elles, la règle commune s'applique. */
   regles: z
     .object({

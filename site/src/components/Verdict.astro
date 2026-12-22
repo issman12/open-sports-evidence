@@ -2,8 +2,11 @@
 /** Un verdict : toujours sa forme et son mot, jamais la couleur seule. */
 import type { Verdict } from "../../../regles/index.ts";
 import { CLASSE_VERDICT, MOTS_VERDICT } from "../lib/textes.ts";
-interface Props { verdict: Verdict; class?: string }
-const { verdict, class: classe = "" } = Astro.props;
+/** attente : la recherche des études n'est pas faite ; « Not studied » serait faux. */
+interface Props { verdict: Verdict; class?: string; attente?: boolean }
+const { verdict, class: classe = "", attente = false } = Astro.props;
 const c = CLASSE_VERDICT[verdict];
 ---
-<span class={`vd v-${c} ${classe}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[verdict]}</span>
+{attente
+  ? <span class={`vd v-attente ${classe}`}><svg class="ic" aria-hidden="true"><use href="#i-horloge" /></svg>No verdict yet</span>
+  : <span class={`vd v-${c} ${classe}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[verdict]}</span>}
