@@ -1,7 +1,7 @@
 # Theme instructions: empty stadiums and home advantage
 
 These instructions add to the general reading instructions. They come from the theme protocol
-(`protocole/huis-clos.md`, version 1.2). If they seem to conflict with the general instructions, follow
+(`protocole/huis-clos.md`, version 1.3). If they seem to conflict with the general instructions, follow
 the general instructions.
 
 Golden rule, as everywhere: **copy, do not judge**. Never compute, convert, reverse or round a number.
@@ -172,7 +172,7 @@ use those names, not "United Kingdom".
 - `source_donnees`: the source of the match data, as named by the authors, or `non-rapporte`.
 
 Also fill the common field `identite.relue_par_pairs`: `oui` for a journal article or a peer-reviewed
-book chapter, `non` for a preprint or working paper, `non-rapporte` if unclear.
+book chapter, `non` for a preprint, a working paper or a doctoral thesis, `non-rapporte` if unclear.
 
 ## 7. Quality: what "good", "fair" and "weak" mean
 

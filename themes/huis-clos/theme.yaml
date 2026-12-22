@@ -1,4 +1,4 @@
-# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.0).
+# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.3).
 # Les textes affichés sur le site sont en anglais ; les commentaires, en français.
 # Règles propres au thème (C8, docs/plateforme/conception.md partie 8) : voir « regles » et « exclusions ».
 id: huis-clos
@@ -12,7 +12,7 @@ introduction: >-
 # Protocole publié sur le site le 22/12/2026 (décision de Guillaume). Recherche systématique pas encore faite (jalon 3).
 statut: protocole-publie
 fictif: false
-version_protocole: "1.2"
+version_protocole: "1.3"
 date_maj: 2026-12-22
 protocole_relu_par: null
 versions:
@@ -33,6 +33,11 @@ versions:
       After a test on 3 studies read twice: when no measure is tested, the authors' own test of the
       question is used; effects are copied as published with how they read; several comparison
       groups are each copied, only one counts.
+  - version: "1.3"
+    date: 2026-12-22
+    changements: >-
+      Before registration on OSF, and before any search: agreement threshold for the screening pilot
+      (45 out of 50), yearly repeat of the search, doctoral theses explicitly included.
 trous: []
 # Limites connues, traduites du protocole (partie 7.1), affichées sur la page du protocole.
 limites:
@@ -60,7 +65,7 @@ exclusions:
   E4: None of the measures of the home advantage, refereeing or quality-of-play questions
   E5: Not an original study (review, meta-analysis, commentary, editorial, letter)
   E6: Opinions, questionnaires or interviews without match figures
-  E7: Conference abstract only, or student thesis
+  E7: Conference abstract only, or student dissertation (doctoral theses are kept)
   E8: Outside the period (Covid study published before 2020)
   E9: Duplicate (another version of the same study is already included)
   E10: Retracted
