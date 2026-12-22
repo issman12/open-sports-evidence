@@ -1,0 +1,102 @@
+---
+/** Le protocole d'un thème, tel qu'écrit dans son dossier : tout vient des fichiers que lisent aussi les robots. */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../../../../layouts/Base.astro";
+import { themes, type ThemeSite } from "../../../../lib/donnees.ts";
+import { SEUIL_CONTEXTES, SEUIL_ETUDES, motContexte } from "../../../../../../regles/index.ts";
+import { DEPOT, dateCourte, lien } from "../../../../lib/textes.ts";
+import "../../../../styles/theme.css";
+import "../../../../styles/protocole.css";
+
+export function getStaticPaths() {
+  return themes().map((t) => ({ params: { theme: t.theme.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: ThemeSite };
+const complet = existsSync(join(process.cwd(), "protocole", `${t.theme.id}.md`)) ? `${DEPOT}/blob/main/protocole/${t.theme.id}.md` : null;
+const contextes = [...new Set(t.questions.map((q) => q.contexte))];
+const criteres = [
+  { titre: "For every study", outil: null as string | null, liste: t.qualite.socle },
+  ...Object.values(t.qualite.modules).map((m) => ({ titre: null, outil: m.outil, liste: m.criteres })),
+];
+const exclu = t.qualite.globale?.exclus ?? [];
+---
+<Base titre={`Protocol: ${t.theme.titre}`} rubrique="themes" bandeau={t.theme.fictif ? "Sample theme: this protocol is made up, to test the platform." : null}>
+<div class="terrain"><div class="tete g"><div class="in">
+  <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a><span aria-hidden="true">/</span><span>Protocol</span></nav>
+  <h1>Protocol</h1>
+  <p class="chapeau">{t.theme.question} Here are the rules we follow to answer: what we compare, how we search, which studies we keep, and how we rate them.</p>
+  <div class="etat">
+    <span>Version <b>{t.theme.version_protocole}</b></span>
+    <span>Last change of the rules <b>{dateCourte(t.theme.versions.at(-1)!.date)}</b></span>
+    {t.theme.protocole_relu_par
+      ? <span>Reviewed by <b>{t.theme.protocole_relu_par}</b></span>
+      : <span class="alerte-relu"><svg class="ic" aria-hidden="true"><use href="#i-alerte" /></svg>Not yet reviewed by a researcher</span>}
+  </div>
+  {complet && <a class="suite" href={complet}>Full protocol on GitHub (in French) <svg class="ic" aria-hidden="true"><use href="#i-externe" /></svg></a>}
+</div></div></div>
+
+<section class="g proto"><div class="in">
+  <h2 id="questions">1. The questions</h2>
+  <p class="aide">Each question has one main measure. It makes the verdict; other measures are only shown.</p>
+  {t.questions.map((q) => (
+    <div class="bloc-q">
+      <h3><a href={lien.question(t.theme.id, q.id)}>{q.titre}</a></h3>
+      <dl>
+        {q.groupes && <div><dt>Compared</dt><dd>{q.groupes.a}, against {q.groupes.b}</dd></div>}
+        <div><dt>Main measure</dt><dd>{q.mesures?.principale ?? q.mesure}</dd></div>
+        {!!q.mesures?.repli.length && <div><dt>Otherwise</dt><dd>{q.mesures.repli.join(", then ")}</dd></div>}
+      </dl>
+    </div>
+  ))}
+</div></section>
+
+<section class="bande g proto"><div class="in">
+  <h2 id="search">2. The search</h2>
+  <p class="aide">{t.enAttente ? "Not run yet. " : `Run on ${dateCourte(t.recherche.date)}. `}Databases: {t.recherche.bases.join(", ")}.</p>
+  <ol class="requetes">{t.recherche.requetes.map((r) => <li><code>{r}</code></li>)}</ol>
+  {t.recherche.revues_de_reference.length > 0 && <><h3>Reference reviews</h3><p class="aide">Used to check that the search does not miss known studies.</p><ul>{t.recherche.revues_de_reference.map((r) => <li>{r}</li>)}</ul></>}
+</div></section>
+
+<section class="g proto"><div class="in deux">
+  <div><h2 id="keep">3. Studies we keep</h2><ul>{t.recherche.inclusion.map((x) => <li>{x}</li>)}</ul></div>
+  <div><h2 id="exclude">Studies we exclude</h2><ul>{t.recherche.exclusion.map((x) => <li>{x}</li>)}</ul></div>
+</div></section>
+
+<section class="bande g proto"><div class="in">
+  <h2 id="quality">4. The quality of a study</h2>
+  <p class="aide">Every criterion is rated good, moderate or low, with a reason.{t.qualite.globale && ` The overall rating is the lowest one${exclu.length ? `, leaving out: ${exclu.map((x) => t.qualite.socle.find((c) => c.id === x)?.titre.toLowerCase() ?? x).join(", ")}` : ""}.`}</p>
+  {criteres.map((g) => <>
+    <h3>{g.titre ?? g.outil}</h3>
+    <div class="criteres">{g.liste.map((c) => (
+      <div class="crit"><b>{c.titre}</b><p>{c.aide}</p>
+        {c.niveaux && <dl><div><dt>Good</dt><dd>{c.niveaux.bon}</dd></div><div><dt>Moderate</dt><dd>{c.niveaux.moyen}</dd></div><div><dt>Low</dt><dd>{c.niveaux.faible}</dd></div></dl>}
+      </div>
+    ))}</div>
+  </>)}
+</div></section>
+
+<section class="g proto"><div class="in deux">
+  <div>
+    <h2 id="verdicts">5. The verdict</h2>
+    <p>The <a href="/method/#verdicts">public rule</a> is the same for every theme. "Solid" needs at least {SEUIL_ETUDES} studies that count fully and agree, in at least {SEUIL_CONTEXTES} different {contextes.map((c) => motContexte(c, 2)).join(" or ")}.</p>
+    <ul>
+      {t.theme.regles.non_relues === "comptent-moins" && <li>Preprints and working papers are shown, but cannot raise a verdict.</li>}
+      {t.theme.regles.regroupement === "competitions-saisons" && <li>Studies that share more than half of their competitions and seasons count as one study.</li>}
+      {t.questions.some((q) => q.mesures) && <li>When the main measure has no statistical test, the first tested fallback is used, then the authors' own test.</li>}
+    </ul>
+  </div>
+  <div>
+    <h2 id="versions">Versions</h2>
+    <ul class="versions">{[...t.theme.versions].reverse().map((x) => <li><b>{x.version}</b> · {dateCourte(x.date)}<br />{x.changements}</li>)}</ul>
+  </div>
+</div></section>
+
+{t.theme.limites.length > 0 && (
+<section class="bande g proto"><div class="in">
+  <h2 id="limits">6. Known limits</h2>
+  <ul>{t.theme.limites.map((x) => <li>{x}</li>)}</ul>
+  <p>Who runs the project, and their interests: <a href="/about/#interests">declaration of interests</a>.</p>
+</div></section>
+)}
+</Base>

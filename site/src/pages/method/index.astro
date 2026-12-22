@@ -15,7 +15,7 @@ const METHODE = {
   ],
 };
 const s = statistiques();
-const fictif = themes().every((t) => t.theme.fictif);
+const fictif = themes().filter((t) => t.fiches.length > 0).every((t) => t.theme.fictif);
 const sections = [{ id: "parcours", texte: "From paper to verdict" }, { id: "agent", texte: "What the agent does" }, { id: "sens", texte: "Direction of a result" }, { id: "verdicts", texte: "Verdicts" }, { id: "qualite", texte: "Study quality" }, { id: "recherche", texte: "Finding the studies" }, { id: "erreurs", texte: "Measured error rate" }, { id: "anomalies", texte: "Anomalies in papers" }, { id: "limites", texte: "Our limits" }, { id: "versions", texte: "Protocol versions" }];
 ---
 <Base titre="Method" description="How Open Sports Evidence reads studies and computes verdicts, and where it can be wrong." rubrique="method">
@@ -24,7 +24,7 @@ const sections = [{ id: "parcours", texte: "From paper to verdict" }, { id: "age
 <div class="tete g"><div class="in">
   <div>
     <h1>How we work, and where we can be wrong</h1>
-    <p class="chapeau">Every rule on this page is public and written down before any study is read, so that anyone can check our work, redo it, and tell us when we got something wrong.</p>
+    <p class="chapeau">Every rule on this page is public and written down before we search for studies, so that anyone can check our work, redo it, and tell us when we got something wrong.</p>
     <div class="version"><span>Protocol <b>version {METHODE.version}</b></span><span>Last change <b>{dateCourte(METHODE.versions[0].date)}</b></span><span class="att"><svg class="ic" aria-hidden="true"><use href="#i-alerte"/></svg>Not yet reviewed by a researcher</span></div>
   </div>
   <aside class="resume">
@@ -46,7 +46,7 @@ const sections = [{ id: "parcours", texte: "From paper to verdict" }, { id: "age
     <section class="bloc" id="parcours">
       <h2>From paper to verdict, in seven steps</h2>
       <ol class="parcours">
-        <li><div><b>A protocol, written first</b><span>For each theme: the questions, the rules for including or excluding a study, and the quality checklist. Published before any study is read.</span></div></li>
+        <li><div><b>A protocol, written first</b><span>For each theme: the questions, the rules for including or excluding a study, and the quality checklist. Published before the search for studies starts.</span></div></li>
         <li><div><b>A systematic search</b><span>In OpenAlex and Europe PMC, plus the references of existing reviews. Every excluded study gets a published reason.</span></div></li>
         <li><div><b>Two independent readings</b><span>Two different contributors, ideally with different AI models, fill in the same record without seeing each other's work.</span></div></li>
         <li><div><b>Automatic checks</b><span>The record must follow the format, and every quote must be found word for word in the paper. A record that fails is rejected.</span></div></li>

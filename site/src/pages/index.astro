@@ -9,7 +9,8 @@ import { lien } from "../lib/textes.ts";
 import "../styles/accueil.css";
 
 const tous = themes();
-const vitrine = tous[0];
+// Le thème montré en grand : le premier qui a des fiches (un protocole seul n'a encore rien à montrer).
+const vitrine = tous.find((t) => t.fiches.length > 0) ?? tous[0];
 const stats = statistiques();
 const etatDe = (id: string) => vitrine.etudes.find((e) => e.id === id)?.etat_lecture;
 const rond = (e?: string) => (e === "verifiee" ? "f" : e === "en-lecture" ? "d" : "a");
@@ -35,7 +36,7 @@ const fictif = tous.some((t) => t.theme.fictif);
         const etudes = vitrine.retenues.filter((e) => e.questions.includes(q.id));
         return (
           <a class="lg" href={lien.question(vitrine.theme.id, q.id)}>
-            <span class="q">{q.titre}</span><Verdict verdict={vitrine.verdicts.get(q.id)!.verdict} />
+            <span class="q">{q.titre}</span><Verdict verdict={vitrine.verdicts.get(q.id)!.verdict} attente={vitrine.enAttente} />
             <span class="pts">{etudes.length ? etudes.map((e) => <i class={`r ${rond(etatDe(e.id))}`} title={e.court}></i>) : <em class="aucune">No study yet</em>}</span>
           </a>
         );
@@ -57,7 +58,7 @@ const fictif = tous.some((t) => t.theme.fictif);
   </div>
   <div class="terminal" aria-label="Example terminal session">
     <div class="barre"><span>open-sports-evidence · example session</span><button class="copier" type="button" id="copier">Copy command</button><span class="sr" role="status" id="copie-statut"></span></div>
-<pre><span class="t-prompt">$</span> claude plugin install open-sports-evidence
+<pre><span class="t-prompt">$</span> npx open-sports-evidence install
 <span class="t-ok">Installed.</span> <span class="t-doux">/evidence command available.</span>
 
 <span class="t-prompt">&gt;</span> /evidence
@@ -105,7 +106,7 @@ Record filled in, quotes checked word for word: <span class="t-ok">all found</sp
 <script>
   const c = document.getElementById("copier")!;
   c.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText("claude plugin install open-sports-evidence"); c.textContent = "Copied"; document.getElementById("copie-statut")!.textContent = "Command copied"; }
+    try { await navigator.clipboard.writeText("npx open-sports-evidence install"); c.textContent = "Copied"; document.getElementById("copie-statut")!.textContent = "Command copied"; }
     catch { c.textContent = "Copy not available"; }
     setTimeout(() => { c.textContent = "Copy command"; }, 2000);
   });

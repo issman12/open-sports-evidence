@@ -11,6 +11,8 @@ export type ThemeSite = ThemeCharge & {
   etats: { verifiee: number; "en-lecture": number; "a-lire": number };
   retenues: ThemeCharge["etudes"];
   ecartees: ThemeCharge["etudes"];
+  /** Protocole publié, mais recherche des études pas encore faite : aucun verdict ne peut être affiché. */
+  enAttente: boolean;
 };
 
 let cache: ThemeSite[] | undefined;
@@ -30,7 +32,7 @@ export function themes(): ThemeSite[] {
     const etats = { verifiee: 0, "en-lecture": 0, "a-lire": 0 };
     for (const e of retenues) etats[e.etat_lecture ?? "a-lire"]++;
     if (!STATUTS_PUBLIES.includes(donnees.theme.statut)) return [];
-    return [{ ...donnees, verdicts, retenues, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats }];
+    return [{ ...donnees, verdicts, retenues, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats, enAttente: donnees.theme.statut === "protocole-publie" }];
   });
   return cache;
 }

@@ -1,4 +1,4 @@
-# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.0).
+# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.3).
 # Les textes affichés sur le site sont en anglais ; les commentaires, en français.
 # Règles propres au thème (C8, docs/plateforme/conception.md partie 8) : voir « regles » et « exclusions ».
 id: huis-clos
@@ -7,10 +7,10 @@ question: When a football match is played without spectators, does the home team
 introduction: >-
   During the Covid-19 pandemic, thousands of professional football matches were played in empty
   stadiums. Researchers used this to compare the same teams, in the same stadiums, with and without
-  fans. Here is what the studies found, question by question, read and checked following a protocol
-  written before any study was read.
-# Recherche systématique pas encore faite (jalon 3) : le thème reste « en préparation ».
-statut: preparation
+  fans. We will show what each study found, question by question, read and checked following a protocol
+  published before the systematic search.
+# Protocole publié sur le site le 22/12/2026 (décision de Guillaume). Recherche systématique pas encore faite (jalon 3).
+statut: protocole-publie
 fictif: false
 version_protocole: "1.3"
 date_maj: 2026-12-22
@@ -39,6 +39,19 @@ versions:
       Before registration on OSF, and before any search: agreement threshold for the screening pilot
       (45 out of 50), yearly repeat of the search, doctoral theses explicitly included.
 trous: []
+# Limites connues, traduites du protocole (partie 7.1), affichées sur la page du protocole.
+limites:
+  - Not reviewed by a researcher yet. It was written by the project's founder, who is not a researcher, with the help of an AI (Claude, by Anthropic).
+  - Not written blind. Before writing it, the project had already picked 15 studies by hand, redone the calculations of two of them, and had 12 read in an unpublished trial. Some results were therefore known and may have influenced some choices. The 15 studies are listed in the full protocol; they have no special status.
+  - Readings are done by AI agents and checked by a second independent reading. A human only steps in on disagreements.
+  - Paid databases (SPORTDiscus, Scopus, Web of Science) and Google Scholar are not searched.
+  - Some paywalled studies may only be read from their abstract. They are flagged and count less.
+  - No average effect is computed. The verdict says which way studies point, not by how much.
+  - The thresholds (300 and 1,000 matches, 5% of matches removed, more than half of the matches shared) are reasoned choices that have not been tested.
+  - Covid was a special situation. What it shows may not apply to matches behind closed doors today.
+  - Studies that find nothing are published less often. Keeping preprints and working papers reduces this bias without removing it.
+  - Studies in other languages are read by agents; the human who settles a disagreement may not read that language.
+  - The quality checklist is inspired by ROBINS-I but is not a validated tool.
 regles:
   # Protocole 6.5 : prépublications et documents de travail ne peuvent pas faire monter un verdict.
   non_relues: comptent-moins
