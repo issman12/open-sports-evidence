@@ -577,7 +577,7 @@ version 1.1. Tests : `tests/regles-theme.test.ts`.
 
 | Besoin | Champ | Ce que fait la plateforme |
 |---|---|---|
-| Mesure sans test | `role_mesure: test-auteurs` | Ordre pour le verdict : la principale si elle donne un sens (test ou marge), sinon un repli qui en donne un, sinon le test des auteurs, sinon indéterminé |
+| Mesure sans test | `role_mesure: test-auteurs` | Ordre pour le verdict : la principale si elle donne un sens (test ou marge), sinon le premier repli déclaré qui en donne un (deux replis ne sont jamais mélangés, règle 1.3), sinon le test des auteurs, sinon indéterminé |
 | Effet publié « à l'envers » | par résultat `lecture_effet: a-moins-b / b-moins-a / a-sur-b / b-sur-a / baisse-sans-signe` | L'effet est recopié tel quel ; la règle du sens (1.2) le remet en « A comparé à B » ; contrôle : rapport ou différence cohérent |
 | Plusieurs groupes B | `comparaison_principale: oui / non / non-rapporte` ; `groupe_a.effectif`, `groupe_b.effectif` | Une ligne par portée : celle marquée « oui », sinon le plus grand groupe B |
 | Chiffres dans plusieurs phrases | `autres_citations` | Chaque citation est cherchée mot pour mot |
