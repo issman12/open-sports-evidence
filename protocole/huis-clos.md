@@ -1,6 +1,8 @@
 # Protocole du thème « Huis clos et avantage du terrain »
 
 Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF : voir la fin. **Pas encore relu par un chercheur.**
+**Enregistré sur OSF** (version 1.3) le 22/12/2026, avant la recherche systématique :
+https://doi.org/10.17605/OSF.IO/FRXDB
 Écrit **avant** la lecture de toute étude retenue par la recherche systématique (jalon 3).
 Ce document applique `docs/cadrage.md` au thème du huis clos ; en cas de conflit, le cadrage l'emporte.
 Toute modification sera inscrite à la fin, dans « Modifications du protocole ».
@@ -802,6 +804,10 @@ recherche ni aucun tri n'avait commencé.
 2. **Mise à jour annuelle de la recherche** (partie 3).
 3. **Les thèses de doctorat sont gardées** (partie 2), traitées comme des études non relues par une
    revue. C'était l'intention depuis la version 1.0, mais ce n'était pas écrit.
+
+Cette version a été enregistrée sur OSF le 22/12/2026 (doi 10.17605/OSF.IO/FRXDB). L'enregistrement
+prend deux engagements de plus : un contributeur ne lit pas une étude dont il est l'auteur, et toute
+modification ultérieure du protocole est aussi signalée sur OSF.
 
 ---
 
