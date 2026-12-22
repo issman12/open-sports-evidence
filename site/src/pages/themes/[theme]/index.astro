@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import Verdict from "../../../components/Verdict.astro";
 import { themes, type ThemeSite } from "../../../lib/donnees.ts";
 import { sensDeLEtude } from "../../../../../regles/index.ts";
-import { ICONE_SENS, MOTS_QUALITE, dateCourte, lien, pluriel, raisonExclusion } from "../../../lib/textes.ts";
+import { DEPOT, ICONE_SENS, MOTS_QUALITE, dateCourte, lien, pluriel, raisonExclusion } from "../../../lib/textes.ts";
 import "../../../styles/theme.css";
 
 export function getStaticPaths() {
@@ -42,24 +42,26 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   <h1>{t.theme.question}</h1>
   <p class="chapeau">{t.theme.introduction}</p>
   <div class="etat">
+    {t.enAttente ? <span>Protocol published. The search for studies has not started yet.</span> : <>
     <span class="pt"><i class="r f"></i><b>{t.etats.verifiee}</b> studies verified</span>
     <span class="pt"><i class="r d"></i><b>{t.etats["en-lecture"]}</b> being read</span>
-    <span class="pt"><i class="r"></i><b>{t.etats["a-lire"]}</b> to read</span>
+    <span class="pt"><i class="r"></i><b>{t.etats["a-lire"]}</b> to read</span></>}
     <span>Updated <b>{dateCourte(t.theme.date_maj)}</b></span>
     {t.theme.protocole_relu_par
       ? <span>Protocol reviewed by <b>{t.theme.protocole_relu_par}</b></span>
       : <span class="alerte-relu"><svg class="ic" aria-hidden="true"><use href="#i-alerte" /></svg>Protocol not yet reviewed by a researcher</span>}
   </div>
+  <a class="suite" href={lien.protocole(id)}>Read the protocol <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
  </div>
  <aside class="bilan" aria-label="Verdicts in this theme">
-  <b>{pluriel(t.questions.length, "question")}, {pluriel(t.questions.length, "verdict")}</b>
-  <ul>{t.questions.map((q) => <li><Verdict verdict={t.verdicts.get(q.id)!.verdict} /><span>{q.court}</span></li>)}</ul>
+  <b>{pluriel(t.questions.length, "question")}{!t.enAttente && `, ${pluriel(t.questions.length, "verdict")}`}</b>
+  <ul>{t.questions.map((q) => <li><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} /><span>{q.court}</span></li>)}</ul>
  </aside>
 </div></div>
 </div>
 
 <section class="g"><div class="in">
-  <div class="intro"><h2>The questions</h2><p>Each verdict is computed by a public rule from the study records. Open a question to see every result, copied word for word from the papers.</p></div>
+  <div class="intro"><h2>The questions</h2><p>{t.enAttente ? "Fixed before the search for studies. Open a question to see what will be compared, and which measure will make the verdict." : "Each verdict is computed by a public rule from the study records. Open a question to see every result, copied word for word from the papers."}</p></div>
   <ul class="questions">
     {t.questions.map((q) => {
       const v = t.verdicts.get(q.id)!;
@@ -68,16 +70,17 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
       const resume = [n.f && `${n.f} verified`, n.d && `${n.d} being read`, n.a && `${n.a} to read`].filter(Boolean).join(" · ");
       return (
         <li><a class="question" href={lien.question(id, q.id)}>
-          <Verdict verdict={v.verdict} />
-          <div><h3>{q.titre}</h3><p>{v.pourquoi}</p>
-            <div class="pts">{etudes.length ? <>{etudes.map((e) => <i class={e.etat_lecture === "verifiee" ? "r f" : rond(e.etat_lecture)} aria-hidden="true"></i>)}<span>{resume}</span></> : <span style="margin:0">No study yet</span>}</div></div>
-          <span class="voir">See the evidence <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
+          <Verdict verdict={v.verdict} attente={t.enAttente} />
+          <div><h3>{q.titre}</h3><p>{t.enAttente ? `Main measure: ${q.mesures?.principale ?? q.mesure}.` : v.pourquoi}</p>
+            <div class="pts">{etudes.length ? <>{etudes.map((e) => <i class={e.etat_lecture === "verifiee" ? "r f" : rond(e.etat_lecture)} aria-hidden="true"></i>)}<span>{resume}</span></> : <span style="margin:0">{t.enAttente ? "Studies not searched for yet" : "No study yet"}</span>}</div></div>
+          <span class="voir">{t.enAttente ? "See the question" : "See the evidence"} <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
         </a></li>
       );
     })}
   </ul>
 </div></section>
 
+{!t.enAttente && <>
 <section class="bande g"><div class="in">
   <div class="intro"><h2>Evidence map</h2><p>Every verified study against every question. Each cell says what the study found, in the question's own words, and the quality of the study. An empty cell means the study did not look at that question.</p></div>
   <div class="carto" tabindex="0" role="region" aria-label="Evidence map table, scrolls sideways">
@@ -86,7 +89,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
       <thead><tr><th class="q" scope="col">Question</th><th scope="col">Verdict</th>{t.fiches.map((f) => <th scope="col">{court(f.etude)}</th>)}</tr></thead>
       <tbody>
         {t.questions.map((q) => (
-          <tr><th class="q" scope="row" style="font-weight:500">{q.titre}</th><td><Verdict verdict={t.verdicts.get(q.id)!.verdict} /></td>
+          <tr><th class="q" scope="row" style="font-weight:500">{q.titre}</th><td><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} /></td>
             {t.fiches.map((f) => {
               const c = cellule(q.id, f);
               return <td>{c && <a class="cel" href={lien.etude(id, f.etude)} aria-label={`${court(f.etude)}: ${c.mot}, ${c.qualite} quality`}><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c.s]}`} /></svg><span class="mot" aria-hidden="true">{c.mot}</span><span class="qual" aria-hidden="true">{c.qualite}</span></a>}</td>;
@@ -100,7 +103,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     {t.questions.map((q) => {
       const lignes = t.fiches.map((f) => ({ f, c: cellule(q.id, f) })).filter((x) => x.c);
       return (
-        <div class="cm"><h3>{q.titre}</h3><Verdict verdict={t.verdicts.get(q.id)!.verdict} />
+        <div class="cm"><h3>{q.titre}</h3><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} />
           {lignes.length ? <ul>{lignes.map(({ f, c }) => <li><a href={lien.etude(id, f.etude)}>{court(f.etude)}</a><span><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c!.s]}`} /></svg>{c!.mot} · {c!.qualite}</span></li>)}</ul> : <p class="aucune">No verified study yet</p>}
         </div>
       );
@@ -133,7 +136,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
 </div></section>
 
 <section class="bande g" id="recherche"><div class="in">
-  <div class="intro"><h2>How these studies were found</h2><p>The search was written down and published before any study was read (on {dateCourte(t.recherche.date)}, in {t.recherche.bases.join(" and ")}), so nobody can pick only the studies that suit them.</p></div>
+  <div class="intro"><h2>How these studies were found</h2><p>The search was written down and published before it was run (on {dateCourte(t.recherche.date)}, in {t.recherche.bases.join(" and ")}), so nobody can pick only the studies that suit them.</p></div>
   <div class="flux">
     <div><b>{t.recherche.comptes.trouvees}</b><span>references found</span></div>
     <div><b>{t.recherche.comptes.lues_en_detail}</b><span>read in detail after a first screening</span></div>
@@ -145,4 +148,24 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   </details>
   {reglesDuTheme.length > 0 && <p class="regles-theme">Rules this theme adds to the <a href="/method/#verdicts">common method</a>: {reglesDuTheme.join("; ")}.</p>}
 </div></section>
+</>}
+
+{t.enAttente && (
+<section class="bande g" id="recherche"><div class="in deux">
+  <div>
+    <h2>What happens next</h2>
+    <ul class="trous">
+      <li><i class="r f" aria-hidden="true"></i><span><b>Protocol published.</b> Questions, search, inclusion rules and quality checklist are public.</span></li>
+      <li><i class="r" aria-hidden="true"></i><span><b>Search for studies.</b> In {t.recherche.bases.join(", ")}, with the exact queries of the protocol. Every excluded study will be listed with its reason.</span></li>
+      <li><i class="r" aria-hidden="true"></i><span><b>Readings.</b> Each study is read twice, independently. Then the verdicts are computed.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Check our rules first</h2>
+    <p>Now is the best time to tell us that a question is badly put, a rule is unfair, or a search term is missing. Any later change is dated and explained.</p>
+    <a class="suite" href={lien.protocole(id)}>Read the protocol <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a><br />
+    <a class="suite" href={`${DEPOT}/issues/new`}>Comment on it on GitHub <svg class="ic" aria-hidden="true"><use href="#i-externe" /></svg></a>
+  </div>
+</div></section>
+)}
 </Base>

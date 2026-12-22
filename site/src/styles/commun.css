@@ -89,3 +89,4 @@ footer.pied .in{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-
 footer.pied .merci{flex-basis:100%;order:3}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+.v-attente{color:var(--doux)}.v-attente svg{width:18px;height:18px}

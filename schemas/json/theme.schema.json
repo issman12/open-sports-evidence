@@ -82,6 +82,15 @@
         "type": "string"
       }
     },
+    "limites": {
+      "default": [],
+      "description": "Limites connues du protocole, en anglais, affichées sur la page du protocole",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
     "regles": {
       "default": {
         "non_relues": "comptent",
