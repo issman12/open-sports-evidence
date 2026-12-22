@@ -6,7 +6,7 @@
 import type { z } from "zod";
 import type { Resultat } from "../schemas/fiche.ts";
 
-export const VERSION_REGLE_SENS = "1.2";
+export const VERSION_REGLE_SENS = "1.3";
 
 export type Sens = "baisse" | "hausse" | "pas-d-effet" | "mitige" | "indetermine";
 export type SensCalcule = { sens: Sens; raison: string; anomalie?: string };
@@ -89,7 +89,7 @@ function sensBrut(r: ResultatT): SensCalcule {
   return { sens: "indetermine", raison: "not tested and no margin published" };
 }
 
-export type ReglesQuestion = { mesures?: { principale: string } };
+export type ReglesQuestion = { mesures?: { principale: string; repli?: string[] } };
 
 /**
  * Une ligne par comparaison : quand une étude compare A à plusieurs groupes B (même mesure, même portée),
@@ -115,9 +115,22 @@ function globauxDabord(r: ResultatT[]): ResultatT[] {
 }
 
 /**
+ * Les mesures de repli, une par une : dans l'ordre déclaré par la question, puis (pour une mesure dont le
+ * nom ne correspond à aucun repli déclaré) dans l'ordre de la fiche. Deux replis ne sont jamais mélangés.
+ */
+function replisDansLOrdre(r: ResultatT[], declares: string[]): ResultatT[][] {
+  const nom = (x: string) => x.trim().toLowerCase().replace(/\s+/g, " ");
+  const parMesure = new Map<string, ResultatT[]>();
+  for (const x of r) parMesure.set(nom(x.mesure), [...(parMesure.get(nom(x.mesure)) ?? []), x]);
+  const ordre = declares.map(nom);
+  const rang = (m: string) => { const i = ordre.indexOf(m); return i < 0 ? ordre.length : i; };
+  return [...parMesure].sort(([a], [b]) => rang(a) - rang(b)).map(([, g]) => g);
+}
+
+/**
  * Les résultats d'une étude qui font son sens pour une question.
  * Si la question déclare ses mesures : la mesure principale si elle donne un sens (un test ou une marge),
- * sinon une mesure de repli qui en donne un, sinon le test des auteurs (role_mesure « test-auteurs ») ;
+ * sinon la première mesure de repli qui en donne un (dans l'ordre déclaré par la question), sinon le test des auteurs (role_mesure « test-auteurs ») ;
  * à défaut, la principale (le sens reste indéterminé). Les mesures secondaires ne comptent jamais.
  * Sans rôle indiqué, un résultat compte comme mesure principale.
  */
@@ -125,7 +138,7 @@ export function resultatsRetenus(resultats: ResultatT[], q: ReglesQuestion = {})
   if (!q.mesures) return globauxDabord(resultats);
   const ordre = [
     resultats.filter((x) => (x.role_mesure ?? "principale") === "principale"),
-    resultats.filter((x) => x.role_mesure === "repli"),
+    ...replisDansLOrdre(resultats.filter((x) => x.role_mesure === "repli"), q.mesures.repli ?? []),
     resultats.filter((x) => x.role_mesure === "test-auteurs"),
   ].map(globauxDabord).filter((g) => g.length);
   return ordre.find((g) => sensDeLEtude(g).sens !== "indetermine") ?? ordre[0] ?? [];
