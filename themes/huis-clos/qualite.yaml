@@ -1,0 +1,78 @@
+# Grille de qualité du thème huis clos. Source : protocole/huis-clos.md, partie 4 (v1.0).
+# Note globale calculée par la plateforme (C8). Les définitions bon / moyen / faible (« niveaux ») reprennent le protocole, partie 4 ; consignes.md les reprend pour les agents.
+# Note globale = la plus basse des notes (H1 à H6, taille, cohérence) ; la transparence est affichée mais exclue.
+globale: { regle: plus-basse, exclus: [transparence] }
+
+socle:
+  - id: taille
+    titre: Size
+    aide: >-
+      Number of matches in the smaller of the two groups compared (usually the matches without fans).
+      Good: 1,000 or more. Fair: 300 to 999. Weak: under 300.
+    niveaux: { bon: 1000 matches or more, moyen: 300 to 999 matches, faible: under 300 matches }
+  - id: transparence
+    titre: Transparency
+    aide: Data, code, analysis registered in advance. Shown on the study page, but does not lower the overall rating.
+    niveaux:
+      bon: Data and code both shared with a link that opens and shows the files, or analysis registered in advance with shared data.
+      moyen: Data or code shared with a link that opens, or analysis registered in advance without shared data.
+      faible: Nothing shared (data "available on request" or said to be in a supplement without a working link).
+  - id: coherence
+    titre: Consistency
+    aide: No internal contradiction or figures that do not add up.
+    niveaux:
+      bon: No anomaly found.
+      moyen: Minor anomalies that do not touch the figures of the main result (wrong cross-reference, reference-list slip, rounding, mislabelled figure).
+      faible: An anomaly that touches a figure of the main result, or a conclusion that contradicts the paper's own results.
+
+modules:
+  observationnelle-matchs:
+    outil: Adapted checklist inspired by ROBINS-I (Sterne et al., BMJ 2016)
+    criteres:
+      - id: comparaison
+        titre: Comparison
+        aide: What are the matches without fans compared with? (ROBINS-I - confounding and selection)
+        niveaux:
+          bon: Same competitions, with at least two reference seasons, or a comparison group at the same time, or a model that follows each team over time.
+          moyen: Same competitions, with a single reference period (for example the first part of the same season).
+          faible: Different competitions in the two groups, or the reference period is not stated.
+      - id: autres-explications
+        titre: Other explanations
+        aide: >-
+          Does the study take into account what changed at the same time as the fans disappeared?
+          List fixed in advance - 1 team strength (ranking, betting odds, Elo); 2 congested schedule and fatigue;
+          3 rule changes (five substitutions, video assistant referee); 4 what was at stake in the match;
+          5 time of year (summer 2020). For empty stadiums outside Covid, also the reason for the closed doors.
+          For the return of fans, rule changes are required for a good rating. (ROBINS-I - confounding)
+        niveaux:
+          bon: Team strength and at least two other explanations from the list.
+          moyen: Team strength only, or two other explanations without team strength.
+          faible: None.
+      - id: classement-matchs
+        titre: Which matches had fans
+        aide: Do we know which matches had fans? (ROBINS-I - classification of interventions)
+        niveaux:
+          bon: Crowd known match by match, or by competition and date with exceptions checked; reduced crowds treated separately.
+          moyen: Matches classified by a cut-off date without checking exceptions, or reduced crowds mixed in but stated.
+          faible: Classification not explained, or reduced crowds mixed with empty stadiums without saying so.
+      - id: matchs-analyses
+        titre: Matches analysed
+        aide: Were matches removed or lost? (ROBINS-I - selection and missing data)
+        niveaux:
+          bon: All matches of the chosen competitions and seasons, or removals explained and under 5% of the total.
+          moyen: Removals explained but 5% or more, or the total given without detail.
+          faible: Matches missing without explanation, or the choice of competitions not justified.
+      - id: source-mesure
+        titre: Data source and measurement
+        aide: Where do the figures come from, and are they measured the same way in both periods? (ROBINS-I - measurement of outcomes)
+        niveaux:
+          bon: A named, recognised source (league, federation or named data provider) and the same measurement in both periods.
+          moyen: A named but unofficial and undescribed source.
+          faible: Source not given, or a measurement that changes between periods without the study taking it into account (for example penalties before and after video refereeing).
+      - id: solidite
+        titre: Robustness of the result
+        aide: Does the result hold when computed differently? (ROBINS-I - selection of the reported result)
+        niveaux:
+          bon: The main result is checked in at least two other ways (another model, another period, some matches removed), and every result announced in the methods is reported.
+          moyen: Checked in one other way only.
+          faible: A single analysis, or results announced in the methods are missing.
