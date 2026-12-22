@@ -53,7 +53,7 @@ const exclu = t.qualite.globale?.exclus ?? [];
 
 <section class="bande g proto"><div class="in">
   <h2 id="search">2. The search</h2>
-  <p class="aide">{t.enAttente ? "Not run yet. " : `Run on ${dateCourte(t.recherche.date)}. `}Databases: {t.recherche.bases.join(", ")}.</p>
+  <p class="aide">{t.enAttente ? "Results not published yet. " : `Run on ${dateCourte(t.recherche.date)}. `}Databases: {t.recherche.bases.join(", ")}.</p>
   <ol class="requetes">{t.recherche.requetes.map((r) => <li><code>{r}</code></li>)}</ol>
   {t.recherche.revues_de_reference.length > 0 && <><h3>Reference reviews</h3><p class="aide">Used to check that the search does not miss known studies.</p><ul>{t.recherche.revues_de_reference.map((r) => <li>{r}</li>)}</ul></>}
 </div></section>
