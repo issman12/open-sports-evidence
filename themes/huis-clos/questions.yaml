@@ -1,0 +1,99 @@
+# Questions du thème huis clos. Source : protocole/huis-clos.md, parties 1, 5 et 6 (v1.0).
+# Champs C8 (docs/plateforme/conception.md partie 8) : favorable, groupes, mesures, voir_aussi.
+# Les mots du « sens » se lisent du côté « favorable » : baisse = l'équipe qui reçoit est moins avantagée.
+# Pour toutes les questions : « contexte: pays » (protocole 6.2), lu dans specifique.competitions[].pays.
+
+- id: avantage-domicile
+  titre: Without fans, does the home team win less often?
+  court: Home advantage
+  mesure: points per match, home team compared with away team
+  sens: { baisse: smaller home advantage, hausse: larger home advantage, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: matches played without spectators, b: matches played with spectators }
+  mesures:
+    principale: points per match (home minus away, or share of points won at home)
+    repli: [share of home wins, goal difference]
+    secondaires: []
+  voir_aussi:
+    - { question: public-partiel, raison: "If the effect grows with the size of the crowd, the link with fans is stronger (dose-response, GRADE)." }
+    - { question: retour-public, raison: "If home advantage comes back with the fans, the link with fans is stronger (counter-test)." }
+
+- id: arbitrage
+  titre: Without fans, do referees favour the home team less?
+  court: Refereeing
+  mesure: yellow cards, home team compared with away team
+  sens: { baisse: referees favour the home team less, hausse: referees favour the home team more, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: matches played without spectators, b: matches played with spectators }
+  mesures:
+    principale: difference in yellow cards between the two teams
+    repli: [difference in fouls called, difference in all cards]
+    secondaires: [red cards, penalties, added time]
+
+- id: jeu
+  titre: Without fans, does the home team dominate the game less?
+  court: Quality of play
+  mesure: shots, home team compared with away team
+  sens: { baisse: home team dominates less, hausse: home team dominates more, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: matches played without spectators, b: matches played with spectators }
+  mesures:
+    principale: difference in shots
+    repli: [difference in shots on target, difference in corners]
+    secondaires: [possession, chances, expected goals (xG)]
+
+- id: public-partiel
+  titre: Does a partly filled stadium have the same effect as a full one?
+  court: Partial crowds
+  mesure: points per match, home team compared with away team, by crowd size
+  sens: { baisse: smaller home advantage than in the comparison stadiums, hausse: larger home advantage than in the comparison stadiums, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  # Une ligne de résultat par comparaison : réduit contre plein, ou réduit contre vide (protocole 5.2 et 5.5).
+  groupes: { a: matches with a reduced crowd (the cap is recorded), b: matches with a full crowd, or without spectators, as compared by the study }
+  mesures:
+    principale: points per match (home minus away, or share of points won at home)
+    repli: [share of home wins, goal difference]
+    secondaires: [difference in yellow cards, difference in shots]
+
+- id: football-feminin
+  titre: Are these effects also found in women's football?
+  court: Women's football
+  mesure: points per match, home team compared with away team, in women's competitions
+  sens: { baisse: smaller home advantage, hausse: larger home advantage, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: women's matches played without spectators, b: women's matches played with spectators }
+  mesures:
+    principale: points per match (home minus away, or share of points won at home)
+    repli: [share of home wins, goal difference]
+    secondaires: [difference in yellow cards, difference in shots]
+
+- id: hors-covid
+  titre: Do empty stadiums outside Covid (sanctions, security) have the same effect?
+  court: Empty stadiums outside Covid
+  mesure: points per match, home team compared with away team
+  sens: { baisse: smaller home advantage, hausse: larger home advantage, pas-d-effet: no clear difference, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: matches played behind closed doors for reasons other than Covid, b: matches with spectators in the same competitions }
+  mesures:
+    principale: points per match (home minus away, or share of points won at home)
+    repli: [share of home wins, goal difference]
+    secondaires: [difference in yellow cards, difference in shots]
+
+- id: retour-public
+  titre: When fans come back, does home advantage come back too?
+  court: Return of fans
+  mesure: points per match, home team compared with away team
+  sens: { baisse: home advantage still lower than before Covid, hausse: home advantage higher than before Covid, pas-d-effet: back to its pre-Covid level, mitige: depends on the league or measure }
+  contexte: pays
+  favorable: favours the home team
+  groupes: { a: seasons after fans came back (2021-22 onwards), b: seasons before Covid }
+  mesures:
+    principale: points per match (home minus away, or share of points won at home)
+    repli: [share of home wins, goal difference]
+    secondaires: []

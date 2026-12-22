@@ -1,0 +1,51 @@
+# Recherche du thème huis clos. Source : protocole/huis-clos.md, parties 2 et 3 (v1.0).
+# La recherche systématique n'est PAS encore faite (jalon 3) : la date est celle du protocole et les
+# comptes sont à zéro. Ils seront remplacés par les vrais chiffres, datés, au jalon 3.
+# Les codes E1 à E10 sont définis dans theme.yaml (exclusions).
+date: 2026-12-11
+bases: [OpenAlex, Europe PMC, RePEc (IDEAS)]
+requetes:
+  - >-
+    OpenAlex (title and abstract): (football OR soccer) AND (covid OR "covid-19" OR pandemic OR crowd
+    OR crowds OR spectator OR spectators OR fans OR attendance OR "closed doors" OR "ghost games" OR
+    "ghost matches" OR "empty stadiums") AND ("home advantage" OR "home bias" OR "home disadvantage"
+    OR "home team" OR referee OR referees)
+  - >-
+    OpenAlex, other languages (title and abstract): ("Fußball" OR "Fussball" OR football OR "fútbol" OR
+    futbol OR calcio OR futebol OR soccer) AND ("Heimvorteil" OR "avantage du terrain" OR "avantage à
+    domicile" OR "ventaja local" OR "ventaja de local" OR "fattore campo" OR "vantaggio casalingo" OR
+    "vantagem de jogar em casa" OR "vantagem em casa" OR "Geisterspiele" OR "huis clos" OR "a porte
+    chiuse" OR "a puerta cerrada" OR "portões fechados")
+  - >-
+    Europe PMC: TITLE_ABS:((football OR soccer) AND (covid OR "covid-19" OR pandemic OR crowd* OR
+    spectator* OR fans OR attendance OR "closed doors" OR "ghost game*" OR "ghost match*" OR "empty
+    stadium*") AND ("home advantage" OR "home bias" OR "home disadvantage" OR "home team*" OR referee*))
+  - 'RePEc (IDEAS): "home advantage" (football | soccer)'
+  - 'RePEc (IDEAS): referee (football | soccer) (crowd | spectators | covid | "closed doors")'
+  - >-
+    Citation tracking (OpenAlex): all references of the two reference reviews and all works citing
+    them; then one round on every included study (its references and the works citing it).
+inclusion:
+  - Eleven-a-side football, men or women
+  - Official matches (league, cup, international), any level
+  - Compares matches without spectators (or with reduced crowds) with matches with spectators, or seasons after fans came back with seasons before Covid
+  - Reports at least one figure for points, wins, goals, cards, fouls, shots or corners
+  - Original study producing its own figures from match data
+  - Published from 1 January 2020 for Covid questions; no date limit for empty stadiums outside Covid
+  - Journal article, book chapter, preprint or working paper (the last two flagged as not peer reviewed)
+  - Any language, if the text can be read
+exclusion:
+  - E1 - Sport other than eleven-a-side football
+  - E2 - No real matches (laboratory experiments, videos shown to referees, simulations without real data)
+  - E3 - No comparison with and without spectators
+  - E4 - None of the measures of the home advantage, refereeing or quality-of-play questions
+  - E5 - Not an original study (review, meta-analysis, commentary, editorial, letter)
+  - E6 - Opinions, questionnaires or interviews without match figures
+  - E7 - Conference abstract only, or student thesis
+  - E8 - Outside the period (Covid study published before 2020)
+  - E9 - Duplicate (another version of the same study is already included)
+  - E10 - Retracted
+revues_de_reference:
+  - Leitner, Daumann, Follert and Richlan 2022, Management Review Quarterly, doi:10.1007/s11301-021-00254-5
+  - Wang and Qin 2023, PLoS ONE, doi:10.1371/journal.pone.0289899
+comptes: { trouvees: 0, lues_en_detail: 0 }

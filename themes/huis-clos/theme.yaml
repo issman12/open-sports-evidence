@@ -1,0 +1,53 @@
+# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.0).
+# Les textes affichés sur le site sont en anglais ; les commentaires, en français.
+# Règles propres au thème (C8, docs/plateforme/conception.md partie 8) : voir « regles » et « exclusions ».
+id: huis-clos
+titre: Empty stadiums and home advantage
+question: When a football match is played without spectators, does the home team lose part of its advantage?
+introduction: >-
+  During the Covid-19 pandemic, thousands of professional football matches were played in empty
+  stadiums. Researchers used this to compare the same teams, in the same stadiums, with and without
+  fans. Here is what the studies found, question by question, read and checked following a protocol
+  written before any study was read.
+# Recherche systématique pas encore faite (jalon 3) : le thème reste « en préparation ».
+statut: preparation
+fictif: false
+version_protocole: "1.2"
+date_maj: 2026-12-18
+protocole_relu_par: null
+versions:
+  - version: "1.0"
+    date: 2026-12-11
+    changements: >-
+      First version of the protocol, written before the systematic search: 7 questions with a main
+      measure fixed in advance, inclusion rules, search strategy, a quality checklist adapted from
+      ROBINS-I, and how the verdict rule applies to this theme.
+  - version: "1.1"
+    date: 2026-12-18
+    changements: >-
+      Form only, no rule changed: peer review recorded in the shared record; seasons recorded as
+      competition + season pairs; match counts split by crowd; theme instructions for readers added.
+  - version: "1.2"
+    date: 2026-12-18
+    changements: >-
+      After a test on 3 studies read twice: when no measure is tested, the authors' own test of the
+      question is used; effects are copied as published with how they read; several comparison
+      groups are each copied, only one counts.
+trous: []
+regles:
+  # Protocole 6.5 : prépublications et documents de travail ne peuvent pas faire monter un verdict.
+  non_relues: comptent-moins
+  # Protocole 6.3 : les études qui partagent plus de la moitié de leurs couples compétition + saison comptent pour une.
+  regroupement: competitions-saisons
+# Protocole partie 2 : codes de raison d'exclusion, affichés sur le site.
+exclusions:
+  E1: Sport other than eleven-a-side football
+  E2: No real matches (laboratory experiments, videos shown to referees, simulations without real data)
+  E3: No comparison with and without spectators
+  E4: None of the measures of the home advantage, refereeing or quality-of-play questions
+  E5: Not an original study (review, meta-analysis, commentary, editorial, letter)
+  E6: Opinions, questionnaires or interviews without match figures
+  E7: Conference abstract only, or student thesis
+  E8: Outside the period (Covid study published before 2020)
+  E9: Duplicate (another version of the same study is already included)
+  E10: Retracted
