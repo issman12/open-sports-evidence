@@ -32,7 +32,7 @@ inclusion:
   - Reports at least one figure for points, wins, goals, cards, fouls, shots or corners
   - Original study producing its own figures from match data
   - Published from 1 January 2020 for Covid questions; no date limit for empty stadiums outside Covid
-  - Journal article, book chapter, preprint or working paper (the last two flagged as not peer reviewed)
+  - Journal article, book chapter, preprint, working paper or doctoral thesis (the last three flagged as not peer reviewed)
   - Any language, if the text can be read
 exclusion:
   - E1 - Sport other than eleven-a-side football
@@ -41,7 +41,7 @@ exclusion:
   - E4 - None of the measures of the home advantage, refereeing or quality-of-play questions
   - E5 - Not an original study (review, meta-analysis, commentary, editorial, letter)
   - E6 - Opinions, questionnaires or interviews without match figures
-  - E7 - Conference abstract only, or student thesis
+  - E7 - Conference abstract only, or student dissertation (doctoral theses are kept)
   - E8 - Outside the period (Covid study published before 2020)
   - E9 - Duplicate (another version of the same study is already included)
   - E10 - Retracted

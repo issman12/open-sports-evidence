@@ -1,6 +1,6 @@
 # Protocole du thème « Huis clos et avantage du terrain »
 
-Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études : voir la fin. **Pas encore relu par un chercheur.**
+Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF : voir la fin. **Pas encore relu par un chercheur.**
 Écrit **avant** la lecture de toute étude retenue par la recherche systématique (jalon 3).
 Ce document applique `docs/cadrage.md` au thème du huis clos ; en cas de conflit, le cadrage l'emporte.
 Toute modification sera inscrite à la fin, dans « Modifications du protocole ».
@@ -156,8 +156,8 @@ publiée avec la liste des études.
 6. **Période** :
    - pour Q1 à Q5 et Q7 (Covid et retour du public) : publiée à partir du 1er janvier 2020 ;
    - pour Q6 (huis clos hors Covid) : pas de limite de date.
-7. **Type de publication** : article de revue, chapitre de livre, **prépublication ou document de
-   travail**. Ces deux derniers sont gardés, mais portent l'étiquette « non relue par des pairs »
+7. **Type de publication** : article de revue, chapitre de livre, **prépublication, document de
+   travail ou thèse de doctorat**. Ces trois derniers sont gardés, mais portent l'étiquette « non relue par des pairs »
    et comptent moins dans le verdict.
 8. **Langue** : **toutes les langues**, si le texte est lisible. La citation est recopiée dans la
    langue d'origine, et la fiche en donne une traduction.
@@ -172,7 +172,7 @@ publiée avec la liste des études.
 | E4 | Aucune mesure des sous-questions Q1 à Q3 |
 | E5 | Pas une étude originale : revue de synthèse, méta-analyse, commentaire, éditorial, lettre |
 | E6 | Avis, questionnaires ou entretiens (ce que les joueurs ou les arbitres ressentent), sans chiffres de matchs |
-| E7 | Seulement un résumé de colloque, ou un mémoire d'étudiant |
+| E7 | Seulement un résumé de colloque, ou un mémoire d'étudiant (licence, master ; les thèses de doctorat sont gardées) |
 | E8 | Hors période (Covid publié avant 2020) |
 | E9 | Doublon : une autre version de la même étude est déjà gardée |
 | E10 | Étude retirée par la revue (« rétractée ») |
@@ -282,6 +282,12 @@ principale OpenAlex retrouvait les 15 études déjà connues (liste en annexe).
    références et les articles qui la citent.
 3. Ces listes sont obtenues automatiquement par OpenAlex. Elles passent par le même tri que le reste.
 
+### Refaire la recherche
+
+Les mêmes recherches sont relancées **12 mois après la première, puis chaque année**, tant que le thème
+est en ligne. Le site affiche la date de la dernière recherche. Les nouvelles études passent par le même
+tri et les mêmes règles.
+
 ### Le tri
 
 1. **Regroupement et doublons** : tous les résultats sont rassemblés dans une seule liste. Les doublons
@@ -293,8 +299,9 @@ principale OpenAlex retrouvait les 15 études déjà connues (liste en annexe).
 3. **Tri sur texte complet** : même principe, sur l'article entier.
 4. **Désaccords** : une troisième lecture, ciblée sur le seul point de désaccord. Si le désaccord
    persiste, Guillaume tranche, et sa décision est notée.
-5. **Petit essai d'abord** : les deux agents trient d'abord **50 résultats** tirés au hasard. Si leur
-   accord est trop faible, on précise les consignes avant de trier le reste.
+5. **Petit essai d'abord** : les deux agents trient d'abord **50 résultats** tirés au hasard. Ils
+   doivent être d'accord sur **au moins 45 sur 50** (90 %). Sinon, on précise les consignes et on refait
+   un essai sur 50 autres résultats, avant de trier le reste.
 6. **Ce qui est publié** :
    - les recherches exactes, avec leur date et le nombre de résultats ;
    - la liste complète des études gardées et écartées, avec le code de raison ;
@@ -785,6 +792,16 @@ Guillaume a aussi validé les définitions bon / moyen / faible de la transparen
 S'y ajoutent des précisions qui ne changent aucune règle (partie 5.1 et consignes du thème) : une étude
 sans matchs avec public ne répond pas à la sous-question ; une part compte comme un écart ; les
 chiffres lus seulement sur un graphique ou dans des annexes non lues ne sont pas recopiés.
+
+### Version 1.3 (22/12/2026) : trois points fixés avant l'enregistrement sur OSF
+
+Le formulaire d'enregistrement d'OSF a montré que le protocole laissait des points ouverts. Aucune
+recherche ni aucun tri n'avait commencé.
+1. **Seuil d'accord du tri** (partie 3) : au moins 45 résultats sur 50 lors de l'essai. C'est un choix
+   raisonné, pas une norme.
+2. **Mise à jour annuelle de la recherche** (partie 3).
+3. **Les thèses de doctorat sont gardées** (partie 2), traitées comme des études non relues par une
+   revue. C'était l'intention depuis la version 1.0, mais ce n'était pas écrit.
 
 ---
 
