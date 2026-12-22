@@ -42,7 +42,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   <h1>{t.theme.question}</h1>
   <p class="chapeau">{t.theme.introduction}</p>
   <div class="etat">
-    {t.enAttente ? <span>Protocol published. The search for studies has not started yet.</span> : <>
+    {t.enAttente ? <span>Protocol published. The list of studies is not published yet.</span> : <>
     <span class="pt"><i class="r f"></i><b>{t.etats.verifiee}</b> studies verified</span>
     <span class="pt"><i class="r d"></i><b>{t.etats["en-lecture"]}</b> being read</span>
     <span class="pt"><i class="r"></i><b>{t.etats["a-lire"]}</b> to read</span></>}
@@ -72,7 +72,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
         <li><a class="question" href={lien.question(id, q.id)}>
           <Verdict verdict={v.verdict} attente={t.enAttente} />
           <div><h3>{q.titre}</h3><p>{t.enAttente ? `Main measure: ${q.mesures?.principale ?? q.mesure}.` : v.pourquoi}</p>
-            <div class="pts">{etudes.length ? <>{etudes.map((e) => <i class={e.etat_lecture === "verifiee" ? "r f" : rond(e.etat_lecture)} aria-hidden="true"></i>)}<span>{resume}</span></> : <span style="margin:0">{t.enAttente ? "Studies not searched for yet" : "No study yet"}</span>}</div></div>
+            <div class="pts">{etudes.length ? <>{etudes.map((e) => <i class={e.etat_lecture === "verifiee" ? "r f" : rond(e.etat_lecture)} aria-hidden="true"></i>)}<span>{resume}</span></> : <span style="margin:0">{t.enAttente ? "List of studies not published yet" : "No study yet"}</span>}</div></div>
           <span class="voir">{t.enAttente ? "See the question" : "See the evidence"} <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
         </a></li>
       );
@@ -162,7 +162,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   </div>
   <div>
     <h2>Check our rules first</h2>
-    <p>Now is the best time to tell us that a question is badly put, a rule is unfair, or a search term is missing. Any later change is dated and explained.</p>
+    <p>Tell us if a question is badly put, a rule is unfair, or a search term is missing. Any change to the protocol is dated and explained.</p>
     <a class="suite" href={lien.protocole(id)}>Read the protocol <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a><br />
     <a class="suite" href={`${DEPOT}/issues/new`}>Comment on it on GitHub <svg class="ic" aria-hidden="true"><use href="#i-externe" /></svg></a>
   </div>

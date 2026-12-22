@@ -42,7 +42,7 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     <h1>{q.titre}</h1>
     {t.enAttente ? <>
       <div class="verdict v-attente"><svg class="ic" aria-hidden="true"><use href="#i-horloge" /></svg>No verdict yet</div>
-      <p class="pourquoi">The search for studies has not started yet. This does not mean that nobody has studied the question: we have not looked yet.</p>
+      <p class="pourquoi">The list of studies found is not published yet, so there is nothing to conclude. This does not mean that nobody has studied the question.</p>
     </> : <>
     <div class={`verdict v-${c}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[v.verdict]}</div>
     <p class="pourquoi">{v.pourquoi}</p>
