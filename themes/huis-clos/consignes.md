@@ -21,6 +21,9 @@ For each question the study addresses (see `questions.yaml`):
    - A fallback counts as `repli` only if the paper gives **that measure itself** (for example the
      share of home wins in both groups). A test on the distribution of wins, draws and losses, or on
      observed versus expected counts, is a `test-auteurs`.
+   - For a fallback, write in `mesure` the **exact name** given in `mesures.repli` of
+     `questions.yaml` (for example `share of home wins`): the platform uses it to apply the order.
+     The paper's own wording goes in the quote.
    - If none has, also copy **the authors' own test of the same question** (a model coefficient, a
      test on a related measure such as the distribution of wins, draws and losses, or a combined
      score): `role_mesure: test-auteurs`. Describe exactly what it measures in `mesure`. If the paper

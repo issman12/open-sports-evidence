@@ -698,8 +698,8 @@ lue le 11/12/2026) ne prévoyait pas encore. **Tous ces besoins ont été constr
 (étapes C8 et C9, `docs/plateforme/conception.md`, partie 8) :
 
 1. **Note globale calculée, pas donnée par l'agent** (partie 4). La note globale = la plus basse des
-   notes de H1 à H6, de la taille et de la cohérence. La transparence est exclue. Aujourd'hui, la fiche
-   a un champ `globale` rempli par la lecture. Il faudrait que `qualite.yaml` puisse dire quels
+   notes de H1 à H6, de la taille et de la cohérence. La transparence est exclue. Le 11/12/2026, la fiche
+   avait un champ `globale` rempli par la lecture. Il fallait que `qualite.yaml` puisse dire quels
    critères entrent dans la note globale.
 2. **Sens d'une mesure** (partie 5.3) : un champ par résultat, « une valeur plus grande favorise
    l'équipe qui reçoit : oui / non ». La règle du sens doit en tenir compte. Plus généralement : « une
@@ -759,7 +759,8 @@ Ces changements viennent de la construction, par la plateforme, des 11 besoins l
 4. **Les consignes propres au thème**, destinées aux agents, sont écrites en anglais dans
    `themes/huis-clos/consignes.md`. Elles reprennent les parties 4 et 5, sans rien y ajouter, sauf une
    précision : l'effet doit toujours comparer A à B. Si l'article ne le donne que dans l'autre sens,
-   l'agent ne le retourne pas, et note l'effet comme « non rapporté ».
+   l'agent ne le retourne pas, et note l'effet comme « non rapporté ». *(Remplacé par la version 1.2,
+   point 2 : l'effet est recopié tel quel, et l'agent dit comment il se lit.)*
 5. **Les textes affichés sur le site** (questions, groupes, raisons d'exclusion) sont en anglais, comme
    le reste du site.
 
