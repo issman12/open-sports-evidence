@@ -193,6 +193,14 @@ describe("C9 : choix de la mesure, sens publié, comparaison principale (retours
     // La principale garde la priorité quand elle donne un sens.
     expect(sensDeLEtude(resultatsRetenus([res({ role_mesure: "principale", effet: NUL, significatif_selon_auteurs: "non" }), test], qPays)).sens).toBe("pas-d-effet");
   });
+  it("deux mesures de repli : la première déclarée qui donne un sens, jamais un mélange", () => {
+    const q = { mesures: { principale: "yellow cards", repli: ["fouls", "all cards"] } };
+    const principale = res({ role_mesure: "principale", mesure: "yellow cards", ...sansTest });
+    const fautes = res({ role_mesure: "repli", mesure: "Fouls", effet: BAISSE });
+    const cartons = res({ role_mesure: "repli", mesure: "all cards", effet: NUL, significatif_selon_auteurs: "non" });
+    expect(sensDeLEtude(resultatsRetenus([principale, cartons, fautes], q)).sens).toBe("baisse");
+    expect(sensDeLEtude(resultatsRetenus([principale, cartons, { ...fautes, ...sansTest }], q)).sens).toBe("pas-d-effet");
+  });
   it("lecture_effet : l'effet recopié tel quel est remis dans le sens A comparé à B", () => {
     const diff = (valeur: string, bas: string, haut: string) => ({ type: "difference", nature: "difference", valeur, marge_basse: bas, marge_haute: haut, niveau_marge: "95%" });
     // « avant moins après » = 0.3 [0.1 ; 0.5] : après (A) est plus bas que avant (B).
