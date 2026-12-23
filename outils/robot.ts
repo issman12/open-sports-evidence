@@ -30,7 +30,7 @@ switch (process.argv[2]) {
     console.log("Usage: robot.ts places | commentaire | expirer | recevoir | traiter");
     break;
   case "places":
-    console.log((await synchroniserPlaces(depot, racine)).join("\n") || "No slot to create.");
+    console.log((await synchroniserPlaces(depot, racine, 1000)).join("\n") || "No slot to create.");
     break;
   case "commentaire": {
     const e = evenement();

@@ -31,6 +31,10 @@ export const Place = z.object({
   faite_par: Compte.nullable(),
   /** Comptes dont la lecture pour cette place a été refusée : ils ne peuvent plus lire une autre place de l'étude. */
   anciens: z.array(Compte).default([]),
+  /** Comptes dont l'agent n'a pas pu obtenir le texte de l'étude. À partir de 2, l'étude n'est plus proposée. */
+  sans_texte: z.array(Compte).default([]),
+  /** L'adresse du texte (etudes.yaml, texte_url) au moment de ces échecs : une nouvelle adresse les efface. */
+  texte_essaye: z.string().nullable().default(null),
   /** Pour une place C : les points à revoir (clé et question), jamais les réponses de A et B. */
   points: z.array(z.object({ cle: z.string(), libelle: z.string() })).default([]),
 });

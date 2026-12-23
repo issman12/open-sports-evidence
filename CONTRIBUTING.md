@@ -21,8 +21,8 @@ This is the main way to help. Your agent does most of the work; you stay in cont
 
 1. show you the plan, and a reminder the first time;
 2. book the next study at the project desk;
-3. get the paper: the free full text, or a PDF you obtained with your own legal access (it never leaves
-   your computer);
+3. get the paper from a legal, free source. You have nothing to download: if a paper cannot be obtained,
+   your agent gives the study back and takes another one;
 4. read it and fill in the record, following the [instructions](ose/consignes/evidence/SKILL.md);
 5. check the record: every quote must be found word for word in the paper;
 6. show you a summary, then seal the record and open a pull request in your name.

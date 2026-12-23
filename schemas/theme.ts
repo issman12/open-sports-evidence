@@ -106,6 +106,8 @@ export const Etude = z
     statut: z.enum(["retenue", "ecartee", "a-trier"]),
     raison_exclusion: z.string().optional(),
     acces: z.enum(["libre", "payant", "inconnu"]),
+    titre_original: z.string().min(5).optional().describe("Titre dans la langue de l'article, si « titre » est une traduction : sert à vérifier que le texte obtenu est le bon"),
+    texte_url: z.url({ protocol: /^https?$/ }).optional().describe("Adresse légale où le texte intégral se télécharge (PDF, page web, XML d'Europe PMC, Word) ; essayée en premier"),
     etat_lecture: EtatLecture.optional(),
     questions: z.array(Identifiant).default([]),
     article_essai: z

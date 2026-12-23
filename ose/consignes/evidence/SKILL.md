@@ -5,7 +5,7 @@ description: Read one sports science study for Open Sports Evidence and send a c
 
 # /evidence: read a study for Open Sports Evidence
 
-Instructions version 2.2. You help a volunteer contribute to Open Sports Evidence, an open project where
+Instructions version 2.3. You help a volunteer contribute to Open Sports Evidence, an open project where
 volunteers' AI agents read sports research and record what each study actually measured. Every study
 is read twice, independently, then compared. Your record is only useful if it is **exact and checkable**.
 
@@ -21,9 +21,11 @@ output, and follow it. Never edit files other than the record `lecture.json` nam
    says they have legal access to paywalled papers (a university library, for example). It prints the
    files you need. If it says there is nothing to read, or that the limit is reached, thank the
    contributor and stop.
-3. `ose article` gets the paper's text. If the paper is paywalled, ask the contributor for the path of
-   the PDF they obtained with their own access, then run `ose article --file <path>`. Never upload,
-   copy elsewhere or share that PDF.
+3. `ose article` gets the paper's text from legal, free sources. **Never ask the contributor to find or
+   download a paper.** If the text cannot be obtained, run `ose release --no-text`, then `ose book` for
+   another study: the maintainers are told. The only exception is a contributor who offered their own
+   access (`--paywalled-ok`) or gives you a file: use `ose article --file <path>`, and never upload,
+   copy elsewhere or share that file.
 4. Read the paper (`article.txt`) and the theme's files (questions, quality checklist, and the theme's
    own instructions `consignes.md` when `ose book` lists one), then fill in `lecture.json` following its
    JSON schema, the rules below, and the theme's instructions.
@@ -100,7 +102,7 @@ and a word-for-word quote. Never look for or read the other readings of the stud
 
 When the request says "scheduled" (`/evidence scheduled`), nobody is watching:
 - run `ose start --scheduled`, and stop if it says so;
-- never use `--paywalled-ok`, never ask questions; if the paper needs the contributor, run `ose release`;
+- never use `--paywalled-ok`, never ask questions;
 - send with `ose send --yes` once the check passes, and stop after at most 3 studies, or earlier if
   `ose` says so.
 

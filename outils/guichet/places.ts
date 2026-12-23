@@ -13,6 +13,7 @@ export const ETIQUETTES = {
   acces: { nom: "needs access", couleur: "d1242f", description: "Paywalled: needs a contributor with legal access" },
   fictif: { nom: "sample theme", couleur: "f4bf72", description: "Made-up theme, to test the platform" },
   decision: { nom: "decision needed", couleur: "8250df", description: "A human must settle a disagreement" },
+  texte: { nom: "text needed", couleur: "d1242f", description: "Agents cannot get the full text of this study" },
   verification: { nom: "check needed", couleur: "d1242f", description: "An automatic check needs a human" },
 } as const;
 
@@ -52,6 +53,7 @@ export function corpsTicket(p: PlaceT, etude: { citation: string; titre: string;
     `**Status: ${MOTS_ETAT[p.etat]}**${p.reservation ? ` by @${p.reservation.compte}, until ${p.reservation.expire.replace("T", " ").slice(0, 16)} UTC${p.reservation.prolongee ? " (extended)" : ""}` : ""}`,
   ];
   if (p.acces === "payant") lignes.push("", "🔒 Paywalled. By booking it, you confirm you have legal access to the full text. Never share the PDF.");
+  if (p.sans_texte.length) lignes.push("", `📄 The full text could not be obtained by: ${p.sans_texte.map((c) => `@${c}`).join(", ")}.`);
   if (p.points.length) lignes.push("", "Answer only these points, from the paper:", ...p.points.map((x) => `- \`${x.cle}\`: ${x.libelle}`));
   lignes.push(
     "",

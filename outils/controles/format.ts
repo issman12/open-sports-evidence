@@ -9,9 +9,9 @@ import { Lecture, LectureC, SOURCES_LIBRES, type LectureCT, type LectureT } from
 import type { ThemeCharge } from "../themes.ts";
 
 /** Version en cours des consignes générales des agents (fixée avec /evidence, étape C6). */
-export const VERSION_CONSIGNES = "2.2";
+export const VERSION_CONSIGNES = "2.3";
 /** Versions des consignes encore acceptées : 2.1 n'ajoute que des champs facultatifs, utilisés par les thèmes qui les déclarent. */
-export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2"];
+export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2", "2.3"];
 
 export type ResultatFormat<T> = { ok: true; lecture: T; problemes: [] } | { ok: false; lecture?: T; problemes: string[] };
 

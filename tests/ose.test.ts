@@ -44,7 +44,7 @@ beforeEach(async () => {
   racine = mkdtempSync(join(tmpdir(), "ose-depot-"));
   maison = mkdtempSync(join(tmpdir(), "ose-maison-"));
   process.env.OSE_HOME = join(maison, ".ose");
-  for (const d of ["themes", "schemas"]) cpSync(join(process.cwd(), d), join(racine, d), { recursive: true });
+  for (const d of [join("themes", T), "schemas"]) cpSync(join(process.cwd(), d), join(racine, d), { recursive: true });
   cles = await nouvellesCles();
   mkdirSync(join(racine, "cles"));
   writeFileSync(join(racine, "cles", "lectures.age.pub"), cles.publique + "\n");
@@ -119,6 +119,33 @@ describe("ose, de bout en bout", () => {
     expect(await envoyer(c, { oui: true })).toBe(CODES.aCorriger);
     expect(await rendre(c)).toBe(CODES.ok);
     expect(lirePlace(depot.tousLesTickets.find((t) => t.etiquettes.includes("slot A") && lirePlace(t)?.etude === "ahmed-2022")!)?.etat).toBe("libre");
+  });
+});
+
+describe("ose, quand le texte est introuvable (étape C10)", () => {
+  it("rend la place sans rien demander au contributeur, prévient les responsables, et passe à une autre étude", async () => {
+    // Une étude du thème sans article inventé, comme dans un vrai thème.
+    const f = join(racine, "themes", T, "etudes.yaml");
+    writeFileSync(f, readFileSync(f, "utf8").replace("  article_essai: articles/ahmed-2022.txt\n", "  texte_url: https://journal.example/ahmed\n"));
+    const robots = "Checking your browser before accessing the site. Pre-training stretching and muscle strains in amateur rugby league";
+    c.catalogues = async () => ["https://repository.example/ahmed.pdf"];
+    c.telecharger = async (u) => (u.includes("journal") ? { statut: "ok", texte: robots, format: "html" } : { statut: "echec", raison: "the site answered 403 Forbidden" });
+    await demarrer(c, { programme: false }); await reserver(c, { payant: false }); dit();
+    const ticket = lireEtat().en_cours!.ticket;
+    expect(await rendre(c, { sansTexte: true })).toBe(CODES.arret); // pas avant d'avoir essayé
+    expect(await article(c, {})).toBe(CODES.sansTexte);
+    const s = dit();
+    expect(s).toContain("(2 addresses tried)");
+    expect(s).toContain("Do NOT ask the contributor");
+    expect(await rendre(c, { sansTexte: true })).toBe(CODES.ok);
+    const demande = depot.tousLesTickets.find((t) => t.etiquettes.includes("text needed"))!;
+    expect(demande.corps).toContain("https://journal.example/ahmed (only ");
+    expect(demande.corps).toContain("https://repository.example/ahmed.pdf (the site answered 403 Forbidden)");
+    expect(lirePlace(depot.tousLesTickets.find((t) => t.numero === ticket)!)).toMatchObject({ etat: "libre", sans_texte: [MOI], texte_essaye: "https://journal.example/ahmed" });
+    // L'étude suivante, et cet échec ne compte pas dans la limite de 3 études.
+    expect(await reserver(c, { payant: false })).toBe(CODES.ok);
+    expect(lireEtat().en_cours!.etude).toBe("nakamura-2024");
+    expect(lireEtat().lancements.at(-1)).toMatchObject({ sans_texte: 1, reservations: [lireEtat().en_cours!.ticket] });
   });
 });
 

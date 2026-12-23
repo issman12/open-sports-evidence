@@ -3,6 +3,15 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## 0.4.0 (23/12/2026)
+
+- Contributors never have to download a paper: the tool tries every known legal address, reads PDF, web pages,
+  Europe PMC XML and Word files, and checks that the document is the right paper.
+- When a text cannot be obtained, the agent gives the study back and takes another one; maintainers get a
+  "text needed" ticket and answer with `/text https://…`.
+- Studies open in waves: at most 20 at a time per theme.
+- Agent instructions 2.3.
+
 ## 0.3.0 (18/12/2026)
 
 After a trial of the "behind closed doors" theme on 3 studies:

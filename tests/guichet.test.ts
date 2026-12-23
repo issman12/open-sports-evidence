@@ -58,12 +58,13 @@ function fusionnerDansLeDepot(pr: number) {
 
 const placeDe = (lettre: string) => depot.tousLesTickets.find((t) => lirePlace(t)?.etude === ETUDE && lirePlace(t)?.place === lettre)!;
 const dit = async (compte: string, numero: number, texte: string, association = "NONE") => (await commande(depot, racine, { numero, auteur: compte, association, texte, surPullRequest: false, estRobot: false }, heure)).reponse ?? "";
-const traiterMaintenant = () => traiter({ racine, depot, cleSecrete: cles.secrete, maintenant: heure, telecharger: async (u) => (u === URL_ARTICLE ? { statut: "ok", texte: article, format: "texte" } : { statut: "echec", raison: "the site answered 503" }) });
+const traiterMaintenant = () => traiter({ racine, depot, cleSecrete: cles.secrete, maintenant: heure, catalogues: async () => [], telecharger: async (u) => (u === URL_ARTICLE ? { statut: "ok", texte: article, format: "texte" } : { statut: "echec", raison: "the site answered 503" }) });
 const fichiers = () => readdirSync(join(racine, "themes", T, "lectures", ETUDE)).sort();
 
 beforeEach(async () => {
   racine = mkdtempSync(join(tmpdir(), "ose-guichet-"));
-  cpSync(join(process.cwd(), "themes"), join(racine, "themes"), { recursive: true });
+  // Seulement le thème fictif : les vrais thèmes changent, ces tests non.
+  cpSync(join(process.cwd(), "themes", T), join(racine, "themes", T), { recursive: true });
   cpSync(join(process.cwd(), "tests", "fixtures"), join(racine, "fixtures"), { recursive: true });
   rmSync(join(racine, "themes", T, "lectures", ETUDE), { recursive: true, force: true });
   // Ces tests suivent le cas réel (article téléchargé) : on retire les articles inventés du thème fictif.
@@ -71,7 +72,7 @@ beforeEach(async () => {
   writeFileSync(fEtudes, readFileSync(fEtudes, "utf8").replace(/^ {2}article_essai: .*\n/gm, ""));
   depot = new DepotSimule();
   cles = await nouvellesCles();
-  article = [...new Set([...listerCitations(lecture("x", "A"))].map((c) => c.texte))].join("\n") + "\n384 players were analysed.\n";
+  article = "Pre-training stretching and muscle strains in amateur rugby league\n" + "Filler sentence of the made-up paper. ".repeat(100) + [...new Set([...listerCitations(lecture("x", "A"))].map((c) => c.texte))].join("\n") + "\n384 players were analysed.\n";
   heure = new Date("2026-12-09T10:00:00Z");
   await synchroniserPlaces(depot, racine);
 });
@@ -226,6 +227,17 @@ describe("ce qui est refusé, et ce qui attend", () => {
     // Les citations du modèle viennent d'un autre article : l'article inventé d'Ahmed 2022 ne les contient pas.
     expect(await traiterMaintenant()).toEqual([`✗ ${T}/${ETUDE}: reading A by marie-d refused`]);
     expect(depot.commentaires.at(-1)!.texte).toContain("quotes not found word for word");
+  });
+  it("les citations sont cherchées à l'adresse connue du projet, pas dans un faux article donné par le contributeur", async () => {
+    const f = join(racine, "themes", T, "etudes.yaml");
+    writeFileSync(f, readFileSync(f, "utf8").replace(`  doi: 10.0000/example.${ETUDE}\n`, `  doi: 10.0000/example.${ETUDE}\n  texte_url: https://journal.example/vrai.pdf\n`));
+    const a = placeDe("A").numero;
+    await dit("marie-d", a, "/book");
+    const l = lecture("marie-d", "A");
+    l.resultats[0].citation.texte = "Stretching halved the number of muscle strains.";
+    const pr = await envoyer(l, a); await recevoir(depot, racine, pr, heure); fusionnerDansLeDepot(pr);
+    const faux = article + "\nStretching halved the number of muscle strains.";
+    expect(await traiter({ racine, depot, cleSecrete: cles.secrete, maintenant: heure, catalogues: async () => [], telecharger: async (u) => ({ statut: "ok", texte: u.includes("vrai") ? article : faux, format: "texte" }) })).toEqual([`✗ ${T}/${ETUDE}: reading A by marie-d refused`]);
   });
   it("refuse une lecture modifiée après son reçu", async () => {
     const a = placeDe("A").numero;

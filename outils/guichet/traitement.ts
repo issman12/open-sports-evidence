@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { join } from "node:path";
 import { parseDocument } from "yaml";
 import { ControleServeur, Fiche, Recu, SOURCES_LIBRES, type ControleServeurT, type LectureCT, type LectureT, type PlaceT, type RecuT } from "../../schemas/index.ts";
+import { documents, type OutilsAcces, type Tentative } from "../controles/acces.ts";
 import { REESSAI, telechargerArticle, type TexteArticle } from "../controles/article.ts";
 import { listerCitations, verifierCitations } from "../controles/citations.ts";
 import { comparer } from "../controles/comparer.ts";
@@ -32,6 +33,7 @@ export type Options = {
   cleSecrete: string;
   maintenant: Date;
   telecharger?: (url: string) => Promise<TexteArticle>;
+  catalogues?: OutilsAcces["catalogues"];
 };
 
 type Entree = { compte: string; recu: RecuT; controle: ControleServeurT | null; scelle: boolean; clair: boolean };
@@ -125,20 +127,31 @@ export async function traiter(o: Options): Promise<string[]> {
               : { statut: "acceptee", raisons: [], citations: "verifiees-en-ligne", essais };
           } else if (!libre) controle = { statut: "acceptee", raisons: [], citations: "verifiees-localement", essais };
           else {
-            const article = await telecharger(acces!.url!);
-            if (article.statut === "echec") {
+            // Les adresses connues du projet d'abord ; celle donnée par le contributeur seulement si aucune ne marche.
+            const tentatives: Tentative[] = [];
+            const cible = { titre: infoEtude?.titre ?? "", titre_original: infoEtude?.titre_original, doi: infoEtude?.doi ?? null, texte_url: infoEtude?.texte_url };
+            let meilleur: ReturnType<typeof verifierCitations> | null = null;
+            const examiner = async (docs: ReturnType<typeof documents>) => {
+              for await (const d of docs) {
+                const b = verifierCitations(lecture!, d.article.texte);
+                if (!meilleur || b.manquantes.length < meilleur.manquantes.length) meilleur = b;
+                if (!b.manquantes.length) return;
+              }
+            };
+            const outils = { telecharger, catalogues: o.catalogues };
+            await examiner(documents(cible, outils, tentatives));
+            if (!meilleur) await examiner(documents({ ...cible, doi: null, texte_url: acces!.url! }, outils, tentatives));
+            const b = meilleur as ReturnType<typeof verifierCitations> | null;
+            if (!b) {
               const depuis = new Date(essais[0]).getTime();
               const fini = o.maintenant.getTime() - depuis >= REESSAI.joursMaximum * 86400_000;
-              controle = { statut: "en-attente", raisons: [`The paper could not be downloaded (${article.raison}).${fini ? " Tried for 7 days: a human will look at it." : ` Tried again every ${REESSAI.intervalleHeures} hours for ${REESSAI.joursMaximum} days.`}`], citations: "en-attente", essais };
+              controle = { statut: "en-attente", raisons: [`The paper could not be downloaded (${tentatives.at(-1)?.raison ?? "no address"}).${fini ? " Tried for 7 days: a human will look at it." : ` Tried again every ${REESSAI.intervalleHeures} hours for ${REESSAI.joursMaximum} days.`}`], citations: "en-attente", essais };
               if (fini && !verifsOuvertes.some((v) => v.corps.includes(`<!-- ose-check ${nom}/${e.compte} -->`))) {
                 await o.depot.creerTicket(`Check needed: the paper of ${citation.citation} cannot be downloaded`, `The reading by @${e.compte} (slot ${e.recu.place}) has been waiting for 7 days: ${acces!.url} cannot be downloaded by the checks.\n\nA maintainer can check the quotes by hand, or ask for another legal source.\n\n<!-- ose-check ${nom}/${e.compte} -->`, [ETIQUETTES.verification.nom]);
               }
-            } else {
-              const b = verifierCitations(lecture!, article.texte);
-              controle = b.manquantes.length
-                ? { statut: "refusee", raisons: [`${b.manquantes.length} of ${b.total} quotes not found word for word in the paper: ${b.manquantes.map((m) => m.champ).join(", ")}.`], citations: "en-attente", essais }
-                : { statut: "acceptee", raisons: [], citations: "verifiees-en-ligne", essais };
-            }
+            } else controle = b.manquantes.length
+              ? { statut: "refusee", raisons: [`${b.manquantes.length} of ${b.total} quotes not found word for word in the paper: ${b.manquantes.map((m) => m.champ).join(", ")}.`], citations: "en-attente", essais }
+              : { statut: "acceptee", raisons: [], citations: "verifiees-en-ligne", essais };
           }
         }
         ecrireJson(join(dossier, `${e.compte}.controle.json`), controle);
@@ -167,7 +180,7 @@ export async function traiter(o: Options): Promise<string[]> {
       const desaccords = comparer(A, B, t).desaccords;
       if (desaccords.length && !C) {
         if (!placeDe("C")) {
-          const place: PlaceT = { theme: t.theme.id, etude, place: "C", acces: placeDe("A")?.place.acces ?? "inconnu", fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], points: desaccords.map((d) => ({ cle: d.cle, libelle: d.libelle })) };
+          const place: PlaceT = { theme: t.theme.id, etude, place: "C", acces: placeDe("A")?.place.acces ?? "inconnu", fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], sans_texte: [], texte_essaye: null, points: desaccords.map((d) => ({ cle: d.cle, libelle: d.libelle })) };
           const numero = await o.depot.creerTicket(titreTicket(place, citation.citation), corpsTicket(place, citation), etiquettesPlace(place));
           places.push({ ticket: { numero, titre: "", corps: corpsTicket(place, citation), ouvert: true, etiquettes: etiquettesPlace(place), assignes: [] }, place });
           journal.push(`… ${nom}: readings A and B disagree on ${desaccords.length} points; slot C opened (#${numero})`);
