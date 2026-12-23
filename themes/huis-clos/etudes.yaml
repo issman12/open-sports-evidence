@@ -930,6 +930,457 @@
   questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2107.07561"
+# Études lues sur leur résumé, faute de texte complet libre (protocole 5.8). Ordre tiré au sort (graine 20261226).
+- id: humphreys-2022
+  court: "Humphreys 2022"
+  citation_courte: "Humphreys, Marsella and Perez 2022"
+  titre: "The effect of monitoring and crowds on crime and law enforcement: A natural experiment from European football"
+  doi: null
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://ideas.repec.org/p/wvu/wpaper/22-08.html"
+- id: fernandez-cortes-2023
+  court: "Fernández-Cortés 2023"
+  citation_courte: "Fernández-Cortés et al. 2023"
+  titre: "Influence of Game Indicators on the Ranking of Teams in the Spanish Soccer League"
+  doi: "10.3390/app13148097"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4384067709"
+- id: leite-2025
+  court: "Leite 2025"
+  citation_courte: "Leite, da Silva and Almeida 2025"
+  titre: "Impact of crowd support on home advantage in highly attended European professional football teams: a comparison between pre-, during, and post-COVID-19 periods"
+  doi: "10.1080/1612197x.2025.2495680"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4409691596"
+- id: zou-2023
+  court: "Zou 2023"
+  citation_courte: "Zou 2023"
+  titre: "A Study of Home Audiences Affects the Team’s Performance"
+  doi: "10.54097/hset.v47i.8181"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4376142105"
+- id: zheng-2023
+  court: "Zheng 2023"
+  citation_courte: "Zheng et al. 2023"
+  titre: "An investigation into the effect of audiences on the soccer penalty kick"
+  doi: "10.1080/24733938.2023.2285963"
+  statut: retenue
+  acces: payant
+  questions: [jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4388944971"
+- id: jimenez-sanchez-2020
+  court: "Jiménez Sánchez 2020"
+  citation_courte: "Jiménez Sánchez and Lavín 2020"
+  titre: "Home advantage in European soccer without crowd"
+  doi: "10.1080/14660970.2020.1830067"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3091881834"
+- id: zhang-2026
+  court: "Zhang 2026"
+  citation_courte: "Zhang and Bae 2026"
+  titre: "Do stadium attendances really influence soccer game's outcome? New evidence from the COVID-19 influence and the playing-behind-closed-door policy"
+  doi: "10.1108/sbm-07-2025-0173"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7213361378"
+- id: ramchandani-2021
+  court: "Ramchandani 2021"
+  citation_courte: "Ramchandani and Millar 2021"
+  titre: "Investigating the “Twelfth Man” Effect in Five European Domestic Football Leagues: A COVID-19 Induced Natural Experiment"
+  doi: "10.1080/24704067.2021.1951614"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3164385752"
+- id: humphreys-2026
+  court: "Humphreys 2026"
+  citation_courte: "Humphreys, Marsella and Pérez 2026"
+  titre: "The Effect of Monitoring and Crowds on Referee Behavior: A Natural Experiment From European Football"
+  doi: "10.1177/15586235261456650"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7167598809"
+- id: reade-2022
+  court: "Reade 2022"
+  citation_courte: "Reade, Schreyer and Singleton 2022"
+  titre: "Eliminating supportive crowds reduces referee bias"
+  doi: null
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, hors-covid]
+  etat_lecture: a-lire
+  resume_url: "https://ideas.repec.org/a/bla/ecinqu/v60y2022i3p1416-1436.html"
+- id: subak-2021
+  court: "Subak 2021"
+  citation_courte: "Subak 2021"
+  titre: "Home Advantage and Audience Effect Analysis of Turkish Super League in Covid-19 Season"
+  doi: "10.31031/rism.2021.07.000674"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4286546225"
+- id: ferraresi-2023
+  court: "Ferraresi 2023"
+  citation_courte: "Ferraresi and Gucciardi 2023"
+  titre: "Team performance and the perception of being observed: Experimental evidence from top-level professional football"
+  doi: null
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://ideas.repec.org/a/bpj/germec/v24y2023i1p1-31n4.html"
+- id: philipson-2026
+  court: "Philipson 2026"
+  citation_courte: "Philipson 2026"
+  titre: "Yellow fever: an investigation into referee consistency in the ‘Big 5’ leagues of European football using a bivariate mean-parameterized Conway–Maxwell–Poisson copula model"
+  doi: "10.1093/jrsssa/qnag014"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7129504888"
+- id: buhren-2026
+  court: "Bühren 2026"
+  citation_courte: "Bühren and Jung 2026"
+  titre: "Performing without Pressure? The Effect of Ghost Games on Effort-based and Skill-based Tasks in the German Football Bundesliga"
+  doi: "10.22610/jebs.v17i4(j).4708"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7132828028"
+- id: fischer-2022
+  court: "Fischer 2022"
+  citation_courte: "Fischer and Haucap 2022"
+  titre: "Home advantage in professional soccer and betting market efficiency: The role of spectator crowds"
+  doi: "10.1111/kykl.12291"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4214889657"
+- id: scelles-2026
+  court: "Scelles 2026"
+  citation_courte: "Scelles and Chanavat 2026"
+  titre: "Is financial regulation bad for competitive balance? Club budget constraints and performance in the UEFA men’s Champions League knockout stage before and under Financial Fair Play"
+  doi: "10.1080/16184742.2026.2745863"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7221641940"
+- id: volf-2024
+  court: "Volf 2024"
+  citation_courte: "Volf 2024"
+  titre: "The impact of Covid on the results of sports matches: Have empty stands worsened the home teams record?"
+  doi: "10.21203/rs.3.rs-4311087/v1"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://europepmc.org/article/PPR/PPR843046"
+- id: leite-2024
+  court: "Leite 2024"
+  citation_courte: "Leite and Zanetti 2024"
+  titre: "Analysis of the longitudinal effect of home advantage in the Brazilian Football Championship – Série A"
+  doi: "10.29359/bjhpa.16.4.04"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4405428718"
+- id: maimon-2026
+  court: "Maimon 2026"
+  citation_courte: "Maimon et al. 2026"
+  titre: "Separating the effects of the Video Assistant Referee and crowd size on goals, fouls and cards in Europe's five major football leagues"
+  doi: "10.1177/17479541261510999"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, public-partiel]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7242524827"
+- id: dellagrana-2023
+  court: "Dellagrana 2023"
+  citation_courte: "Dellagrana, Nunes and Silva 2023"
+  titre: "The Importance of Crowd Support and Team Quality to Home Advantage in Brazilian Soccer League First Division"
+  doi: "10.1177/00315125231169876"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4363645051"
+- id: loures-2021
+  court: "Loures 2021"
+  citation_courte: "Loures, Shikida and Fernandez 2021"
+  titre: "Rivalry with and without Crowds: An Analysis of Four Regional Soccer Tournaments in Brazil before and during the COVID-19 Pandemic"
+  doi: "10.2139/ssrn.3822740"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://europepmc.org/article/PPR/PPR341786"
+- id: van-de-ven-2011
+  court: "van de Ven 2011"
+  citation_courte: "van de Ven 2011"
+  titre: "Supporters Are Not Necessary for the Home Advantage: Evidence From Same-Stadium Derbies and Games Without an Audience"
+  doi: "10.1111/j.1559-1816.2011.00865.x"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, hors-covid]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W1893683757"
+- id: correia-oliveira-2021
+  court: "Correia-Oliveira 2021"
+  citation_courte: "Correia-Oliveira and Andrade-Souza 2021"
+  titre: "Home advantage in soccer after the break due to COVID-19 pandemic: does crowd support matter?"
+  doi: "10.1080/1612197x.2021.1934716"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3166331903"
+- id: macedo-rego-2022
+  court: "Macedo-Rego 2022"
+  citation_courte: "Macedo-Rego 2022"
+  titre: "The effect of crowd support: home advantage in football is reduced during the Coronavirus disease (COVID-19) pandemic"
+  doi: "10.1163/1568539x-bja10159"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4224657290"
+- id: magistro-2023
+  court: "Magistro 2023"
+  citation_courte: "Magistro and Wack 2023"
+  titre: "Racial Bias in Fans and Officials: Evidence from the Italian Serie A"
+  doi: "10.1177/00380385221138332"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3213710900"
+- id: santana-2021
+  court: "Santana 2021"
+  citation_courte: "Santana, Bettega and Dellagrana 2021"
+  titre: "An analysis of Bundesliga matches before and after social distancing by COVID-19"
+  doi: "10.1080/24733938.2021.1903540"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3138618907"
+- id: bhagwandeen-2024
+  court: "Bhagwandeen 2024"
+  citation_courte: "Bhagwandeen, Mohammed and Dialsingh 2024"
+  titre: "Investigating the influence of fans on home advantage outcomes in association football across Europe"
+  doi: "10.1080/14660970.2024.2333487"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4393151437"
+- id: kocsoy-2025
+  court: "Kocsoy 2025"
+  citation_courte: "Kocsoy 2025"
+  titre: "Referee bias in football: Actual vs. expected additional time"
+  doi: "10.1016/j.serev.2025.100047"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage, public-partiel, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4406572029"
+- id: martins-2022
+  court: "Martins 2022"
+  citation_courte: "Martins et al. 2022"
+  titre: "Home team’s advantage reduced without crowd support after the COVID-19 outbreak"
+  doi: "10.1080/14660970.2022.2088526"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4283026972"
+- id: varela-quintana-2025
+  court: "Varela Quintana 2025"
+  citation_courte: "Varela Quintana et al. 2025"
+  titre: "The effect of social pressure when judging favorites and underdogs"
+  doi: "10.1016/j.jebo.2025.107112"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, hors-covid]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4412107880"
+- id: pelloneova-2024
+  court: "Pelloneová 2024"
+  citation_courte: "Pelloneová 2024"
+  titre: "Home advantage in the Czech football league before, during and after the COVID-19 pandemic"
+  doi: "10.16926/sit.2024.03.05"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4402010597"
+- id: nufer-2025
+  court: "Nufer 2025"
+  citation_courte: "Nufer and Stickel 2025"
+  titre: "From Ghost Games to the Return of the Crowd: Effects of Increased Fan Attendance During and Following COVID-19 on Home Advantage in the German Soccer Bundesliga"
+  doi: "10.33423/ajm.v25i2.7676"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4409203047"
+- id: pettersson-lidbom-2010
+  court: "Pettersson-Lidbom 2010"
+  citation_courte: "Pettersson-Lidbom and Priks 2010"
+  titre: "Behavior under social pressure: Empty Italian stadiums and referee bias"
+  doi: "10.1016/j.econlet.2010.04.023"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage, hors-covid]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W2036662749"
+- id: celen-2022
+  court: "Çelen 2022"
+  citation_courte: "Çelen 2022"
+  titre: "Is home advantage lost when football matches are played behind closed doors without spectators? Evidence from top European football leagues in the Covid-19 era"
+  doi: "10.30819/iss.44-1.06"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7238460547"
+- id: morita-2023
+  court: "Morita 2023"
+  citation_courte: "Morita and Araki 2023"
+  titre: "Social pressure in football matches: an event study of ‘Remote Matches’ in Japan"
+  doi: null
+  statut: retenue
+  acces: payant
+  questions: [arbitrage, public-partiel]
+  etat_lecture: a-lire
+  resume_url: "https://ideas.repec.org/a/taf/apeclt/v30y2023i11p1522-1525.html"
+- id: endrich-2020
+  court: "Endrich 2020"
+  citation_courte: "Endrich and Gesche 2020"
+  titre: "Home-bias in referee decisions: Evidence from “Ghost Matches” during the Covid19-Pandemic"
+  doi: "10.1016/j.econlet.2020.109621"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3086011937"
+- id: isin-2023
+  court: "Işın 2023"
+  citation_courte: "Işın and Gómez 2023"
+  titre: "How the 12th Man Influences Football Matches: The Role of Fans and Referees in the Home Advantage Phenomenon"
+  doi: "10.1177/00315125231191683"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4385186274"
+- id: couto-2022
+  court: "Couto 2022"
+  citation_courte: "Couto and Sayers 2022"
+  titre: "Crowd social pressure in the Brazilian soccer league: testing home advantage and referees’ bias during the COVID-19 pandemic"
+  doi: "10.1080/1612197x.2022.2084763"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4293082077"
+- id: nevill-2022
+  court: "Nevill 2022"
+  citation_courte: "Nevill, Pearson and Webb 2022"
+  titre: "No Crowds, No Home Advantage in Football during the COVID-19 Season: Are Crowds Able to Manipulate All but the Best Referees’ Behaviour?"
+  doi: "10.1080/24704067.2022.2136102"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4308735845"
+- id: reade-2020
+  court: "Reade 2020"
+  citation_courte: "Reade, Schreyer and Singleton 2020"
+  titre: "Echoes: what happens when football is played behind closed doors?"
+  doi: null
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, arbitrage, hors-covid]
+  etat_lecture: a-lire
+  resume_url: "https://ideas.repec.org/p/rdg/emxxdp/em-dp2020-14.html"
+- id: magee-2023
+  court: "Magee 2023"
+  citation_courte: "Magee and Wolaver 2023"
+  titre: "Crowds and the Timing of Goals and Referee Decisions"
+  doi: "10.1177/15270025231160761"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4323568171"
+- id: nufer-2026-b
+  court: "Nufer 2026b"
+  citation_courte: "Nufer and Stickel 2026b"
+  titre: "Empirical analysis of fan presence effects on match results in the Bundesliga"
+  doi: "10.21203/rs.3.rs-8487291/v1"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, public-partiel, retour-public]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W7128997733"
+- id: fernandez-cortes-2022
+  court: "Fernández-Cortés 2022"
+  citation_courte: "Fernández-Cortés et al. 2022"
+  titre: "Evolution of Performance Indicators in Soccer during the Last Decade"
+  doi: "10.3390/app122412834"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile, jeu]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4311398799"
+- id: williams-2021
+  court: "Williams 2021"
+  citation_courte: "Williams and Kennedy 2021"
+  titre: "Predicting In-Play Match Decisions: Evidence from a Closed-Door Environment"
+  doi: "10.5750/jpm.v15i3.1987"
+  statut: retenue
+  acces: payant
+  questions: [arbitrage]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W3212137403"
+- id: hegarty-2023
+  court: "Hegarty 2023"
+  citation_courte: "Hegarty and Whelan 2023"
+  titre: "The Wisdom of No Crowds: The Reaction of Betting Markets to Lockdown Soccer Games"
+  doi: "10.5750/jpm.v17i2.2089"
+  statut: retenue
+  acces: payant
+  questions: [avantage-domicile]
+  etat_lecture: a-lire
+  resume_url: "https://openalex.org/W4393184314"
 - id: ari-2021
   court: "Arı 2021"
   citation_courte: "Arı and Apaydin 2021"

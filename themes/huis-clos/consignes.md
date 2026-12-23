@@ -1,7 +1,7 @@
 # Theme instructions: empty stadiums and home advantage
 
 These instructions add to the general reading instructions. They come from the theme protocol
-(`protocole/huis-clos.md`, version 1.4). If they seem to conflict with the general instructions, follow
+(`protocole/huis-clos.md`, version 1.5). If they seem to conflict with the general instructions, follow
 the general instructions.
 
 Golden rule, as everywhere: **copy, do not judge**. Never compute, convert, reverse or round a number.
@@ -260,3 +260,14 @@ factual: "anomaly", never "mistake".
 - `donnees_code`: "oui" only if the link opens and shows the files. Explain in `donnees_code.detail`
   what the paper says (for example "data said to be in the supplement, no link").
 
+## 11. Studies read from their abstract
+
+Only when the tool says that it gives you the abstract, not the paper. Protocol part 5.8.
+
+- **One result per question**: the authors' overall conclusion. No result per competition, no secondary
+  measure.
+- **Figures in the abstract** are copied as usual. **Only words**: use `dit_en_mots`, with the words of
+  `sens` for that question, and quote the exact sentence.
+- The abstract does not name the measure: `role_mesure: test-auteurs`.
+- Quality is not assessed. Leave out competitions, seasons and numbers of matches that the abstract does
+  not give. Never complete from memory or from another source.
