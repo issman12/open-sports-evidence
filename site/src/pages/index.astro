@@ -36,7 +36,7 @@ const fictif = tous.some((t) => t.theme.fictif);
         const etudes = vitrine.retenues.filter((e) => e.questions.includes(q.id));
         return (
           <a class="lg" href={lien.question(vitrine.theme.id, q.id)}>
-            <span class="q">{q.titre}</span><Verdict verdict={vitrine.verdicts.get(q.id)!.verdict} attente={vitrine.enAttente} />
+            <span class="q">{q.titre}</span><Verdict verdict={vitrine.verdicts.get(q.id)!.verdict} attente={vitrine.sansVerdict.has(q.id)} />
             <span class="pts">{etudes.length ? etudes.map((e) => <i class={`r ${rond(etatDe(e.id))}`} title={e.court}></i>) : <em class="aucune">No study yet</em>}</span>
           </a>
         );

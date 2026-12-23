@@ -76,3 +76,5 @@ blockquote footer{font:400 14px "Schibsted Grotesk Variable",sans-serif;color:va
 .calcul li.res b{color:#fff}
 .comp::first-letter{text-transform:uppercase}
 blockquote .trad{display:block;margin-top:8px;font:400 15px/1.5 "Schibsted Grotesk Variable",sans-serif;color:var(--doux);font-style:normal}
+
+.liste li>.r{margin-right:8px;vertical-align:-3px}

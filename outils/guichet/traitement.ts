@@ -228,4 +228,14 @@ function changerEtat(dossierTheme: string, etude: string, de: string[], vers: st
   }
 }
 const marquerEnLecture = (d: string, e: string) => changerEtat(d, e, ["a-lire"], "en-lecture");
-const marquerVerifiee = (d: string, e: string) => changerEtat(d, e, ["a-lire", "en-lecture"], "verifiee");
+/** Étude vérifiée : ses questions deviennent celles auxquelles la fiche répond vraiment (le tri n'en donnait qu'un aperçu). */
+function marquerVerifiee(d: string, etude: string) {
+  changerEtat(d, etude, ["a-lire", "en-lecture"], "verifiee");
+  const fiche = Fiche.parse(JSON.parse(readFileSync(join(d, "fiches", `${etude}.json`), "utf8")));
+  const f = join(d, "etudes.yaml");
+  const doc = parseDocument(readFileSync(f, "utf8"));
+  const i = (doc.toJS() as { id: string }[]).findIndex((x) => x.id === etude);
+  if (i < 0) return;
+  doc.setIn([i, "questions"], doc.createNode([...new Set(fiche.resultats.map((r) => r.question))], { flow: true }));
+  writeFileSync(f, doc.toString());
+}

@@ -84,14 +84,19 @@ describe("format d'une lecture", () => {
   it("accepte une lecture correcte", () => {
     expect(controlerLecture(A, theme).problemes).toEqual([]);
   });
+  it("accepte une question du thème que le tri n'avait pas notée pour cette étude", () => {
+    const l = copie(A) as Record<string, any>;
+    l.resultats[0].question = "sprint";
+    expect(controlerLecture(l, theme).problemes).toEqual([]);
+  });
   it("dit quoi corriger, en anglais simple", () => {
     const l = copie(A) as Record<string, any>;
-    l.resultats[0].question = "sprint"; // question du thème, mais pas de cette étude
+    l.resultats[0].question = "nage"; // pas une question du thème
     l.qualite.criteres = l.qualite.criteres.filter((c: { critere: string }) => c.critere !== "taille");
     l.tracabilite.version_protocole = "1.0";
     l.acces.url = null;
     const p = controlerLecture(l, theme).problemes.join("\n");
-    expect(p).toContain('"sprint" is not listed for this study');
+    expect(p).toContain('"nage" is not a question of this theme');
     expect(p).toContain('the criterion "taille" is missing');
     expect(p).toContain("the current one is 2.0");
     expect(p).toContain("acces.url");
