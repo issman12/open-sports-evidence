@@ -418,7 +418,9 @@ fusion, par le traitement de confiance.
 - Workflows : `guichet.yml` (commandes, expiration, création des places) et `lectures.yml` (contrôle et
   fusion des lectures, traitement de confiance chaque jour et après chaque fusion).
 - Choix techniques :
-  - le robot des lectures utilise `pull_request_target` et lit la pull request par l'API : le code
+  - le robot des lectures passe après les contrôles de chaque pull request (`workflow_run`) et toutes les
+    heures, et lit la pull request par l'API (`pull_request_target` est bloqué par GitHub dans les dépôts
+    publics depuis le 02/12/2026) ; il ne fusionne que la version exacte qu'il a contrôlée ; le code
     proposé n'est jamais exécuté, et la décision de fusion est prise par le code de la branche principale ;
   - une lecture refusée après ouverture rouvre la place ; son auteur ne peut plus lire d'autre place de
     l'étude (il en a vu le texte) ; les raisons publiées citent des champs, jamais le contenu ;

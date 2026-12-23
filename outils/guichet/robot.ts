@@ -171,16 +171,46 @@ export async function commande(depot: Depot, racine: string, c: Commentaire, mai
 export async function recevoir(depot: Depot, racine: string, numero: number, maintenant: Date): Promise<"pas-une-lecture" | "refusee" | "fusionnee"> {
   const noms = (await depot.fichiersPR(numero)).map((f) => f.nom);
   if (!noms.some((n) => /^themes\/[^/]+\/lectures\//.test(n))) return "pas-une-lecture";
+  // Relevé avant le contrôle : si la proposition change entre-temps, GitHub refusera la fusion.
+  const { sha } = await depot.pullRequest(numero);
   const themes = chargerThemes(racine);
   const bilan = await verifierEnvoi(depot, numero, themes, maintenant);
   if (!bilan.ok) {
-    await depot.commenter(numero, `This reading cannot be accepted yet:\n${bilan.problemes.map((p) => `- ${p}`).join("\n")}\n\nFix it and push again: the checks run again by themselves.`);
+    const refus = `This reading cannot be accepted yet:\n${bilan.problemes.map((p) => `- ${p}`).join("\n")}\n\nFix it and push again: the checks run again by themselves.\n\n<!-- ose ${sha} -->`;
+    // Le robot repasse toutes les heures : il ne répète pas un refus déjà écrit pour la même version.
+    if (!(await depot.commentairesDe(numero)).some((c) => c.trim() === refus)) await depot.commenter(numero, refus);
     return "refusee";
   }
   const { envoi } = bilan;
   const place = marquerEnvoyee(envoi.place.place);
   await appliquer(depot, themes, [{ numero: envoi.place.ticket.numero, place, assigne: envoi.recu.compte, fermer: false }]);
-  await depot.fusionner(numero, `Reading ${envoi.recu.place} of ${envoi.recu.theme}/${envoi.recu.etude} by ${envoi.recu.compte} (sealed)`);
+  try {
+    await depot.fusionner(numero, `Reading ${envoi.recu.place} of ${envoi.recu.theme}/${envoi.recu.etude} by ${envoi.recu.compte} (sealed)`, sha);
+  } catch (e) {
+    // La fusion a échoué : la place redevient réservée, pour que le prochain passage puisse la reprendre.
+    await appliquer(depot, themes, [{ numero: envoi.place.ticket.numero, place: envoi.place.place, assigne: envoi.recu.compte, fermer: false }]);
+    throw e;
+  }
   await depot.commenter(numero, `✅ Thank you @${envoi.recu.compte}! Your sealed reading is in. It is now opened and checked by the trusted process; the result will appear on #${envoi.recu.ticket}.`);
   return "fusionnee";
+}
+
+/**
+ * Toutes les pull requests ouvertes, l'une après l'autre. GitHub bloque « pull_request_target » dans les dépôts
+ * publics depuis le 02/12/2026 : le robot vient donc chercher les lectures. Une pull request qui échoue
+ * n'empêche pas les autres.
+ */
+export async function recevoirTout(depot: Depot, racine: string, maintenant: Date): Promise<{ fusionnees: number; journal: string[] }> {
+  const journal: string[] = [];
+  let fusionnees = 0;
+  for (const { numero } of await depot.pullRequestsOuvertes()) {
+    try {
+      const r = await recevoir(depot, racine, numero, maintenant);
+      if (r === "fusionnee") fusionnees++;
+      journal.push(`#${numero}: ${r}`);
+    } catch (e) {
+      journal.push(`::error::#${numero}: ${(e as Error).message.replace(/\s+/g, " ")}`);
+    }
+  }
+  return { fusionnees, journal };
 }

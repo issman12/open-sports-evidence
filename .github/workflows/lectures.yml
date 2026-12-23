@@ -1,17 +1,20 @@
 # Les lectures sous scellé (docs/plateforme/conception.md, point 5.4).
 #
-# À l'ouverture d'une pull request : le robot la contrôle avec le code de la branche principale, sans
-# jamais exécuter le code proposé (« pull_request_target » sans récupérer la pull request : ses fichiers
-# sont lus comme des données, par l'API). Si c'est une lecture en règle, il la fusionne.
+# Après les contrôles (« Checks ») d'une pull request, et toutes les heures : le robot regarde les pull
+# requests ouvertes avec le code de la branche principale, sans jamais récupérer ni exécuter le code proposé
+# (ses fichiers sont lus comme des données, par l'API). Si c'est une lecture en règle, il la fusionne.
+# Le passage de chaque heure sert aux nouveaux contributeurs : GitHub retient leurs « Checks » jusqu'à un accord.
+# (« pull_request_target » est bloqué par GitHub dans les dépôts publics depuis le 02/12/2026.)
 # Puis, et chaque jour : le traitement de confiance ouvre les scellés avec la clé secrète, contrôle,
 # compare, et publie les fiches. Chaque utilisation de la clé est visible dans l'historique des Actions.
 name: Readings
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    paths: ["themes/*/lectures/**"]
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
   schedule:
+    - cron: "47 * * * *"
     - cron: "41 5 * * *"
   workflow_dispatch:
 
@@ -27,6 +30,7 @@ concurrency:
 jobs:
   readings:
     name: Sealed readings
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -41,8 +45,7 @@ jobs:
       - run: npm ci
 
       - id: recevoir
-        name: Check and merge the reading
-        if: github.event_name == 'pull_request_target'
+        name: Check and merge the open readings
         run: node --experimental-strip-types outils/robot.ts recevoir
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,7 +53,7 @@ jobs:
         if: steps.recevoir.outputs.traitement == 'oui'
         run: git pull --ff-only origin "${{ github.event.repository.default_branch }}"
       - name: Trusted process
-        if: github.event_name != 'pull_request_target' || steps.recevoir.outputs.traitement == 'oui'
+        if: github.event.schedule == '41 5 * * *' || github.event_name == 'workflow_dispatch' || steps.recevoir.outputs.traitement == 'oui'
         run: node --experimental-strip-types outils/robot.ts traiter
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

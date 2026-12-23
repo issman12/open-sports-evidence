@@ -17,7 +17,10 @@ export interface Depot {
   pullRequestsOuvertes(): Promise<PullRequest[]>;
   fichiersPR(numero: number): Promise<FichierPR[]>;
   contenu(chemin: string, ref: string): Promise<string>;
-  fusionner(numero: number, titre: string): Promise<void>;
+  /** Les textes des commentaires d'un ticket ou d'une pull request. */
+  commentairesDe(numero: number): Promise<string[]>;
+  /** Fusionne exactement la version « sha » : GitHub refuse si la pull request a changé depuis. */
+  fusionner(numero: number, titre: string, sha: string): Promise<void>;
   assurerEtiquettes(): Promise<void>;
 }
 
@@ -83,8 +86,11 @@ export class DepotGitHub implements Depot {
   async contenu(chemin: string, ref: string): Promise<string> {
     return await this.appel<string>("GET", `/repos/${this.depot}/contents/${chemin.split("/").map(encodeURIComponent).join("/")}?ref=${ref}`, undefined, "application/vnd.github.raw+json");
   }
-  async fusionner(numero: number, titre: string): Promise<void> {
-    await this.appel("PUT", `/repos/${this.depot}/pulls/${numero}/merge`, { merge_method: "squash", commit_title: titre });
+  async commentairesDe(numero: number): Promise<string[]> {
+    return (await this.pages<{ body: string | null }>(`/repos/${this.depot}/issues/${numero}/comments`)).map((c) => c.body ?? "");
+  }
+  async fusionner(numero: number, titre: string, sha: string): Promise<void> {
+    await this.appel("PUT", `/repos/${this.depot}/pulls/${numero}/merge`, { merge_method: "squash", commit_title: titre, sha });
   }
   async assurerEtiquettes(): Promise<void> {
     const existantes = new Set((await this.pages<{ name: string }>(`/repos/${this.depot}/labels`)).map((l) => l.name));
@@ -123,6 +129,7 @@ export class DepotSimule implements Depot {
   async pullRequestsOuvertes() { return this.prs.filter((p) => p.ouverte).map(({ fichiers: _f, fusionnee: _m, ...p }) => p); }
   async fichiersPR(n: number) { return Object.keys(this.trouverPR(n).fichiers).map((nom) => ({ nom, statut: "added" })); }
   async contenu(chemin: string, ref: string) { const p = this.prs.find((x) => x.sha === ref)!; return p.fichiers[chemin]; }
-  async fusionner(n: number) { const p = this.trouverPR(n); p.ouverte = false; p.fusionnee = true; }
+  async commentairesDe(numero: number) { return this.commentaires.filter((c) => c.numero === numero).map((c) => c.texte); }
+  async fusionner(n: number, _titre: string, sha: string) { const p = this.trouverPR(n); if (p.sha !== sha) throw new Error("409 Head branch was modified"); p.ouverte = false; p.fusionnee = true; }
   async assurerEtiquettes() {}
 }

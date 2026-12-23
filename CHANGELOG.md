@@ -3,6 +3,13 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## Next version
+
+- The readings robot now looks for open readings itself (after their checks, and every hour): GitHub blocks the
+  trigger it used in public repositories since 2 December 2026.
+- It merges only the exact version it has checked, and does not repeat a refusal it has already written.
+- The summary of `ose check` no longer shows "Quality: undefined".
+
 ## 0.4.2 (23/12/2026)
 
 - `/evidence` never offers the made-up studies of the sample theme once a real theme is open.

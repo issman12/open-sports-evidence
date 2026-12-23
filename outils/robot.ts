@@ -4,7 +4,7 @@
  *   node --experimental-strip-types outils/robot.ts places      crée les places de lecture manquantes
  *   node --experimental-strip-types outils/robot.ts commentaire répond à /book, /release, /extend, /decide
  *   node --experimental-strip-types outils/robot.ts expirer     libère les réservations expirées
- *   node --experimental-strip-types outils/robot.ts recevoir    contrôle et fusionne une pull request de lecture
+ *   node --experimental-strip-types outils/robot.ts recevoir    contrôle et fusionne les pull requests de lecture ouvertes
  *   node --experimental-strip-types outils/robot.ts traiter     traitement de confiance (clé secrète requise)
  *
  * Variables : GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_PATH (fournies par GitHub),
@@ -13,7 +13,7 @@
  */
 import { appendFileSync, readFileSync } from "node:fs";
 import { DepotGitHub } from "./guichet/depot.ts";
-import { commande, expirerReservations, recevoir, synchroniserPlaces } from "./guichet/robot.ts";
+import { commande, expirerReservations, recevoirTout, synchroniserPlaces } from "./guichet/robot.ts";
 import { traiter } from "./guichet/traitement.ts";
 import { clesAssorties, lireClePublique, SECRET_CLE } from "./scelle/scelle.ts";
 
@@ -51,9 +51,9 @@ switch (process.argv[2]) {
     console.log((await expirerReservations(depot, racine, maintenant)).join("\n") || "No booking expired.");
     break;
   case "recevoir": {
-    const r = await recevoir(depot, racine, evenement().pull_request.number, maintenant);
-    sortie("traitement", r === "fusionnee" ? "oui" : "non");
-    console.log(r);
+    const r = await recevoirTout(depot, racine, maintenant);
+    sortie("traitement", r.fusionnees ? "oui" : "non");
+    console.log(r.journal.join("\n") || "No open pull request.");
     break;
   }
   case "traiter": {

@@ -11,7 +11,7 @@ import type { LectureCT, LectureT, RecuT } from "../schemas/index.ts";
 import { DepotSimule } from "../outils/guichet/depot.ts";
 import { ETIQUETTES, lirePlace } from "../outils/guichet/places.ts";
 import { expirer, prochainePlace, reserver } from "../outils/guichet/regles.ts";
-import { commande, expirerReservations, recevoir, synchroniserPlaces } from "../outils/guichet/robot.ts";
+import { commande, expirerReservations, recevoir, recevoirTout, synchroniserPlaces } from "../outils/guichet/robot.ts";
 import { traiter } from "../outils/guichet/traitement.ts";
 import { clesAssorties, empreinte, nouvellesCles, ouvrir, sceller } from "../outils/scelle/scelle.ts";
 import { listerCitations } from "../outils/controles/citations.ts";
@@ -204,6 +204,36 @@ describe("ce qui est refusé, et ce qui attend", () => {
     expect(await recevoir(depot, racine, pr, heure)).toBe("refusee");
     expect(depot.commentaires.at(-1)!.texte).toContain("exactly 2 new files");
     expect(depot.prs.every((p) => !p.fusionnee)).toBe(true);
+  });
+  it("passe sur toutes les pull requests ouvertes, sans répéter un refus ni se laisser bloquer par une erreur", async () => {
+    const a = placeDe("A").numero;
+    const cassee = depot.ouvrirPR("samir-b", "Broken", {});
+    const fichiersPR = depot.fichiersPR.bind(depot);
+    depot.fichiersPR = async (n) => { if (n === cassee) throw new Error("500"); return fichiersPR(n); };
+    const code = depot.ouvrirPR("samir-b", "Some code", { "outils/robot.ts": "// changed" });
+    const pr = await envoyer(lecture("marie-d", "A"), a);
+    const refus = () => depot.commentaires.filter((c) => c.numero === pr).length;
+    expect((await recevoirTout(depot, racine, heure)).fusionnees).toBe(0);
+    expect(refus()).toBe(1);
+    await recevoirTout(depot, racine, heure);
+    expect(refus()).toBe(1);
+    await dit("marie-d", a, "/book");
+    const r = await recevoirTout(depot, racine, heure);
+    expect(r.fusionnees).toBe(1);
+    expect(r.journal).toEqual([`::error::#${cassee}: 500`, `#${code}: pas-une-lecture`, `#${pr}: fusionnee`]);
+  });
+  it("ne fusionne pas une version différente de celle qui a été contrôlée", async () => {
+    const a = placeDe("A").numero;
+    await dit("marie-d", a, "/book");
+    const pr = await envoyer(lecture("marie-d", "A"), a);
+    const p = depot.prs.find((x) => x.numero === pr)!;
+    const pullRequest = depot.pullRequest.bind(depot);
+    let appels = 0;
+    depot.pullRequest = async (n) => { const v = await pullRequest(n); if (++appels === 1) return { ...v, sha: "version-precedente" }; return v; };
+    await expect(recevoir(depot, racine, pr, heure)).rejects.toThrow("409");
+    expect(p.fusionnee).toBe(false);
+    // Le passage suivant la reprend.
+    expect((await recevoirTout(depot, racine, heure)).fusionnees).toBe(1);
   });
   it("refuse après ouverture une lecture dont une citation est inventée, et rouvre la place", async () => {
     const a = placeDe("A").numero;
