@@ -8,9 +8,8 @@ on:
   issue_comment:
     types: [created]
   schedule:
-    # Toutes les 3 heures : une réservation se libère entre 48 et 51 heures. (Dépôt privé : minutes
-    # GitHub Actions limitées ; une fois le dépôt public, on pourra passer à toutes les heures.)
-    - cron: "17 */3 * * *"
+    # Toutes les heures : libère les réservations de plus de 48 heures, et ouvre l'étude suivante d'une vague.
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths: ["themes/*/etudes.yaml"]

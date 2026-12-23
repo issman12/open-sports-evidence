@@ -1,4 +1,5 @@
 ---
+import { ECHECS_TEXTE, ETUDES_OUVERTES } from "../../../../outils/guichet/regles.ts";
 import Base from "../../layouts/Base.astro";
 import { contributeurs, themes } from "../../lib/donnees.ts";
 import { DEPOT } from "../../lib/textes.ts";
@@ -15,6 +16,7 @@ const guichet = placesDuGuichet();
 const ouvertes = tous.flatMap((t) =>
   t.etudes
     .filter((e) => e.statut === "retenue" && (e.etat_lecture === "en-lecture" || e.etat_lecture === "a-lire"))
+    .filter((e) => !guichet || guichet.some((p) => p.theme === t.theme.id && p.etude === e.id))
     .map((e) => {
       const places = guichet?.filter((p) => p.theme === t.theme.id && p.etude === e.id) ?? [];
       const faites = places.filter((p) => p.etat === "faite" && p.place !== "C").length;
@@ -23,17 +25,20 @@ const ouvertes = tous.flatMap((t) =>
       const libre = places.some((p) => p.etat === "libre");
       const lecture = guichet ? enCours && !libre : e.etat_lecture === "en-lecture";
       const payant = e.acces === "payant";
+      const manque = new Set(places.flatMap((p) => p.sans_texte ?? [])).size >= ECHECS_TEXTE;
       const avancement = guichet ? ` ${faites} of 2 readings done.` : "";
       return {
         t, e,
-        classe: lecture ? "lecture" : payant ? "acces" : "lire",
-        statut: troisieme ? (troisieme.etat === "libre" ? "Third reading needed" : "Third reading in progress") : lecture ? "Being read" : payant ? "To read · needs legal access" : "To read",
-        detail: (troisieme ? `The two readings disagree on ${troisieme.points.length} ${troisieme.points.length === 1 ? "point" : "points"}; a third person reads only those.` : lecture ? "Booked by contributors. It reopens if a booking is not finished within 48 hours." : payant ? "Paywalled: needs a contributor with legal access, who never shares the PDF." : "Full text freely available.") + avancement,
+        classe: lecture ? "lecture" : manque ? "acces" : payant ? "acces" : "lire",
+        statut: troisieme ? (troisieme.etat === "libre" ? "Third reading needed" : "Third reading in progress") : lecture ? "Being read" : manque ? "Waiting for its text" : payant ? "To read · needs legal access" : "To read",
+        detail: (troisieme ? `The two readings disagree on ${troisieme.points.length} ${troisieme.points.length === 1 ? "point" : "points"}; a third person reads only those.` : lecture ? "Booked by contributors. It reopens if a booking is not finished within 48 hours." : manque ? "Agents could not download the paper. The maintainers are looking for a legal source." : payant ? "Paywalled: needs a contributor with legal access, who never shares the PDF." : "Full text freely available.") + avancement,
         filtres: lecture ? ["lecture"] : payant ? ["lire", "acces"] : ["lire"],
       };
     }),
 ).sort((a, b) => Number(b.classe === "lecture") - Number(a.classe === "lecture"));
 const contribs = contributeurs();
+/** Études gardées dont les places ne sont pas encore créées : elles s'ouvrent par vagues (guichet/regles.ts, ETUDES_OUVERTES). */
+const aVenir = guichet ? tous.reduce((n, t) => n + t.etudes.filter((e) => e.statut === "retenue" && e.etat_lecture !== "verifiee" && !guichet.some((p) => p.theme === t.theme.id && p.etude === e.id)).length, 0) : 0;
 ---
 <Base titre="Contribute" description="Lend your AI agent to sports research: it reads a study and fills in its record, under your name." rubrique="contribute">
 <div class="terrain">
@@ -51,7 +56,7 @@ const contribs = contributeurs();
       <li><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><div><b>An AI coding agent</b><span>Claude Code, Codex, Gemini CLI, or any agent that can run a command.</span></div></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><div><b>A free GitHub account</b><span>Your records are sent as pull requests under your name.</span></div></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-horloge"/></svg><div><b>About 30 minutes per study</b><span>Mostly your agent's time, not yours.</span></div></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-ecole"/></svg><div><b>Optional: university access</b><span>Lets you read paywalled studies nobody else can.</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-ecole"/></svg><div><b>Nothing to download</b><span>Your agent finds the papers itself, from legal and free sources.</span></div></li>
     </ul>
   </aside>
 </div></div>
@@ -87,6 +92,7 @@ const contribs = contributeurs();
       </tbody>
     </table></div>
   </div>
+  {aVenir > 0 && <p class="note">{aVenir} more {aVenir === 1 ? "study opens" : "studies open"} as these are finished: at most {ETUDES_OUVERTES} at a time per theme, so that studies get completed one after the other.</p>}
   <div class="regles">
     <div><b>Never both readings</b><span>The same person can never do the two independent readings of a study.</span></div>
     <div><b>Bookings expire</b><span>A study you booked but did not finish becomes open again after 48 hours.</span></div>

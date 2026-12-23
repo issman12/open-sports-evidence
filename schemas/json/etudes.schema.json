@@ -46,6 +46,16 @@
           "inconnu"
         ]
       },
+      "titre_original": {
+        "description": "Titre dans la langue de l'article, si « titre » est une traduction : sert à vérifier que le texte obtenu est le bon",
+        "type": "string",
+        "minLength": 5
+      },
+      "texte_url": {
+        "description": "Adresse légale où le texte intégral se télécharge (PDF, page web, XML d'Europe PMC, Word) ; essayée en premier",
+        "type": "string",
+        "format": "uri"
+      },
       "etat_lecture": {
         "type": "string",
         "enum": [

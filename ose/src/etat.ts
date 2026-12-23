@@ -11,9 +11,9 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /** Limites d'usage raisonnable (décision de Guillaume, 10/12/2026 ; conception, point 6.6). */
-export const LIMITES = { etudesParLancement: 3, lancementsProgrammesParJour: 1, dureeLancementHeures: 12, refusAvantPause: 2, essaisDeControle: 3 } as const;
+export const LIMITES = { etudesParLancement: 3, lancementsProgrammesParJour: 1, dureeLancementHeures: 12, refusAvantPause: 2, essaisDeControle: 3, textesIntrouvables: 5 } as const;
 
-export type Lancement = { debut: string; programme: boolean; reservations: number[]; envois: number };
+export type Lancement = { debut: string; programme: boolean; reservations: number[]; envois: number; sans_texte?: number };
 export type EnCours = {
   ticket: number;
   theme: string;
@@ -24,6 +24,8 @@ export type EnCours = {
   points: { cle: string; libelle: string }[];
   article: null | { origine: "telecharge" | "fichier-local"; url: string | null; source: string };
   essais: number;
+  /** Adresses essayées sans succès par `ose article`, avec la raison. */
+  sans_texte?: string[];
 };
 export type Etat = {
   version: 1;

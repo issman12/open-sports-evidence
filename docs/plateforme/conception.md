@@ -32,6 +32,7 @@ tout ce qu'elle affiche doit pouvoir être produit par la plateforme décrite ic
 | C8 | Règles réglables par thème (besoins du protocole « huis clos ») | fait (18/12/2026) |
 | C9 | Retours du test du thème huis clos | fait (18/12/2026) |
 | — | Protocole huis clos publié sur le site | fait (22/12/2026) |
+| C10 | Le contributeur n'a rien à télécharger ; études ouvertes par vagues | fait (23/12/2026) |
 
 Mode d'emploi technique : `docs/plateforme/technique.md`.
 
@@ -595,3 +596,24 @@ cherché n'est pas la même chose que n'avoir rien trouvé. La carte des preuves
 recherche sont remplacés par les prochaines étapes. Passer au statut `lecture` une fois la recherche faite
 et `recherche.yaml` rempli. Chaque thème a une page `/themes/<thème>/protocol/`, construite à partir de
 ses fichiers YAML ; `limites` (theme.yaml) y affiche les limites connues du protocole.
+
+### 8.3 Obtenir les textes, et ouvrir par vagues (C10)
+
+**Décision (Guillaume, 22 et 23/12/2026)** : « un contributeur connecte son agent, et c'est tout ». Aucune
+action ne lui est demandée pour obtenir un article.
+
+- **Adresses** (`outils/controles/acces.ts`), dans l'ordre : `texte_url` de l'étude (`etudes.yaml`), le service
+  officiel d'Europe PMC, puis toutes les versions libres d'OpenAlex. Un refus n'est jamais contourné.
+- **Formats** : PDF, page web, XML d'Europe PMC, Word (.docx). Une page d'accueil mène à son PDF.
+- **Bon article** : assez long, et le titre s'y trouve (au moins 7 mots importants sur 10). Si `titre` est une
+  traduction, remplir `titre_original`.
+- **Texte introuvable** : `ose release --no-text` rend la place sans compter dans la limite de 3 études (5 échecs
+  arrêtent le lancement). Un ticket « text needed » s'ouvre pour les responsables, avec les adresses essayées.
+  Après 2 agents différents, l'étude est mise de côté et une autre s'ouvre.
+- **Liste du responsable** : les tickets « text needed ». Réponse : `/text https://…`. Le robot vérifie que
+  l'adresse donne le bon article, l'enregistre et rouvre l'étude.
+- **Droits d'auteur** : aucun article n'est déposé dans le dépôt ni dans un ticket. Une étude sans version
+  libre reste de côté ; ce qu'on en fait n'est pas encore décidé.
+- **Vagues** : au plus 20 études ouvertes par thème (`ETUDES_OUVERTES`). Le robot passe toutes les heures.
+- Le robot cherche les citations aux adresses connues du projet d'abord ; celle donnée par le contributeur ne
+  sert que si aucune ne répond.

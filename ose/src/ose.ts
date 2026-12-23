@@ -19,7 +19,7 @@ Usually you do not type these yourself: type /evidence in your AI agent, and it 
   ose article [--file <path>]       get the paper's text (free full text, or your own copy)
   ose check --agent <a> --model <m> check the record: format and quotes
   ose send [--yes]                  seal the record and open the pull request
-  ose release                       give the booked study back
+  ose release [--no-text]           give the booked study back (--no-text: its paper could not be obtained)
   ose status                        what is in progress
   ose schedule daily|weekly --agent claude|gemini|codex
                                     read automatically (${LIMITES.etudesParLancement} studies at most, once a day at most)
@@ -35,6 +35,7 @@ async function principal(argv: string[]): Promise<number> {
     options: {
       scheduled: { type: "boolean", default: false },
       "paywalled-ok": { type: "boolean", default: false },
+      "no-text": { type: "boolean", default: false },
       theme: { type: "string", multiple: true },
       file: { type: "string" },
       agent: { type: "string" },
@@ -69,7 +70,7 @@ async function principal(argv: string[]): Promise<number> {
       case "article": return await article(c, { fichier: v.file });
       case "check": return await verifier(c, { agent: v.agent, modele: v.model });
       case "send": return await envoyer(c, { oui: v.yes });
-      case "release": return await rendre(c);
+      case "release": return await rendre(c, { sansTexte: v["no-text"] });
       case "status": return statut(c);
       default: dire(`Unknown command "${commande}".\n\n${AIDE}`); return CODES.arret;
     }

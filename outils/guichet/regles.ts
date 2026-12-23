@@ -14,6 +14,10 @@ import type { Ticket } from "./places.ts";
 import { lirePlace } from "./places.ts";
 
 export const DUREE_HEURES = 48;
+/** Au plus 20 études ouvertes à la lecture par thème (décision de Guillaume, 23/12/2026) : elles se terminent une par une. */
+export const ETUDES_OUVERTES = 20;
+/** Après 2 agents différents qui n'ont pas pu obtenir le texte, l'étude n'est plus proposée jusqu'à une nouvelle adresse. */
+export const ECHECS_TEXTE = 2;
 export const VERSION_GUICHET = "1.0";
 
 export type PlaceTicket = { ticket: Ticket; place: PlaceT };
@@ -37,6 +41,11 @@ export function comptesDeLEtude(places: PlaceTicket[], theme: string, etude: str
     for (const c of [p.reservation?.compte, p.faite_par, ...p.anciens]) if (c && !r.has(c)) r.set(c, p.place);
   }
   return r;
+}
+
+/** Les comptes dont l'agent n'a pas pu obtenir le texte de l'étude (quelle que soit la place). */
+export function sansTexte(places: PlaceTicket[], theme: string, etude: string): string[] {
+  return [...new Set(places.filter(({ place: p }) => p.theme === theme && p.etude === etude).flatMap(({ place: p }) => p.sans_texte))];
 }
 
 function reservationActive(places: PlaceTicket[], compte: string): PlaceTicket | undefined {
@@ -67,11 +76,17 @@ export function reserver(tickets: Ticket[], numero: number, compte: string, main
   };
 }
 
-export function rendre(tickets: Ticket[], numero: number, compte: string): Reponse {
+/** texteIntrouvable : « /release no-text », l'agent n'a pas pu obtenir l'article (adresse : celle qu'il a essayée en premier). */
+export function rendre(tickets: Ticket[], numero: number, compte: string, texteIntrouvable?: { adresse: string | null }): Reponse {
   const cible = placesDesTickets(tickets).find((x) => x.ticket.numero === numero);
   if (!cible?.place.reservation || cible.place.reservation.compte !== compte || cible.place.etat !== "reservee")
     return { ok: false, message: "You have no booking to release on this slot.", changements: [] };
   const place: PlaceT = { ...cible.place, etat: "libre", reservation: null };
+  if (texteIntrouvable) {
+    place.sans_texte = [...new Set([...place.sans_texte, compte])];
+    place.texte_essaye = texteIntrouvable.adresse;
+    return { ok: true, message: "Released. The paper's text could not be obtained: this study will not be offered to you again, and the maintainers are told.", changements: [{ numero, place, assigne: null, fermer: false }] };
+  }
   return { ok: true, message: "Released. Thank you for letting us know; the slot is open again.", changements: [{ numero, place, assigne: null, fermer: false }] };
 }
 
@@ -105,7 +120,11 @@ export function prochainePlace(tickets: Ticket[], compte: string, options: { acc
     const commencee = places.some((y) => y.place.theme === x.place.theme && y.place.etude === x.place.etude && y !== x && y.place.etat !== "libre");
     return commencee ? 1 : 2;
   };
-  const possibles = places.filter((x) =>
+  const lisible = (x: PlaceTicket) => {
+    const s = sansTexte(places, x.place.theme, x.place.etude);
+    return !s.includes(compte) && s.length < ECHECS_TEXTE;
+  };
+  const possibles = places.filter((x) => lisible(x) &&
     x.ticket.ouvert && x.place.etat === "libre" && (options.accesPayant || x.place.acces !== "payant") &&
     (!options.themes || options.themes.includes(x.place.theme)) && !comptesDeLEtude(places, x.place.theme, x.place.etude).has(compte));
   possibles.sort((a, b) => rang(a) - rang(b) || a.ticket.numero - b.ticket.numero);
