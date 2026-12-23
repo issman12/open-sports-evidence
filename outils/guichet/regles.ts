@@ -124,7 +124,9 @@ export function prochainePlace(tickets: Ticket[], compte: string, options: { acc
     const s = sansTexte(places, x.place.theme, x.place.etude);
     return !s.includes(compte) && s.length < ECHECS_TEXTE;
   };
-  const possibles = places.filter((x) => lisible(x) &&
+  // Le thème d'essai (études inventées) n'est jamais proposé dès qu'un vrai thème existe, sauf si on le demande.
+  const vraisThemes = places.some((x) => !x.place.fictif);
+  const possibles = places.filter((x) => lisible(x) && (!x.place.fictif || !vraisThemes || !!options.themes?.includes(x.place.theme)) &&
     x.ticket.ouvert && x.place.etat === "libre" && (options.accesPayant || x.place.acces !== "payant") &&
     (!options.themes || options.themes.includes(x.place.theme)) && !comptesDeLEtude(places, x.place.theme, x.place.etude).has(compte));
   possibles.sort((a, b) => rang(a) - rang(b) || a.ticket.numero - b.ticket.numero);
