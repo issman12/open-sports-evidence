@@ -48,4 +48,4 @@ exclusion:
 revues_de_reference:
   - Leitner, Daumann, Follert and Richlan 2022, Management Review Quarterly, doi:10.1007/s11301-021-00254-5
   - Wang and Qin 2023, PLoS ONE, doi:10.1371/journal.pone.0289899
-comptes: { trouvees: 2587, lues_en_detail: 115 }
+comptes: { trouvees: 2587, lues_en_detail: 115, sans_texte: 107 }
