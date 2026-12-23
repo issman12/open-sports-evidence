@@ -6,7 +6,7 @@
 import type { z } from "zod";
 import type { Resultat } from "../schemas/fiche.ts";
 
-export const VERSION_REGLE_SENS = "1.3";
+export const VERSION_REGLE_SENS = "1.4";
 
 export type Sens = "baisse" | "hausse" | "pas-d-effet" | "mitige" | "indetermine";
 export type SensCalcule = { sens: Sens; raison: string; anomalie?: string };
@@ -29,6 +29,8 @@ const INVERSE: Record<Sens, Sens> = { baisse: "hausse", hausse: "baisse", "pas-d
  * « favorable » défini par la question.
  */
 export function sensDuResultat(r: ResultatT): SensCalcule {
+  // Résumé sans chiffre : le sens dit par les auteurs, déjà exprimé avec les mots de la question.
+  if (r.dit_en_mots) return { sens: r.dit_en_mots, raison: "said in words by the authors, without a figure in the abstract" };
   const s = sensBrut(effetOriente(r));
   if (r.valeur_haute_favorable !== "non" || (s.sens !== "baisse" && s.sens !== "hausse")) return s;
   return { ...s, sens: INVERSE[s.sens], raison: `${s.raison}; a lower value is the favourable side, so the direction is read the other way` };

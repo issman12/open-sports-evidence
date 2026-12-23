@@ -41,7 +41,7 @@ const sections = [
 <div class="tete g"><div class="in">
   <div>
     <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a>{principal && <><span aria-hidden="true">/</span><a href={lien.question(t.theme.id, principal.question)}>{q(principal.question).court}</a></>}<span aria-hidden="true">/</span><span>{e.citation_courte}</span></nav>
-    <div class="etiqs">{t.theme.fictif && <span class="etiq fictif">Sample theme, made up</span>}<span class="etiq">Study record</span><span class="etiq">{MOTS_TYPE[ce.type].split(" (")[0]}</span></div>
+    <div class="etiqs">{t.theme.fictif && <span class="etiq fictif">Sample theme, made up</span>}<span class="etiq">Study record</span>{f.acces.texte !== "integral" && <span class="etiq">Abstract only</span>}<span class="etiq">{MOTS_TYPE[ce.type].split(" (")[0]}</span></div>
     <h1>{f.identite.titre}</h1>
     <p class="ref"><b>{f.identite.auteurs.join(", ")}</b> · {f.identite.annee} · {f.identite.revue}{f.identite.doi && ` · DOI ${f.identite.doi}`}{f.identite.relue_par_pairs === "non" && " · not peer reviewed (preprint or working paper)"}</p>
     <div class="actions">
@@ -50,8 +50,8 @@ const sections = [
     </div>
     {principal && (
       <dl class="cles-tete">
-        <div><dt>{principal.mesure[0].toUpperCase() + principal.mesure.slice(1)}</dt><dd>{avecUnite(principal.groupe_a.valeur, principal.groupe_a.unite)} vs {avecUnite(principal.groupe_b.valeur, principal.groupe_b.unite)}<small>exposed vs comparison group</small></dd></div>
-        <div><dt>{effetP ? effetP.type[0].toUpperCase() + effetP.type.slice(1) : "Effect"}</dt><dd>{effetP ? nr(effetP.valeur) : "not published"}<small>{effetP && effetP.marge_basse !== "non-rapporte" ? `margin ${effetP.marge_basse} to ${effetP.marge_haute}` : "no margin published"}</small></dd></div>
+        {principal.dit_en_mots ? <div><dt>{principal.mesure[0].toUpperCase() + principal.mesure.slice(1)}</dt><dd>No figure<small>said in words in the abstract</small></dd></div> : <><div><dt>{principal.mesure[0].toUpperCase() + principal.mesure.slice(1)}</dt><dd>{avecUnite(principal.groupe_a.valeur, principal.groupe_a.unite)} vs {avecUnite(principal.groupe_b.valeur, principal.groupe_b.unite)}<small>exposed vs comparison group</small></dd></div>
+        <div><dt>{effetP ? effetP.type[0].toUpperCase() + effetP.type.slice(1) : "Effect"}</dt><dd>{effetP ? nr(effetP.valeur) : "not published"}<small>{effetP && effetP.marge_basse !== "non-rapporte" ? `margin ${effetP.marge_basse} to ${effetP.marge_haute}` : "no margin published"}</small></dd></div></>}
         <div><dt>Direction, by the rule</dt><dd>{motSens(principal.question, sensP!.sens)}</dd></div>
         <div><dt>Quality</dt><dd>{MOTS_QUALITE_TITRE[f.qualite.globale]}<small>{f.qualite.globale === "faible" || f.acces.texte !== "integral" ? "counts less in verdicts" : "counts fully in verdicts"}</small></dd></div>
       </dl>
@@ -96,13 +96,13 @@ const sections = [
         return (
           <div class="resultat">
             <p class="comp">{r.comparaison} · <b>{r.mesure}</b> · {r.portee}{precisionsResultat(r).map((x) => <> · <i>{x}</i></>)}</p>
-            <dl class="chiffres">
+            {r.dit_en_mots ? <p class="en-mots">The abstract gives no figure. In the authors' words: <b>{motSens(r.question, r.dit_en_mots)}</b>.</p> : <dl class="chiffres">
               <div><dt>{q(r.question).groupes?.a ?? "Exposed group"}</dt><dd>{avecUnite(r.groupe_a.valeur, r.groupe_a.unite)}</dd></div>
               <div><dt>{q(r.question).groupes?.b ?? "Comparison group"}</dt><dd>{avecUnite(r.groupe_b.valeur, r.groupe_b.unite)}</dd></div>
               <div><dt>{eff ? eff.type[0].toUpperCase() + eff.type.slice(1) : "Effect"}</dt><dd>{eff ? nr(eff.valeur) : "not published"}</dd></div>
               <div><dt>Margin</dt><dd>{eff && eff.marge_basse !== "non-rapporte" ? `${eff.marge_basse} to ${eff.marge_haute}` : "not published"}</dd></div>
               <div><dt>Significant, per authors</dt><dd>{{ oui: "Yes", non: "No", "non-teste": "Not tested", "non-rapporte": "Not reported" }[r.significatif_selon_auteurs]}</dd></div>
-            </dl>
+            </dl>}
             <blockquote>"{r.citation.texte}"{r.citation.traduction && <span class="trad">Translation by the agent: "{r.citation.traduction}"</span>}{(r.autres_citations ?? []).map((c) => <span class="trad">Also: "{c.texte}" ({c.ou}){c.traduction && ` — translation by the agent: "${c.traduction}"`}</span>)}<footer><span>{r.citation.ou}</span><span class="trouve"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Quote found in the {f.acces.texte === "integral" ? "paper" : "abstract"}</span></footer></blockquote>
             <div class="sens">Direction worked out by the rule: <b><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[s.sens]}`} /></svg>{motSens(r.question, s.sens)}</b> · used in the question <a href={lien.question(t.theme.id, r.question)}>{q(r.question).titre}</a></div>
             {s.anomalie && <p class="aide">Possible anomaly sent to a human: {s.anomalie}</p>}
@@ -113,6 +113,7 @@ const sections = [
 
     <section class="bloc" id="qualite">
       <h2>Quality of the study</h2>
+      {f.acces.texte !== "integral" ? <p>Not rated: this study was read from its abstract only, which is not enough to judge how it was done. It is shown, but never changes a verdict.</p> : <>
       <p class="aide">A common core for every study, plus a checklist for this type of study. Each rating has its reason, and the sentence it rests on when there is one.</p>
       <div class="qualite-tete"><span class={`puce grande q-${f.qualite.globale}`}>Overall: {MOTS_QUALITE_TITRE[f.qualite.globale].toLowerCase()}</span><span style="color:var(--doux);font-size:15px">{f.qualite.globale === "faible" ? "Counts less in verdicts" : "Counts fully in verdicts, if read in full"}</span></div>
       {["Common core", criteres.at(-1)?.groupe].filter((g, i, a) => g && a.indexOf(g) === i).map((g) => (
@@ -124,6 +125,7 @@ const sections = [
           })}
         </>
       ))}
+      </>}
     </section>
 
     <section class="bloc" id="anomalies">

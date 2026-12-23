@@ -19,7 +19,8 @@ export type Issue =
   | { statut: "attente-arbitrage"; points: { point: Point; c: string }[] };
 
 const MOTS: Record<string, string> = { bon: "Good", moyen: "Moderate", faible: "Low", oui: "Yes", non: "No", "non-rapporte": "not reported", "non-teste": "not tested", present: "present", absent: "absent", integral: "full text", "resume-seulement": "abstract only" };
-const aff = (v: string) => MOTS[v] ?? v;
+const EN_MOTS: Record<string, string> = { baisse: "lower", hausse: "higher", "pas-d-effet": "no clear difference", mitige: "it depends" };
+const aff = (v: string) => MOTS[v] ?? EN_MOTS[v] ?? v;
 
 /** Règle chaque désaccord avec la 3e lecture, puis avec les décisions humaines. */
 export function regler(desaccords: Point[], C?: LectureCT, decisions: DecisionT[] = []): { reglements: Reglement[]; sansC: Point[]; arbitrage: { point: Point; c: string }[] } {
@@ -46,7 +47,9 @@ export function regler(desaccords: Point[], C?: LectureCT, decisions: DecisionT[
 function ecrire(objet: Record<string | number, unknown>, chemin: Chemin, valeur: unknown) {
   let o = objet;
   for (const k of chemin.slice(0, -1)) o = o[k] as Record<string | number, unknown>;
-  o[chemin.at(-1)!] = valeur;
+  // Un champ facultatif que la lecture retenue n'a pas rempli reste absent.
+  if (valeur === "") delete o[chemin.at(-1)!];
+  else o[chemin.at(-1)!] = valeur;
 }
 
 export type Entree = {
@@ -126,8 +129,9 @@ export function fabriquerFiche(e: Entree): Issue {
     else corps.qualite.criteres.push(nouveau);
   }
   // Note globale : calculée par la règle du thème quand il en déclare une (qualite.yaml, globale).
-  const globale = noteGlobale(corps.qualite.criteres, e.theme.qualite.globale, corps.qualite.globale ?? B.qualite.globale);
-  if (globale) corps.qualite.globale = globale;
+  // Une étude lue sur son résumé n'est pas évaluée.
+  const globale = corps.acces.texte === "resume-seulement" ? "non-evaluee" : noteGlobale(corps.qualite.criteres, e.theme.qualite.globale, corps.qualite.globale ?? B.qualite.globale);
+  if (globale) (corps.qualite as { globale?: FicheT["qualite"]["globale"] }).globale = globale;
   const anomalies = gagnant("anomalies.nombre");
   if (anomalies?.gagnant === "B") corps.anomalies = structuredClone(B.anomalies);
 

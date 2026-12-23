@@ -3,7 +3,13 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
-## Next version
+## 0.5.0 (23/12/2026)
+
+- Studies without a free full text can be read from their abstract when it is clear enough, after all the
+  others. The tool tries the full text first. The record is marked "Abstract only", its quality is not rated,
+  and it never changes a verdict. When the abstract gives no figure, the direction is recorded in words.
+- The robot looks for the quotes in the abstract, fetched again from its source. Abstracts are never copied here.
+- Direction rule 1.4, agent instructions 2.5.
 
 - The readings robot now looks for open readings itself (after their checks, and every hour): GitHub blocks the
   trigger it used in public repositories since 2 December 2026.

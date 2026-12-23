@@ -3,8 +3,8 @@ import type { Verdict } from "../../../regles/index.ts";
 
 export const MOTS_VERDICT: Record<Verdict, string> = { solide: "Solid", fragile: "Weak", contradictoire: "Conflicting", "pas-etudie": "Not studied" };
 export const CLASSE_VERDICT: Record<Verdict, string> = { solide: "solide", fragile: "fragile", contradictoire: "contra", "pas-etudie": "vide" };
-export const MOTS_QUALITE = { bon: "good", moyen: "moderate", faible: "low" } as const;
-export const MOTS_QUALITE_TITRE = { bon: "Good", moyen: "Moderate", faible: "Low" } as const;
+export const MOTS_QUALITE = { bon: "good", moyen: "moderate", faible: "low", "non-evaluee": "abstract only" } as const;
+export const MOTS_QUALITE_TITRE = { bon: "Good", moyen: "Moderate", faible: "Low", "non-evaluee": "Not rated" } as const;
 export const ICONE_SENS = { baisse: "s-bas", hausse: "s-haut", "pas-d-effet": "s-egal", mitige: "s-mixte", indetermine: "s-egal" } as const;
 
 export const MOTS_TYPE: Record<string, string> = {

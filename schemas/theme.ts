@@ -108,6 +108,11 @@ export const Etude = z
     acces: z.enum(["libre", "payant", "inconnu"]),
     titre_original: z.string().min(5).optional().describe("Titre dans la langue de l'article, si « titre » est une traduction : sert à vérifier que le texte obtenu est le bon"),
     texte_url: z.url({ protocol: /^https?$/ }).optional().describe("Adresse légale où le texte intégral se télécharge (PDF, page web, XML d'Europe PMC, Word) ; essayée en premier"),
+    resume_url: z
+      .string()
+      .regex(/^https:\/\/(openalex\.org\/W\d+|europepmc\.org\/article\/[A-Z]+\/[A-Z0-9]+|ideas\.repec\.org\/[\w./:-]+\.html)$/, "https://openalex.org/W…, https://europepmc.org/article/… ou https://ideas.repec.org/….html")
+      .optional()
+      .describe("Étude dont aucun texte intégral libre n'est connu, mais dont le résumé suffit : où le lire. Elle passe après toutes les autres"),
     etat_lecture: EtatLecture.optional(),
     questions: z.array(Identifiant).default([]),
     article_essai: z

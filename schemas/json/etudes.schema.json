@@ -56,6 +56,11 @@
         "type": "string",
         "format": "uri"
       },
+      "resume_url": {
+        "description": "Étude dont aucun texte intégral libre n'est connu, mais dont le résumé suffit : où le lire. Elle passe après toutes les autres",
+        "type": "string",
+        "pattern": "^https:\\/\\/(openalex\\.org\\/W\\d+|europepmc\\.org\\/article\\/[A-Z]+\\/[A-Z0-9]+|ideas\\.repec\\.org\\/[\\w./:-]+\\.html)$"
+      },
       "etat_lecture": {
         "type": "string",
         "enum": [

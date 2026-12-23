@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse, parseDocument, stringify } from "yaml";
 import { Decisions, type PlaceT } from "../../schemas/index.ts";
+import { surResume } from "../controles/resume.ts";
 import { obtenirTexte, type OutilsAcces } from "../controles/acces.ts";
 import { chargerTheme, listerThemes, type ThemeCharge } from "../themes.ts";
 import type { Depot } from "./depot.ts";
@@ -38,7 +39,8 @@ const marqueTexte = (theme: string, etude: string) => `<!-- ose-text ${theme}/${
  * Tient à jour les places de lecture :
  * 1. une étude dont l'adresse du texte a changé redevient disponible ;
  * 2. crée les places A et B des études suivantes, par vagues : au plus ETUDES_OUVERTES études ouvertes par
- *    thème. Une étude terminée, ou dont le texte manque, laisse sa place à la suivante.
+ *    thème. Une étude terminée, ou dont le texte manque, laisse sa place à la suivante. Les études à lire sur
+ *    leur résumé viennent quand toutes les autres sont terminées ou bloquées (décision de Guillaume, 23/12/2026).
  */
 export async function synchroniserPlaces(depot: Depot, racine: string, pauseMs = 0): Promise<string[]> {
   await depot.assurerEtiquettes();
@@ -59,13 +61,16 @@ export async function synchroniserPlaces(depot: Depot, racine: string, pauseMs =
     const aLire = t.etudes.filter((e) => e.statut === "retenue" && e.etat_lecture !== "verifiee");
     const aDesPlaces = (id: string) => existantes.some((x) => x.place.theme === t.theme.id && x.place.etude === id);
     let ouvertes = aLire.filter((e) => aDesPlaces(e.id) && sansTexte(existantes, t.theme.id, e.id).length < ECHECS_TEXTE).length;
+    const manque = (id: string) => sansTexte(existantes, t.theme.id, id).length >= ECHECS_TEXTE;
+    const resteAvant = aLire.some((e) => !surResume(e) && !manque(e.id));
     for (const e of t.etudes) {
+      if (surResume(e) && resteAvant && !aDesPlaces(e.id)) continue;
       if (e.statut !== "retenue" || e.etat_lecture === "verifiee") continue;
       if (!aDesPlaces(e.id) && ouvertes >= ETUDES_OUVERTES) continue;
       if (!aDesPlaces(e.id)) ouvertes++;
       for (const lettre of ["A", "B"] as const) {
         if (existantes.some((x) => x.place.theme === t.theme.id && x.place.etude === e.id && x.place.place === lettre)) continue;
-        const place: PlaceT = { theme: t.theme.id, etude: e.id, place: lettre, acces: e.acces, fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], points: [], sans_texte: [], texte_essaye: null };
+        const place: PlaceT = { theme: t.theme.id, etude: e.id, place: lettre, resume: surResume(e), acces: surResume(e) ? "libre" : e.acces, fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], points: [], sans_texte: [], texte_essaye: null };
         const n = await depot.creerTicket(titreTicket(place, e.citation_courte), corpsTicket(place, citationDe(themes, place)), etiquettesPlace(place));
         // GitHub demande au moins une seconde entre deux créations.
         if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));

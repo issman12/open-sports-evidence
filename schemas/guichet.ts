@@ -37,6 +37,8 @@ export const Place = z.object({
   texte_essaye: z.string().nullable().default(null),
   /** Pour une place C : les points à revoir (clé et question), jamais les réponses de A et B. */
   points: z.array(z.object({ cle: z.string(), libelle: z.string() })).default([]),
+  /** Étude sans texte complet connu : elle peut être lue sur son résumé (etudes.yaml, resume_url). */
+  resume: z.boolean().default(false),
 });
 
 export const Recu = z.object({
@@ -52,6 +54,8 @@ export const Recu = z.object({
   version_consignes: z.string(),
   version_protocole: z.string(),
   version_schema: z.literal(VERSION_SCHEMA),
+  /** Ce qui a été lu. Absent des reçus d'avant la version 0.5 de l'outil : texte intégral. */
+  texte: z.enum(["integral", "resume-seulement"]).optional(),
   controles_locaux: z.object({
     format: z.literal(true),
     citations_trouvees: z.number().int().min(0),

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import Base from "../../../layouts/Base.astro";
 import Verdict from "../../../components/Verdict.astro";
 import { themes, type ThemeSite } from "../../../lib/donnees.ts";
+import { surResume } from "../../../../../outils/controles/resume.ts";
 import { sensDeLEtude } from "../../../../../regles/index.ts";
 import { DEPOT, ICONE_SENS, MOTS_QUALITE, dateCourte, lien, pluriel, raisonExclusion } from "../../../lib/textes.ts";
 import "../../../styles/theme.css";
@@ -29,12 +30,16 @@ const reglesDuTheme = [
   t.theme.regles.non_relues === "comptent-moins" && "preprints count less",
 ].filter((x): x is string => typeof x === "string");
 const court = (e: string) => t.etudes.find((x) => x.id === e)?.court ?? e;
-const enCours = t.retenues.filter((e) => e.etat_lecture !== "verifiee");
-const exclues = t.recherche.comptes.lues_en_detail - t.retenues.length;
+const enCours = t.retenues.filter((e) => e.etat_lecture !== "verifiee").sort((a, b) => Number(t.resumes.includes(a)) - Number(t.resumes.includes(b)));
+const enResume = new Set(t.resumes.map((e) => e.id));
+// Lues sur leur résumé faute de texte : comptées en plus de celles qui ont été triées sur leur texte complet.
+const enPlus = t.resumes.filter(surResume).length;
+const gardees = t.retenues.length - enPlus;
+const exclues = t.recherche.comptes.lues_en_detail - gardees;
 const rapport = existsSync(join(process.cwd(), "protocole", `${id}-selection.md`)) ? `${DEPOT}/blob/main/protocole/${id}-selection.md` : null;
 const rond = (e?: string) => (e === "en-lecture" ? "r d" : "r");
 const etatTexte = (e: (typeof t.retenues)[number]) =>
-  e.etat_lecture === "en-lecture" ? "Being read" : e.acces === "payant" ? "To read: paywalled, needs a contributor with university access" : "To read: waiting for a contributor";
+  e.etat_lecture === "en-lecture" ? "Being read" : enResume.has(e.id) ? "To read from its abstract, after the others" : e.acces === "payant" ? "To read: paywalled, needs a contributor with university access" : "To read: waiting for a contributor";
 ---
 <Base titre={t.theme.titre} rubrique="themes" bandeau={t.theme.fictif ? "Sample theme: this theme, its studies and figures are made up, to test the platform." : null}>
 <div class="terrain">
@@ -96,7 +101,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
           <tr><th class="q" scope="row" style="font-weight:500">{q.titre}</th><td><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.sansVerdict.has(q.id)} /></td>
             {t.fiches.map((f) => {
               const c = cellule(q.id, f);
-              return <td>{c && <a class="cel" href={lien.etude(id, f.etude)} aria-label={`${court(f.etude)}: ${c.mot}, ${c.qualite} quality`}><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c.s]}`} /></svg><span class="mot" aria-hidden="true">{c.mot}</span><span class="qual" aria-hidden="true">{c.qualite}</span></a>}</td>;
+              return <td>{c && <a class="cel" href={lien.etude(id, f.etude)} aria-label={`${court(f.etude)}: ${c.mot}, ${c.qualite}${f.acces.texte === "integral" ? " quality" : ""}`}><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c.s]}`} /></svg><span class="mot" aria-hidden="true">{c.mot}</span><span class="qual" aria-hidden="true">{c.qualite}</span></a>}</td>;
             })}
           </tr>
         ))}
@@ -118,7 +123,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     <span><svg class="ic" aria-hidden="true"><use href="#s-egal" /></svg>no clear difference</span>
     <span><svg class="ic" aria-hidden="true"><use href="#s-haut" /></svg>more, higher, slower</span>
     <span><svg class="ic" aria-hidden="true"><use href="#s-mixte" /></svg>mixed: depends on the group or measure</span>
-    <span>Below each result: the quality of the study (good, moderate, low)</span>
+    <span>Below each result: the quality of the study (good, moderate, low), or "abstract only"</span>
   </div>
 </div></section>
 )}
@@ -145,10 +150,11 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   <div class="flux">
     <div><b>{t.recherche.comptes.trouvees}</b><span>references found</span></div>
     <div><b>{t.recherche.comptes.lues_en_detail}</b><span>read in detail after a first screening</span></div>
-    <div><b>{t.retenues.length}</b><span>kept, matching the published rules</span></div>
+    <div><b>{gardees}</b><span>kept, matching the published rules</span></div>
     <div><b>{exclues}</b><span>excluded, each with its reason</span></div>
   </div>
-  {!!t.recherche.comptes.sans_texte && <p class="regles-theme"><b>{t.recherche.comptes.sans_texte} studies could not be read</b>: they passed the first screening, but no free full text could be obtained. They are listed in the selection report and can be added later.</p>}
+  {t.resumes.length > 0 && <p class="regles-theme"><b>{pluriel(t.resumes.length, "study is", "studies are")} read from {t.resumes.length === 1 ? "its" : "their"} abstract only</b>{enPlus > 0 && ", in addition to these"}: no free full text is known, but the abstract is clear enough. Such a study is marked "Abstract only", its quality is not rated, and it never changes a verdict. An abstract often puts forward the most striking result.</p>}
+  {!!t.recherche.comptes.sans_texte && <p class="regles-theme"><b>{t.recherche.comptes.sans_texte} studies could not be read</b>: they passed the first screening, but no free full text could be obtained{enPlus > 0 && ", and the abstract is not clear enough"}. They are listed in the selection report and can be added later.</p>}
   {rapport && <p class="regles-theme">Every reference found and the decision taken for it: <a href={rapport}>selection report on GitHub</a>.</p>}
   <details class="exclues"><summary>Excluded studies and why{t.ecartees.length < exclues ? ` (${t.ecartees.length} examples listed)` : ""}</summary>
     <ul>{t.ecartees.map((e) => <li><b>{e.citation_courte}</b>: {raisonExclusion(e.raison_exclusion, t.theme.exclusions)}</li>)}</ul>

@@ -19,6 +19,7 @@ import { REESSAI, telechargerArticle, type TexteArticle } from "../controles/art
 import { listerCitations, verifierCitations } from "../controles/citations.ts";
 import { comparer } from "../controles/comparer.ts";
 import { fabriquerFiche } from "../controles/fiche.ts";
+import { obtenirResume } from "../controles/resume.ts";
 import { controlerLecture, controlerLectureC } from "../controles/format.ts";
 import { chargerLectures } from "../controles/lectures.ts";
 import { empreinte, ouvrir } from "../scelle/scelle.ts";
@@ -34,6 +35,7 @@ export type Options = {
   maintenant: Date;
   telecharger?: (url: string) => Promise<TexteArticle>;
   catalogues?: OutilsAcces["catalogues"];
+  resumer?: typeof obtenirResume;
 };
 
 type Entree = { compte: string; recu: RecuT; controle: ControleServeurT | null; scelle: boolean; clair: boolean };
@@ -108,6 +110,7 @@ export async function traiter(o: Options): Promise<string[]> {
             const r = e.recu.place === "C" ? controlerLectureC(brut, t, pt?.place.points.map((x) => x.cle) ?? [], { recue: true }) : controlerLecture(brut, t, { recue: true });
             // Les messages de format citent des champs, jamais le contenu : ils peuvent être publiés.
             if (!r.ok) raisons.push(...r.problemes); else lecture = r.lecture;
+            if (r.ok && "acces" in r.lecture && e.recu.texte && r.lecture.acces.texte !== e.recu.texte) raisons.push("The receipt and the reading do not agree on what was read (full text or abstract).");
           }
         }
         let controle: ControleServeurT;
@@ -125,7 +128,7 @@ export async function traiter(o: Options): Promise<string[]> {
             controle = b.manquantes.length
               ? { statut: "refusee", raisons: [`${b.manquantes.length} of ${b.total} quotes not found word for word in the paper: ${b.manquantes.map((m) => m.champ).join(", ")}.`], citations: "en-attente", essais }
               : { statut: "acceptee", raisons: [], citations: "verifiees-en-ligne", essais };
-          } else if (!libre) controle = { statut: "acceptee", raisons: [], citations: "verifiees-localement", essais };
+          } else if (!libre && !(acces?.texte === "resume-seulement" && infoEtude?.resume_url)) controle = { statut: "acceptee", raisons: [], citations: "verifiees-localement", essais };
           else {
             // Les adresses connues du projet d'abord ; celle donnée par le contributeur seulement si aucune ne marche.
             const tentatives: Tentative[] = [];
@@ -139,8 +142,13 @@ export async function traiter(o: Options): Promise<string[]> {
               }
             };
             const outils = { telecharger, catalogues: o.catalogues };
-            await examiner(documents(cible, outils, tentatives));
-            if (!meilleur) await examiner(documents({ ...cible, doi: null, texte_url: acces!.url! }, outils, tentatives));
+            if (!libre) {
+              // Lue sur son résumé : les citations sont cherchées dans le résumé, repris à sa source.
+              const r = await (o.resumer ?? obtenirResume)(infoEtude!);
+              if (r.statut === "ok") meilleur = verifierCitations(lecture!, r.texte);
+              else tentatives.push({ url: r.url, raison: r.raison });
+            } else await examiner(documents(cible, outils, tentatives));
+            if (libre && !meilleur) await examiner(documents({ ...cible, doi: null, texte_url: acces!.url! }, outils, tentatives));
             const b = meilleur as ReturnType<typeof verifierCitations> | null;
             if (!b) {
               const depuis = new Date(essais[0]).getTime();
@@ -177,10 +185,22 @@ export async function traiter(o: Options): Promise<string[]> {
       const A = JSON.parse(await ouvrirLecture(a.compte)) as LectureT;
       const B = JSON.parse(await ouvrirLecture(b.compte)) as LectureT;
       const C = c ? (JSON.parse(await ouvrirLecture(c.compte)) as LectureCT) : undefined;
+      // L'une a trouvé le texte complet, l'autre seulement le résumé : la première vaut mieux, la seconde place rouvre.
+      if (A.acces.texte !== B.acces.texte) {
+        const x = A.acces.texte === "resume-seulement" ? a : b;
+        const pt = placeDe(x.recu.place);
+        if (!x.scelle || !pt) { journal.push(`✗ ${nom}: one reading used the full text and the other the abstract`); continue; }
+        ecrireJson(join(dossier, `${x.compte}.controle.json`), { statut: "refusee", raisons: ["The other reader found the full text of this study, so it is no longer read from its abstract."], citations: "en-attente", essais: [...(x.controle?.essais ?? []), iso(o.maintenant)] } satisfies ControleServeurT);
+        rmSync(join(dossier, `${x.compte}.json.age`));
+        await majPlace(pt, { ...pt.place, etat: "libre", reservation: null, faite_par: null, anciens: [...new Set([...pt.place.anciens, x.compte])] }, citation, false, null);
+        await o.depot.commenter(pt.ticket.numero, `📄 @${x.compte}, your reading from the abstract was correct, but the other reader found the full text of this study. It will now be read in full, so the slot is open again for someone else. Thank you, and sorry for the time spent.`);
+        journal.push(`~ ${nom}: full text found by the other reader; slot ${x.recu.place} open again`);
+        continue;
+      }
       const desaccords = comparer(A, B, t).desaccords;
       if (desaccords.length && !C) {
         if (!placeDe("C")) {
-          const place: PlaceT = { theme: t.theme.id, etude, place: "C", acces: placeDe("A")?.place.acces ?? "inconnu", fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], sans_texte: [], texte_essaye: null, points: desaccords.map((d) => ({ cle: d.cle, libelle: d.libelle })) };
+          const place: PlaceT = { theme: t.theme.id, etude, place: "C", resume: placeDe("A")?.place.resume ?? false, acces: placeDe("A")?.place.acces ?? "inconnu", fictif: t.theme.fictif, etat: "libre", reservation: null, faite_par: null, anciens: [], sans_texte: [], texte_essaye: null, points: desaccords.map((d) => ({ cle: d.cle, libelle: d.libelle })) };
           const numero = await o.depot.creerTicket(titreTicket(place, citation.citation), corpsTicket(place, citation), etiquettesPlace(place));
           places.push({ ticket: { numero, titre: "", corps: corpsTicket(place, citation), ouvert: true, etiquettes: etiquettesPlace(place), assignes: [] }, place });
           journal.push(`… ${nom}: readings A and B disagree on ${desaccords.length} points; slot C opened (#${numero})`);

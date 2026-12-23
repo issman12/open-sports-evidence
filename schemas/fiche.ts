@@ -4,7 +4,7 @@
  * - Fiche finale : produite par la plateforme en comparant les lectures, avec sa vérification.
  */
 import { z } from "zod";
-import { Citation, DateIso, Identifiant, Note, NonRapporte, OuiNon, OuiNonNR, ValeurRecopiee } from "./commun.ts";
+import { Citation, DateIso, Identifiant, Note, NoteGlobale, NonRapporte, OuiNon, OuiNonNR, ValeurRecopiee } from "./commun.ts";
 
 export const VERSION_SCHEMA = "1.0";
 
@@ -108,6 +108,10 @@ export const Resultat = z.object({
   valeur_haute_favorable: OuiNon.optional().describe(
     "Une valeur plus grande va-t-elle dans le sens « favorable » défini par la question (questions.yaml, favorable) ?",
   ),
+  dit_en_mots: z
+    .enum(["baisse", "hausse", "pas-d-effet", "mitige"])
+    .optional()
+    .describe("Résumé seulement, quand il ne donne aucun chiffre : ce que disent les auteurs, avec les mots « sens » de la question (questions.yaml)"),
   citation: Citation,
 });
 
@@ -119,9 +123,9 @@ export const NoteCritere = z.object({
   citation: Citation.nullable(),
 });
 export const QualiteFiche = z.object({
-  module: z.string().describe("Clé du module dans qualite.yaml (ex. « essai-randomise »)"),
-  criteres: z.array(NoteCritere).min(1),
-  globale: Note,
+  module: z.string().describe("Clé du module dans qualite.yaml (ex. « essai-randomise ») ; vide pour une étude lue sur son résumé"),
+  criteres: z.array(NoteCritere).describe("Tous les critères du socle et du module ; aucun pour une étude lue sur son résumé"),
+  globale: NoteGlobale,
 });
 /** Dans une lecture, la note globale est absente quand le thème la calcule par une règle (qualite.yaml, globale). */
 export const QualiteLecture = QualiteFiche.extend({ globale: Note.optional() });
