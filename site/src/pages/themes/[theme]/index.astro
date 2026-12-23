@@ -34,6 +34,7 @@ const enCours = t.retenues.filter((e) => e.etat_lecture !== "verifiee").sort((a,
 const enResume = new Set(t.resumes.map((e) => e.id));
 // Lues sur leur résumé faute de texte : comptées en plus de celles qui ont été triées sur leur texte complet.
 const enPlus = t.resumes.filter(surResume).length;
+const resumesALire = t.resumes.filter((e) => (e.etat_lecture ?? "a-lire") === "a-lire").length;
 const gardees = t.retenues.length - enPlus;
 const exclues = t.recherche.comptes.lues_en_detail - gardees;
 const rapport = existsSync(join(process.cwd(), "protocole", `${id}-selection.md`)) ? `${DEPOT}/blob/main/protocole/${id}-selection.md` : null;
@@ -53,7 +54,8 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     {t.enAttente ? <span>Protocol published. The list of studies is not published yet.</span> : <>
     <span class="pt"><i class="r f"></i><b>{t.etats.verifiee}</b> studies verified</span>
     <span class="pt"><i class="r d"></i><b>{t.etats["en-lecture"]}</b> being read</span>
-    <span class="pt"><i class="r"></i><b>{t.etats["a-lire"]}</b> to read</span></>}
+    <span class="pt"><i class="r"></i><b>{t.etats["a-lire"] - resumesALire}</b> to read</span>
+    {resumesALire > 0 && <span class="pt"><i class="r"></i><b>{resumesALire}</b> to read from their abstract, last</span>}</>}
     <span>Updated <b>{dateCourte(t.theme.date_maj)}</b></span>
     {t.theme.protocole_relu_par
       ? <span>Protocol reviewed by <b>{t.theme.protocole_relu_par}</b></span>
