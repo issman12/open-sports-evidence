@@ -10,107 +10,119 @@
   doi: "10.1287/mnsc.2021.02906"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, public-partiel, hors-covid]
-  etat_lecture: a-lire
-  texte_url: "https://repository.tilburguniversity.edu/bitstreams/20abb8e8-946d-4668-9752-c51a775e3c0c/download"
+  questions: [ avantage-domicile, arbitrage, public-partiel, hors-covid ]
+  etat_lecture: en-lecture
+  texte_url: "https://repository.tilburguniversity.edu/bitstreams/20abb8e8-946d-4\
+    668-9752-c51a775e3c0c/download"
 - id: singleton-2023
   court: "Singleton 2023"
   citation_courte: "Singleton, Reade and Schreyer 2023"
-  titre: "A decade of violence and empty stadiums in Egypt: when does emotion from the terraces affect behaviour on the pitch?"
+  titre: "A decade of violence and empty stadiums in Egypt: when does emotion from
+    the terraces affect behaviour on the pitch?"
   doi: "10.1007/s00181-023-02383-0"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, public-partiel, hors-covid]
+  questions: [ avantage-domicile, arbitrage, public-partiel, hors-covid ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9930059/fullTextXML"
 - id: szabo-2023
   court: "Szabó 2023"
   citation_courte: "Szabó and Kerényi 2023"
-  titre: "The causal impacts of empty stadiums on women’s sports activities: Evidence from European football leagues"
+  titre: "The causal impacts of empty stadiums on women’s sports activities:
+    Evidence from European football leagues"
   doi: "10.1016/j.psychsport.2023.102385"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, football-feminin]
+  questions: [ avantage-domicile, arbitrage, football-feminin ]
   etat_lecture: a-lire
   texte_url: "https://unipub.lib.uni-corvinus.hu/7919/1/1-s2.0-S1469029223000092-main.pdf"
 - id: krumer-2022
   court: "Krumer 2022"
   citation_courte: "Krumer and Smith 2022"
-  titre: "The Effect of COVID-19 on Home Advantage in Women’s Soccer: Evidence From Swedish Damallsvenskan"
+  titre: "The Effect of COVID-19 on Home Advantage in Women’s Soccer: Evidence
+    From Swedish Damallsvenskan"
   doi: "10.1177/00027642221118259"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, football-feminin]
+  questions: [ avantage-domicile, arbitrage, football-feminin ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10350585/fullTextXML"
 - id: jaguszewski-2026
   court: "Jaguszewski 2026"
   citation_courte: "Jaguszewski and Jaguszewska 2026"
-  titre: "Home Advantage Across Men’s and Women’s Team Sports in Poland Over the Last Decade"
+  titre: "Home Advantage Across Men’s and Women’s Team Sports in Poland Over the
+    Last Decade"
   doi: "10.16926/sit.2026.03.05"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, football-feminin, retour-public]
+  questions: [ avantage-domicile, football-feminin, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://czasopisma.ujd.edu.pl/index.php/sport/article/download/3310/2247"
 - id: dos-santos-2023
   court: "dos Santos 2023"
   citation_courte: "dos Santos et al. 2023"
-  titre: "Torcida ganha jogo? possíveis efeitos da Covid-19 na vantagem em casa nas séries A e B do Campeonato Brasileiro de Futebol"
+  titre: "Torcida ganha jogo? possíveis efeitos da Covid-19 na vantagem em casa
+    nas séries A e B do Campeonato Brasileiro de Futebol"
   doi: "10.20396/conex.v21i00.8672223"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
-  texte_url: "https://periodicos.sbu.unicamp.br/ojs/index.php/conexoes/article/download/8672223/32575"
+  texte_url: "https://periodicos.sbu.unicamp.br/ojs/index.php/conexoes/article/do\
+    wnload/8672223/32575"
 - id: florez-2024
   court: "Florez 2024"
   citation_courte: "Florez, Guindani and Vannucci 2024"
-  titre: "Bayesian bivariate Conway–Maxwell–Poisson regression model for correlated count data in sports"
+  titre: "Bayesian bivariate Conway–Maxwell–Poisson regression model for
+    correlated count data in sports"
   doi: "10.1515/jqas-2024-0072"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2409.17129"
 - id: liu-2025
   court: "Liu 2025"
   citation_courte: "Liu, Battaglia and Wu 2025"
-  titre: "Impact of COVID-19 on English Football Premier League: Analyzing rankings and home advantage using extended Bradley-Terry models"
+  titre: "Impact of COVID-19 on English Football Premier League: Analyzing
+    rankings and home advantage using extended Bradley-Terry models"
   doi: "10.1371/journal.pone.0332627"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12507229/fullTextXML"
 - id: nufer-2026-a
   court: "Nufer 2026a"
   citation_courte: "Nufer and Stickel 2026a"
-  titre: "When silence begins and ends: Home advantage under capacity constraints in German professional soccer"
+  titre: "When silence begins and ends: Home advantage under capacity constraints
+    in German professional soccer"
   doi: "10.37393/jass.2026.10.01.7"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel, retour-public]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://zenodo.org/records/20676507"
 - id: schank-2024
   court: "Schänk 2024"
   citation_courte: "Schänk, Voigt and Orthey 2024"
-  titre: "During and after COVID-19: What happened to the home advantage in Germany's first football division?"
+  titre: "During and after COVID-19: What happened to the home advantage in
+    Germany's first football division?"
   doi: "10.48550/arxiv.2411.12509"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, public-partiel, retour-public]
+  questions: [ avantage-domicile, public-partiel, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2411.12509"
 - id: jaguszewski-2025
   court: "Jaguszewski 2025"
   citation_courte: "Jaguszewski et al. 2025"
-  titre: "Roars vs. Results: A Natural Experiment on Spectator Impact in Elite European Football Leagues"
+  titre: "Roars vs. Results: A Natural Experiment on Spectator Impact in Elite
+    European Football Leagues"
   doi: "10.2478/pjst-2025-0022"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://reference-global.com/download/article/10.2478/pjst-2025-0022.pdf"
 - id: open-data-analyses-2026
@@ -120,28 +132,33 @@
   doi: "10.5281/zenodo.24732337"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://zenodo.org/records/24732338/files/paper_k1_elo_vs_market.pdf"
   titre_original: "Elo Ratings Against the Betting Market: Club Football Matches"
 - id: goalprior-2026
   court: "GoalPrior 2026"
   citation_courte: "GoalPrior 2026"
-  titre: "GoalPrior: Connected-Graph Iterative Proportional Fitting, Hierarchical Empirical Bayes Shrinkage, Global Home Advantage (γ) Atlas, and Dixon–Coles (ρ) Low-Score Correlation Across 31 Years of Global Football Scores (1995–2026)"
+  titre: "GoalPrior: Connected-Graph Iterative Proportional Fitting, Hierarchical
+    Empirical Bayes Shrinkage, Global Home Advantage (γ) Atlas, and Dixon–Coles
+    (ρ) Low-Score Correlation Across 31 Years of Global Football Scores
+    (1995–2026)"
   doi: "10.5281/zenodo.25238368"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
-  texte_url: "https://zenodo.org/records/25238369/files/GoalPrior_31Y_Mathematical_Methodology_and_Empirical_Studies_2026.pdf"
+  texte_url: "https://zenodo.org/records/25238369/files/GoalPrior_31Y_Mathematica\
+    l_Methodology_and_Empirical_Studies_2026.pdf"
 - id: meneghel-2026
   court: "Meneghel 2026"
   citation_courte: "Meneghel 2026"
-  titre: "Home Advantage In Brazilian Football: Pre, During And Post Covid-19 Analysis In The Bazilian Championship Serie A"
+  titre: "Home Advantage In Brazilian Football: Pre, During And Post Covid-19
+    Analysis In The Bazilian Championship Serie A"
   doi: "10.5281/zenodo.18077883"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, retour-public]
+  questions: [ avantage-domicile, retour-public ]
   etat_lecture: a-lire
   texte_url: "https://zenodo.org/records/18077884/files/menengel.pdf"
 - id: van-ours-2024
@@ -151,67 +168,73 @@
   doi: "10.1016/j.econlet.2024.111615"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, public-partiel]
+  questions: [ avantage-domicile, arbitrage, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.econstor.eu/bitstream/10419/298021/1/24014.pdf"
 - id: jiang-2022
   court: "Jiang 2022"
   citation_courte: "Jiang, Ge and Cui 2022"
-  titre: "Effect of tournament format change on team performance of Chinese Football Super League during COVID-19 pandemic."
+  titre: "Effect of tournament format change on team performance of Chinese
+    Football Super League during COVID-19 pandemic."
   doi: "10.5232/ricyde2022.06801"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.cafyd.com/REVISTA/06801.pdf"
 - id: cueva-2020
   court: "Cueva 2020"
   citation_courte: "Cueva 2020"
-  titre: "Animal Spirits in the Beautiful Game. Testing social pressure in professional football during the COVID-19 lockdown"
+  titre: "Animal Spirits in the Beautiful Game. Testing social pressure in
+    professional football during the COVID-19 lockdown"
   doi: "10.31219/osf.io/hczkj"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, public-partiel]
+  questions: [ avantage-domicile, arbitrage, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://osf.io/hczkj/download"
 - id: fioravanti-2025
   court: "Fioravanti 2025"
   citation_courte: "Fioravanti, Delbianco and Tohmé 2025"
-  titre: "Visitors Out! The Absence of Away Team Supporters as a Source of Home Advantage in Football"
+  titre: "Visitors Out! The Absence of Away Team Supporters as a Source of Home
+    Advantage in Football"
   doi: "10.1111/ssqu.70058"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, public-partiel]
+  questions: [ avantage-domicile, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2308.06279"
 - id: bilalic-2023
   court: "Bilalić 2023"
   citation_courte: "Bilalić, Graf and Vaci 2023"
-  titre: "The effect of COVID-19 on home advantage in high- and low-stake situations: Evidence from the European national football competitions"
+  titre: "The effect of COVID-19 on home advantage in high- and low-stake
+    situations: Evidence from the European national football competitions"
   doi: "10.1016/j.psychsport.2023.102492"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://osf.io/d3xat/download"
 - id: silva-2022
   court: "Silva 2022"
   citation_courte: "Silva et al. 2022"
-  titre: "Two Years of COVID-19 Pandemic: How the Brazilian Serie A Championship Was Affected by Home Advantage, Performance and Disciplinary Aspects"
+  titre: "Two Years of COVID-19 Pandemic: How the Brazilian Serie A Championship
+    Was Affected by Home Advantage, Performance and Disciplinary Aspects"
   doi: "10.3390/ijerph191610308"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9407876/fullTextXML"
 - id: bilalic-2021
   court: "Bilalić 2021"
   citation_courte: "Bilalić, Gula and Vaci 2021"
-  titre: "Home advantage mediated (HAM) by referee bias and team performance during covid"
+  titre: "Home advantage mediated (HAM) by referee bias and team performance
+    during covid"
   doi: "10.1038/s41598-021-00784-8"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8566522/fullTextXML"
 - id: nomura-2022
@@ -221,17 +244,18 @@
   doi: "10.3389/fspor.2022.927774"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9500178/fullTextXML"
 - id: lee-2025
   court: "Lee 2025"
   citation_courte: "Lee et al. 2025"
-  titre: "Asymmetric effects of spectator presence on home and away team performance: a natural experiment from the 2021 K League 1 season"
+  titre: "Asymmetric effects of spectator presence on home and away team
+    performance: a natural experiment from the 2021 K League 1 season"
   doi: "10.3389/fpsyg.2025.1646264"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12434956/fullTextXML"
 - id: bilalic-2024
@@ -241,37 +265,40 @@
   doi: "10.1080/1750984x.2024.2358491"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu, public-partiel]
+  questions: [ avantage-domicile, arbitrage, jeu, public-partiel ]
   etat_lecture: a-lire
   texte_url: "https://osf.io/c8tu3/download"
 - id: leitner-2021-b
   court: "Leitner 2021b"
   citation_courte: "Leitner and Richlan 2021b"
-  titre: "Analysis System for Emotional Behavior in Football (ASEB-F): matches of FC Red Bull Salzburg without supporters during the COVID-19 pandemic"
+  titre: "Analysis System for Emotional Behavior in Football (ASEB-F): matches of
+    FC Red Bull Salzburg without supporters during the COVID-19 pandemic"
   doi: "10.1057/s41599-020-00699-1"
   statut: retenue
   acces: libre
-  questions: [arbitrage, jeu]
+  questions: [ arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.nature.com/articles/s41599-020-00699-1.pdf"
 - id: fernandez-cortes-2024-b
   court: "Fernández-Cortés 2024b"
   citation_courte: "Fernández-Cortés et al. 2024b"
-  titre: "Effect of COVID-19 on Key Performance Indicators of Spanish Professional Soccer League"
+  titre: "Effect of COVID-19 on Key Performance Indicators of Spanish Professional
+    Soccer League"
   doi: "10.3390/jfmk9010035"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10970726/fullTextXML"
 - id: rosetti-bordigon-2022
   court: "Rosetti Bordigon 2022"
   citation_courte: "Rosetti Bordigon and Ribeiro Neto 2022"
-  titre: "Efeito da ausência do público nas duas principais divisões do campeonato brasileiro"
+  titre: "Efeito da ausência do público nas duas principais divisões do campeonato
+    brasileiro"
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.rbff.com.br/index.php/rbff/en/article/view/1262/989"
 - id: choi-2024
@@ -281,7 +308,7 @@
   doi: "10.1007/978-3-031-52965-8_8"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://researchonline.gcu.ac.uk/ws/files/90050014/90049715.pdf"
 - id: link-2021
@@ -291,7 +318,7 @@
   doi: "10.1055/a-1518-7778"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8723889/fullTextXML"
 - id: arrondel-2024
@@ -301,37 +328,41 @@
   doi: "10.3389/frbhe.2024.1488823"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://hal.science/hal-04836268/document"
 - id: sors-2022-b
   court: "Sors 2022b"
   citation_courte: "Sors et al. 2022b"
-  titre: "The influence of spectators on home advantage and referee bias in national teams matches: insights from UEFA Nations League"
+  titre: "The influence of spectators on home advantage and referee bias in
+    national teams matches: insights from UEFA Nations League"
   doi: "10.1080/1612197x.2022.2044367"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
-  texte_url: "https://arts.units.it/bitstream/11368/3010957/6/Sors%2bet%2bal.%2b2023%2b-%2bPaper%2bNations%2bLeague-Post_print.pdf"
+  texte_url: "https://arts.units.it/bitstream/11368/3010957/6/Sors%2bet%2bal.%2b2\
+    023%2b-%2bPaper%2bNations%2bLeague-Post_print.pdf"
 - id: bilalic-2022
   court: "Bilalić 2022"
   citation_courte: "Bilalić and Vaci 2022"
-  titre: "Bayesian Framework for Moderated Mediation Using Covid-19-caused Natural Experiment: Modeling Home Advantage in Soccer"
+  titre: "Bayesian Framework for Moderated Mediation Using Covid-19-caused Natural
+    Experiment: Modeling Home Advantage in Soccer"
   doi: "10.31219/osf.io/vz7de"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://osf.io/vz7de/download"
 - id: qi-2025
   court: "Qi 2025"
   citation_courte: "Qi et al. 2025"
-  titre: "Time-Varying Home Field Advantage in Football: Learning from a Non-Stationary Causal Process"
+  titre: "Time-Varying Home Field Advantage in Football: Learning from a
+    Non-Stationary Causal Process"
   doi: "10.48550/arxiv.2506.11399"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2506.11399"
 - id: wallner-2022
@@ -341,9 +372,10 @@
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, jeu]
+  questions: [ avantage-domicile, jeu ]
   etat_lecture: a-lire
-  texte_url: "https://iris.unibocconi.it/bitstream/11565/4058632/2/Wallner_Revised_Thesis.pdf"
+  texte_url: "https://iris.unibocconi.it/bitstream/11565/4058632/2/Wallner_Revise\
+    d_Thesis.pdf"
 - id: dilger-2022
   court: "Dilger 2022"
   citation_courte: "Dilger and Vischer 2022"
@@ -351,7 +383,7 @@
   doi: "10.30958/ajspo.9-1-1"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.athensjournals.gr/sports/2022-9-1-1-Dilger.pdf"
 - id: van-ours-2026
@@ -361,167 +393,186 @@
   doi: "10.1007/s10645-026-09469-x"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, jeu]
+  questions: [ avantage-domicile, jeu ]
   etat_lecture: a-lire
   texte_url: "https://link.springer.com/content/pdf/10.1007/s10645-026-09469-x.pdf"
 - id: gurbuz-2024
   court: "Gürbüz 2024"
   citation_courte: "Gürbüz, Kalkan and Taş 2024"
-  titre: "Covid-19 Pandemisi Nedeniyle Avrupa Futbol Liglerinde Verilen Aranın Takım Performanslarına Etkilerinin Değerlendirilmesi"
+  titre: "Covid-19 Pandemisi Nedeniyle Avrupa Futbol Liglerinde Verilen Aranın
+    Takım Performanslarına Etkilerinin Değerlendirilmesi"
   doi: "10.34087/cbusbed.1377329"
   statut: retenue
   acces: libre
-  questions: [jeu]
+  questions: [ jeu ]
   etat_lecture: a-lire
   texte_url: "https://dergipark.org.tr/tr/download/article-file/3480605"
 - id: sors-2021
   court: "Sors 2020"
   citation_courte: "Sors et al. 2020"
-  titre: "The sound of silence in association football: Home advantage and referee bias decrease in matches played without spectators"
+  titre: "The sound of silence in association football: Home advantage and referee
+    bias decrease in matches played without spectators"
   doi: "10.1080/17461391.2020.1845814"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://arts.units.it/bitstream/11368/2973377/2/post%20print.pdf"
 - id: destefanis-2022
   court: "Destefanis 2022"
   citation_courte: "Destefanis, Addesa and Rossi 2022"
-  titre: "The impact of COVID-19 on home advantage: a conditional order-m analysis of football clubs’ efficiency in the top-5 European leagues"
+  titre: "The impact of COVID-19 on home advantage: a conditional order-m analysis
+    of football clubs’ efficiency in the top-5 European leagues"
   doi: "10.1080/00036846.2022.2074361"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
-  texte_url: "https://eprints.leedsbeckett.ac.uk/id/eprint/8597/6/TheImpactOfCovid19OnHomeAdvantageAConditionalOrdermAnalysisOfFootballClubsEfficiencyInTheTop5EuropeanLeaguesAM-ADDESA.pdf"
+  texte_url: "https://eprints.leedsbeckett.ac.uk/id/eprint/8597/6/TheImpactOfCovi\
+    d19OnHomeAdvantageAConditionalOrdermAnalysisOfFootballClubsEfficiencyInTheT\
+    op5EuropeanLeaguesAM-ADDESA.pdf"
 - id: rovetta-2021
   court: "Rovetta 2021"
   citation_courte: "Rovetta and Abate 2021"
-  titre: "The Impact of Cheering on Sports Performance: Comparison of Serie A Statistics Before and During COVID-19"
+  titre: "The Impact of Cheering on Sports Performance: Comparison of Serie A
+    Statistics Before and During COVID-19"
   doi: "10.7759/cureus.17382"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8457321/fullTextXML"
 - id: scoppa-2021
   court: "Scoppa 2021"
   citation_courte: "Scoppa 2021"
-  titre: "Social pressure in the stadiums: Do agents change behavior without crowd support?"
+  titre: "Social pressure in the stadiums: Do agents change behavior without crowd
+    support?"
   doi: "10.1016/j.joep.2020.102344"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://docs.iza.org/dp13595.pdf"
 - id: chen-2022
   court: "Chen 2022"
   citation_courte: "Chen et al. 2022"
-  titre: "Impact of absent crowds on technical and physical performances in the Chinese Soccer Super League"
+  titre: "Impact of absent crowds on technical and physical performances in the
+    Chinese Soccer Super League"
   doi: "10.3389/fpsyg.2022.959213"
   statut: retenue
   acces: libre
-  questions: [jeu]
+  questions: [ jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9366115/fullTextXML"
 - id: wunderlich-2021
   court: "Wunderlich 2021"
   citation_courte: "Wunderlich et al. 2021"
-  titre: "How does spectator presence affect football? Home advantage remains in European top-class football matches played without spectators during the COVID-19 pandemic"
+  titre: "How does spectator presence affect football? Home advantage remains in
+    European top-class football matches played without spectators during the
+    COVID-19 pandemic"
   doi: "10.1371/journal.pone.0248590"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8011816/fullTextXML"
 - id: han-2022
   court: "Han 2022"
   citation_courte: "Han et al. 2022"
-  titre: "The influence of removing home advantage on the Chinese Football Super League"
+  titre: "The influence of removing home advantage on the Chinese Football Super
+    League"
   doi: "10.1186/s13102-022-00604-0"
   statut: retenue
   acces: libre
-  questions: [arbitrage, jeu]
+  questions: [ arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9733305/fullTextXML"
 - id: mccarrick-2021
   court: "McCarrick 2021"
   citation_courte: "McCarrick et al. 2021"
-  titre: "Home advantage during the COVID-19 pandemic: Analyses of European football leagues."
+  titre: "Home advantage during the COVID-19 pandemic: Analyses of European
+    football leagues."
   doi: "10.1016/j.psychsport.2021.102013"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8422080/fullTextXML"
 - id: almeida-2021
   court: "Almeida 2021"
   citation_courte: "Almeida and Leite 2021"
-  titre: "Professional football in times of COVID-19: did the home advantage effect disappear in European domestic leagues?"
+  titre: "Professional football in times of COVID-19: did the home advantage
+    effect disappear in European domestic leagues?"
   doi: "10.5114/biolsport.2021.104920"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8670806/fullTextXML"
 - id: higgins-2023
   court: "Higgins 2023"
   citation_courte: "Higgins et al. 2023"
-  titre: "Measuring the pitch control of professional football players using spatiotemporal tracking data"
+  titre: "Measuring the pitch control of professional football players using
+    spatiotemporal tracking data"
   doi: "10.1088/2632-072x/acb67d"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, jeu]
+  questions: [ avantage-domicile, jeu ]
   etat_lecture: a-lire
   texte_url: "https://digital.csic.es/bitstream/10261/351840/1/tracking-data.pdf"
 - id: viveiros-2022
   court: "Viveiros 2022"
   citation_courte: "Viveiros and Rizzo 2022"
-  titre: "Ganhando no grito: análise do impacto da pressão social nas decisões da arbitragem em partidas de futebol"
+  titre: "Ganhando no grito: análise do impacto da pressão social nas decisões da
+    arbitragem em partidas de futebol"
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.cedeplar.ufmg.br/pesquisas/td/TD%20648.pdf"
 - id: jimenez-sanchez-2021
   court: "Jiménez Sánchez 2021"
   citation_courte: "Jiménez Sánchez, Lavín and Endara 2021"
-  titre: "Repercusiones de jugar sin público en la ventaja local, las decisiones arbitrales y en los componentes del juego"
+  titre: "Repercusiones de jugar sin público en la ventaja local, las decisiones
+    arbitrales y en los componentes del juego"
   doi: "10.6018/cpd.444811"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://revistas.um.es/cpd/article/download/444811/304271"
 - id: fernandez-cortes-2024-a
   court: "Fernández-Cortés 2024a"
   citation_courte: "Fernández-Cortés et al. 2024a"
-  titre: "Study of playing styles in the spanish first division of football before, during and after covid-19"
+  titre: "Study of playing styles in the spanish first division of football
+    before, during and after covid-19"
   doi: "10.47197/retos.v56.103414"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://revistaretos.org/index.php/retos/article/download/103414/78106"
 - id: hill-2021
   court: "Hill 2021"
   citation_courte: "Hill and Van Yperen 2021"
-  titre: "Losing the Home Field Advantage When Playing Behind Closed Doors During COVID-19: Change or Chance?"
+  titre: "Losing the Home Field Advantage When Playing Behind Closed Doors During
+    COVID-19: Change or Chance?"
   doi: "10.3389/fpsyg.2021.658452"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage, jeu]
+  questions: [ avantage-domicile, arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081822/fullTextXML"
 - id: ma-2025
   court: "Ma 2025"
   citation_courte: "Ma et al. 2025"
-  titre: "A comparative study on the match performance of the Chinese Super League before and after COVID-19"
+  titre: "A comparative study on the match performance of the Chinese Super League
+    before and after COVID-19"
   doi: "10.1038/s41598-025-07284-z"
   statut: retenue
   acces: libre
-  questions: [arbitrage, jeu]
+  questions: [ arbitrage, jeu ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12218402/fullTextXML"
 - id: besler-2024
@@ -531,47 +582,52 @@
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://dergipark.org.tr/tr/download/article-file/4048679"
 - id: ferraresi-2021
   court: "Ferraresi 2021"
   citation_courte: "Ferraresi and Gucciardi 2021"
-  titre: "Who chokes on a penalty kick? Social environment and individual performance during Covid-19 times"
+  titre: "Who chokes on a penalty kick? Social environment and individual
+    performance during Covid-19 times"
   doi: "10.1016/j.econlet.2021.109868"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9754789/fullTextXML"
 - id: leitner-2021
   court: "Leitner 2021"
   citation_courte: "Leitner and Richlan 2021"
-  titre: "No Fans–No Pressure: Referees in Professional Football During the COVID-19 Pandemic"
+  titre: "No Fans–No Pressure: Referees in Professional Football During the
+    COVID-19 Pandemic"
   doi: "10.3389/fspor.2021.720488"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8416626/fullTextXML"
 - id: benz-2021
   court: "Benz 2023"
   citation_courte: "Benz and Lopez 2023"
-  titre: "Estimating the change in soccer’s home advantage during the Covid-19 pandemic using bivariate Poisson regression"
+  titre: "Estimating the change in soccer’s home advantage during the Covid-19
+    pandemic using bivariate Poisson regression"
   doi: "10.1007/s10182-021-00413-9"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8313421/fullTextXML"
 - id: vandoni-2022
   court: "Vandoni 2022"
   citation_courte: "Vandoni et al. 2022"
-  titre: "The Role of Crowd Support on Home Advantage during COVID-19 Restrictions on Italian Football Competitions. Comparison between 2018–19 and 2020–21 Seasons of the Italian Serie A and Serie B Championships"
+  titre: "The Role of Crowd Support on Home Advantage during COVID-19 Restrictions
+    on Italian Football Competitions. Comparison between 2018–19 and 2020–21
+    Seasons of the Italian Serie A and Serie B Championships"
   doi: "10.3390/sports10020017"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8878181/fullTextXML"
 - id: bekes-2024
@@ -581,67 +637,76 @@
   doi: "10.1111/ecin.13245"
   statut: retenue
   acces: libre
-  questions: [arbitrage]
+  questions: [ arbitrage ]
   etat_lecture: a-lire
-  texte_url: "https://openresearch.ceu.edu/bitstreams/1e676f91-9b65-4b55-a9c6-43dd8b726d68/download"
+  texte_url: "https://openresearch.ceu.edu/bitstreams/1e676f91-9b65-4b55-a9c6-43d\
+    d8b726d68/download"
 - id: tilp-2020
   court: "Tilp 2020"
   citation_courte: "Tilp and Thaller 2020"
-  titre: "Covid-19 Has Turned Home Advantage Into Home Disadvantage in the German Soccer Bundesliga"
+  titre: "Covid-19 Has Turned Home Advantage Into Home Disadvantage in the German
+    Soccer Bundesliga"
   doi: "10.3389/fspor.2020.593499"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7739793/fullTextXML"
 - id: tutuncu-2021
   court: "Tütüncü 2021"
   citation_courte: "Tütüncü and Yolgörmez 2021"
-  titre: "Futbolda Ev Avantajı mı, Deplasman Dezavantajı mı? COVID-19 Pandemi Süreci Örneği"
+  titre: "Futbolda Ev Avantajı mı, Deplasman Dezavantajı mı? COVID-19 Pandemi
+    Süreci Örneği"
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://dergipark.org.tr/en/download/article-file/1296207"
 - id: thon-2024
   court: "Thon 2024"
   citation_courte: "Thon and Doutreloux 2024"
-  titre: "Influence of audience on the home advantage: a comparative study in French Rugby union and Football championships before and during Covid-19 pandemic"
+  titre: "Influence of audience on the home advantage: a comparative study in
+    French Rugby union and Football championships before and during Covid-19
+    pandemic"
   doi: "10.1051/sm/2023025"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
   texte_url: "https://hal.science/hal-04882718/document"
 - id: bryson-2021
   court: "Bryson 2021"
   citation_courte: "Bryson et al. 2021"
-  titre: "Causal effects of an absent crowd on performances and refereeing decisions during Covid-19"
+  titre: "Causal effects of an absent crowd on performances and refereeing
+    decisions during Covid-19"
   doi: "10.1016/j.econlet.2020.109664"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile, arbitrage]
+  questions: [ avantage-domicile, arbitrage ]
   etat_lecture: a-lire
-  texte_url: "https://discovery.ucl.ac.uk/10115454/1/Bryson%20et%20al%202020%20Econ%20Letters.pdf"
+  texte_url: "https://discovery.ucl.ac.uk/10115454/1/Bryson%20et%20al%202020%20Ec\
+    on%20Letters.pdf"
 - id: lee-2022
   court: "Lee 2022"
   citation_courte: "Lee et al. 2022"
-  titre: "A Bayesian Approach to Predict Football Matches with Changed Home Advantage in Spectator-Free Matches after the COVID-19 Break"
+  titre: "A Bayesian Approach to Predict Football Matches with Changed Home
+    Advantage in Spectator-Free Matches after the COVID-19 Break"
   doi: "10.3390/e24030366"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8947042/fullTextXML"
 - id: sedeaud-2021
   court: "Sedeaud 2021"
   citation_courte: "Sedeaud et al. 2021"
-  titre: "The COVID-19 Pandemic Impact on Away and Home Victories in Soccer and Rugby Union"
+  titre: "The COVID-19 Pandemic Impact on Away and Home Victories in Soccer and
+    Rugby Union"
   doi: "10.3389/fspor.2021.695922"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8560007/fullTextXML"
 - id: de-graaf-2023
@@ -651,9 +716,10 @@
   doi: "10.2174/1875399x-v16-e230510-2022-37"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
-  texte_url: "https://opensportssciencesjournal.com/VOLUME/16/ELOCATOR/e1875399X2304130/PDF/"
+  texte_url: "https://opensportssciencesjournal.com/VOLUME/16/ELOCATOR/e1875399X2\
+    304130/PDF/"
 - id: konaka-2021
   court: "Konaka 2021"
   citation_courte: "Konaka 2021"
@@ -661,7 +727,7 @@
   doi: "10.48550/arxiv.2101.00457"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2101.00457"
 - id: lavin-2023
@@ -671,48 +737,53 @@
   doi: "10.12800/ccd.v18i56.1926"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://ccd.ucam.edu/index.php/revista/article/download/1926/1100/9456"
 - id: atifi-2024
   court: "Atifi 2024"
   citation_courte: "Atifi and Lotfi 2024"
-  titre: "The effect of audience presence on home advantage: An analysis of two seasons in the Moroccan professional soccer league"
+  titre: "The effect of audience presence on home advantage: An analysis of two
+    seasons in the Moroccan professional soccer league"
   doi: "10.7752/jpes.2024.09235"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.efsupit.ro/index.php/jpes/article/view/540"
 - id: rodrigues-2023
   court: "Rodrigues 2023"
   citation_courte: "Rodrigues and Ribeiro Neto 2023"
-  titre: "L'occupazione dello stadio o il pubblico pagante influenzano il vantaggio in casa? un'analisi con gli stadi vuoti"
+  titre: "L'occupazione dello stadio o il pubblico pagante influenzano il
+    vantaggio in casa? un'analisi con gli stadi vuoti"
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.rbff.com.br/index.php/rbff/article/download/1332/1031"
-  titre_original: "Ocupação do estádio ou o público pagante influenciam na vantagem de jogar em casa? uma análise com os estádios vazios"
+  titre_original: "Ocupação do estádio ou o público pagante influenciam na
+    vantagem de jogar em casa? uma análise com os estádios vazios"
 - id: fischer-2021
   court: "Fischer 2021"
   citation_courte: "Fischer and Haucap 2021"
-  titre: "Does Crowd Support Drive the Home Advantage in Professional Football? Evidence from German Ghost Games during the COVID-19 Pandemic"
+  titre: "Does Crowd Support Drive the Home Advantage in Professional Football?
+    Evidence from German Ghost Games during the COVID-19 Pandemic"
   doi: "10.1177/15270025211026552"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.econstor.eu/bitstream/10419/222278/1/1724285327.pdf"
 - id: ribeiro-2022
   court: "Ribeiro 2022"
   citation_courte: "Ribeiro et al. 2022"
-  titre: "Did the Absence of Crowd Support During the Covid-19 Pandemic Affect the Home Advantage in Brazilian Elite Soccer?"
+  titre: "Did the Absence of Crowd Support During the Covid-19 Pandemic Affect the
+    Home Advantage in Brazilian Elite Soccer?"
   doi: "10.2478/hukin-2022-0047"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8884879/fullTextXML"
 - id: matos-2021
@@ -722,17 +793,18 @@
   doi: "10.3390/ijerph18073761"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8038430/fullTextXML"
 - id: beckmann-2021
   court: "Beckmann 2021"
   citation_courte: "Beckmann 2021"
-  titre: "Statistical influence of travelling distance on home advantage over 57 years in the men’s German first soccer division"
+  titre: "Statistical influence of travelling distance on home advantage over 57
+    years in the men’s German first soccer division"
   doi: "10.1007/s12662-021-00787-7"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8656141/fullTextXML"
 - id: strawinski-2022
@@ -742,17 +814,18 @@
   doi: "10.2478/ceej-2022-0004"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://sciendo.com/pdf/10.2478/ceej-2022-0004"
 - id: islam-2021
   court: "Islam 2021"
   citation_courte: "Islam, LeRoux and Correia 2021"
-  titre: "An Econometric Analysis of Home Field Advantage in the World’s Largest Sports: Pre and Post COVID-19 Outbreak"
+  titre: "An Econometric Analysis of Home Field Advantage in the World’s Largest
+    Sports: Pre and Post COVID-19 Outbreak"
   doi: "10.3844/ajassp.2021.165.193"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://thescipub.com/pdf/ajassp.2021.165.193.pdf"
 - id: cross-2022
@@ -762,93 +835,106 @@
   doi: "10.1177/15270025221100204"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9121146/fullTextXML"
 - id: sors-2022
   court: "Sors 2022"
   citation_courte: "Sors et al. 2022"
-  titre: "A complete season with attendance restrictions confirms the relevant contribution of spectators to home advantage and referee bias in association football"
+  titre: "A complete season with attendance restrictions confirms the relevant
+    contribution of spectators to home advantage and referee bias in association
+    football"
   doi: "10.7717/peerj.13681"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9261922/fullTextXML"
 - id: thakur-2023
   court: "Thakur 2023"
   citation_courte: "Thakur and Krithika 2023"
-  titre: "Analyzing the Impact of Crowd Absence on English Football Team Performance During the Covid-19 Pandemic"
+  titre: "Analyzing the Impact of Crowd Absence on English Football Team
+    Performance During the Covid-19 Pandemic"
   doi: "10.55041/ijsrem26074"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
-  texte_url: "https://ijsrem.com/download/analyzing-the-impact-of-crowd-absence-on-english-football-team-performance-during-the-covid-19-pandemic/?wpdmdl=24394&refresh=65befd955db101707015573"
+  texte_url: "https://ijsrem.com/download/analyzing-the-impact-of-crowd-absence-o\
+    n-english-football-team-performance-during-the-covid-19-pandemic/?wpdmdl=24\
+    394&refresh=65befd955db101707015573"
 - id: lyhagen-2025
   court: "Lyhagen 2025"
   citation_courte: "Lyhagen 2025"
-  titre: "The home advantage and COVID-19: the crowd support effect on the english football premier league and the championship"
+  titre: "The home advantage and COVID-19: the crowd support effect on the english
+    football premier league and the championship"
   doi: "10.1007/s00180-025-01600-x"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://link.springer.com/content/pdf/10.1007/s00180-025-01600-x.pdf"
 - id: ghahfarokhi-2022
   court: "Ghahfarokhi 2022"
   citation_courte: "Ghahfarokhi, Soroush and Hasanbeigi 2022"
-  titre: "Investigar a vantagem de jogar em casa nas ligas mundiais de futebol antes e depois do surto de covid-19"
+  titre: "Investigar a vantagem de jogar em casa nas ligas mundiais de futebol
+    antes e depois do surto de covid-19"
   doi: null
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.rbff.com.br/index.php/rbff/article/download/1222/974"
 - id: jaguszewski-2021
   court: "Jaguszewski 2021"
   citation_courte: "Jaguszewski 2021"
-  titre: "Is crowd support a significant factor in home advantage on the highest level of competition in football?"
+  titre: "Is crowd support a significant factor in home advantage on the highest
+    level of competition in football?"
   doi: "10.23829/tss.2021.28.1-7"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
-  texte_url: "https://www.wbc.poznan.pl/Content/499446/7_JAGUSZEWSKI_TSS_2021_281_55-60.pdf"
+  texte_url: "https://www.wbc.poznan.pl/Content/499446/7_JAGUSZEWSKI_TSS_2021_281\
+    _55-60.pdf"
 - id: fischer-2020
   court: "Fischer 2020"
   citation_courte: "Fischer and Haucap 2020"
-  titre: "Betting Market Efficiency in the Presence of Unfamiliar Shocks: The Case of Ghost Games During the COVID-19 Pandemic"
+  titre: "Betting Market Efficiency in the Presence of Unfamiliar Shocks: The Case
+    of Ghost Games During the COVID-19 Pandemic"
   doi: "10.2139/ssrn.3692914"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://www.econstor.eu/bitstream/10419/222982/1/1727463250.pdf"
 - id: winkelmann-2021
   court: "Winkelmann 2021"
   citation_courte: "Winkelmann, Deutscher and Ötting 2021"
-  titre: "Bookmakers’ mispricing of the disappeared home advantage in the German Bundesliga after the COVID-19 break"
+  titre: "Bookmakers’ mispricing of the disappeared home advantage in the German
+    Bundesliga after the COVID-19 break"
   doi: "10.1080/00036846.2021.1873234"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2008.05417"
 - id: piancastelli-2022
   court: "Piancastelli 2022"
   citation_courte: "Piancastelli et al. 2022"
-  titre: "Multivariate Conway-Maxwell-Poisson Distribution: Sarmanov Method and Doubly Intractable Bayesian Inference"
+  titre: "Multivariate Conway-Maxwell-Poisson Distribution: Sarmanov Method and
+    Doubly Intractable Bayesian Inference"
   doi: "10.1080/10618600.2022.2116443"
   statut: retenue
   acces: libre
-  questions: [avantage-domicile]
+  questions: [ avantage-domicile ]
   etat_lecture: a-lire
   texte_url: "https://arxiv.org/pdf/2107.07561"
 - id: ari-2021
   court: "Arı 2021"
   citation_courte: "Arı and Apaydin 2021"
-  titre: "The Examination of Home Advantage in Turkey Professional Football Leagues in Covid-19 Pandemy Period (2020-2021 Season)"
+  titre: "The Examination of Home Advantage in Turkey Professional Football
+    Leagues in Covid-19 Pandemy Period (2020-2021 Season)"
   doi: null
   statut: ecartee
   raison_exclusion: "E3 - only the 2020-21 season, played without spectators, is analysed"
@@ -872,7 +958,8 @@
 - id: boheim-2019
   court: "Böheim 2019"
   citation_courte: "Böheim, Grübl and Lackner 2019"
-  titre: "Choking under pressure – Evidence of the causal effect of audience size on performance"
+  titre: "Choking under pressure – Evidence of the causal effect of audience size
+    on performance"
   doi: "10.1016/j.jebo.2019.10.001"
   statut: ecartee
   raison_exclusion: "E1 - basketball (NBA free throws)"
@@ -880,10 +967,12 @@
 - id: brito-de-souza-2021
   court: "Brito de Souza 2021"
   citation_courte: "Brito de Souza et al. 2021"
-  titre: "Running Patterns in LaLiga Before and After Suspension of the Competition Due to COVID-19"
+  titre: "Running Patterns in LaLiga Before and After Suspension of the
+    Competition Due to COVID-19"
   doi: "10.3389/fphys.2021.666593"
   statut: ecartee
-  raison_exclusion: "E3 - compares matches before and after the 2020 suspension, but never mentions spectators"
+  raison_exclusion: "E3 - compares matches before and after the 2020 suspension,
+    but never mentions spectators"
   acces: libre
 - id: bunker-2024
   court: "Bunker 2024"
@@ -899,31 +988,38 @@
   titre: "Social pressure and home bias in football: evidence from Italy"
   doi: null
   statut: ecartee
-  raison_exclusion: "E4 - the two periods are compared only on the effect of temperature on goal difference"
+  raison_exclusion: "E4 - the two periods are compared only on the effect of
+    temperature on goal difference"
   acces: libre
 - id: caselli-2022
   court: "Caselli 2022"
   citation_courte: "Caselli, Falco and Mattera 2022"
-  titre: "When the Stadium Goes Silent: How Crowds Affect the Performance of Discriminated Groups"
+  titre: "When the Stadium Goes Silent: How Crowds Affect the Performance of
+    Discriminated Groups"
   doi: "10.1086/719967"
   statut: ecartee
-  raison_exclusion: "E4 - the only outcome with figures is a score per player computed by an algorithm"
+  raison_exclusion: "E4 - the only outcome with figures is a score per player
+    computed by an algorithm"
   acces: libre
 - id: coscia-2024
   court: "Coscia 2024"
   citation_courte: "Coscia 2024"
-  titre: "Which sport is becoming more predictable? A cross-discipline analysis of predictability in team sports"
+  titre: "Which sport is becoming more predictable? A cross-discipline analysis of
+    predictability in team sports"
   doi: "10.1140/epjds/s13688-024-00448-3"
   statut: ecartee
-  raison_exclusion: "E3 - the Covid comparison pools nine sports, with no result for football alone"
+  raison_exclusion: "E3 - the Covid comparison pools nine sports, with no result
+    for football alone"
   acces: libre
 - id: csato-2026
   court: "Csató 2026"
   citation_courte: "Csató, Fűrész and Havran 2026"
-  titre: "On the fairness of single round-robin tournaments: Evidence from European football"
+  titre: "On the fairness of single round-robin tournaments: Evidence from
+    European football"
   doi: null
   statut: ecartee
-  raison_exclusion: "E3 - fairness of single round-robin tournaments; closed-door matches only mentioned"
+  raison_exclusion: "E3 - fairness of single round-robin tournaments; closed-door
+    matches only mentioned"
   acces: libre
 - id: depken-2025
   court: "Depken 2025"
@@ -931,36 +1027,44 @@
   titre: "Home Field Advantage in Women’s International Football"
   doi: null
   statut: ecartee
-  raison_exclusion: "E3 - women's international matches 1980-2022, with no comparison by crowd or before and after Covid"
+  raison_exclusion: "E3 - women's international matches 1980-2022, with no
+    comparison by crowd or before and after Covid"
   acces: libre
 - id: dilger-2024
   court: "Dilger 2024"
   citation_courte: "Dilger and Vischer 2024"
-  titre: "Effects of the Rule Change From Three to Five Substitutions in the Bundesliga"
+  titre: "Effects of the Rule Change From Three to Five Substitutions in the
+    Bundesliga"
   doi: "10.32731/ijsf.194.112024.01"
   statut: ecartee
-  raison_exclusion: "E4 - effect of the number of substitutions; no result is given with versus without spectators"
+  raison_exclusion: "E4 - effect of the number of substitutions; no result is
+    given with versus without spectators"
   acces: libre
 - id: dos-santos-2020
   court: "dos Santos 2020"
   citation_courte: "dos Santos and Alves 2020"
-  titre: "Home Advantage in the Brazilian Elite Football: Verifying managers' capacity to outperform their disadvantage"
+  titre: "Home Advantage in the Brazilian Elite Football: Verifying managers'
+    capacity to outperform their disadvantage"
   doi: null
   statut: ecartee
-  raison_exclusion: "E3 - Brazilian league 2003-2015: crowd density is studied, but no match without spectators"
+  raison_exclusion: "E3 - Brazilian league 2003-2015: crowd density is studied,
+    but no match without spectators"
   acces: libre
 - id: drewes-2020
   court: "Drewes 2020"
   citation_courte: "Drewes, Daumann and Follert 2020"
-  titre: "Sportökonomische Auswirkungen der COVID-19-Pandemie am Beispiel der Fußball-Bundesligen"
+  titre: "Sportökonomische Auswirkungen der COVID-19-Pandemie am Beispiel der
+    Fußball-Bundesligen"
   doi: "10.1007/s41025-020-00208-x"
   statut: ecartee
-  raison_exclusion: "E3 - essay on the economic consequences of the pandemic for German football; no match data"
+  raison_exclusion: "E3 - essay on the economic consequences of the pandemic for
+    German football; no match data"
   acces: libre
 - id: isikdemir-2024
   court: "Işıkdemir 2024"
   citation_courte: "Işıkdemir, Demir and Özer 2024"
-  titre: "Home-Field Advantage in Soccer: UEFA Champions League and Europa League Evaluation on the 2021-2022 Season"
+  titre: "Home-Field Advantage in Soccer: UEFA Champions League and Europa League
+    Evaluation on the 2021-2022 Season"
   doi: "10.56639/jsar.1499713"
   statut: ecartee
   raison_exclusion: "E3 - 2021-22 European cups only, with no comparison season"
@@ -968,7 +1072,8 @@
 - id: levental-2022
   court: "Levental 2022"
   citation_courte: "Levental, Hazut and Tenebaum 2022"
-  titre: "Is Home Advantage Diminished When Competing Without Spectators? Evidence From the Israeli Football and Basketball Leagues"
+  titre: "Is Home Advantage Diminished When Competing Without Spectators? Evidence
+    From the Israeli Football and Basketball Leagues"
   doi: "10.2478/pcssr-2022-0019"
   statut: ecartee
   raison_exclusion: "E1 - football and basketball are pooled, with no result for football alone"
@@ -1000,7 +1105,8 @@
 - id: sahin-2026
   court: "Şahin 2026"
   citation_courte: "Şahin et al. 2026"
-  titre: "Majör Liglerde Büyük Maçların Stratejik Önemi: Avrupa Futbol Liglerinde Puan ve Sıralama Dinamikleri Üzerine Bir Analiz"
+  titre: "Majör Liglerde Büyük Maçların Stratejik Önemi: Avrupa Futbol Liglerinde
+    Puan ve Sıralama Dinamikleri Üzerine Bir Analiz"
   doi: "10.17155/omuspd.1834796"
   statut: ecartee
   raison_exclusion: "E3 - matches between top teams, 2020-2025; empty stadiums only mentioned"
@@ -1008,7 +1114,8 @@
 - id: saunders-2020
   court: "Saunders 2020"
   citation_courte: "Saunders 2020"
-  titre: "Losing the Twelfth Man: Will empty stadiums eliminate home advantage in football, and could placebo crowds rectify this?"
+  titre: "Losing the Twelfth Man: Will empty stadiums eliminate home advantage in
+    football, and could placebo crowds rectify this?"
   doi: "10.31236/osf.io/ujq4b"
   statut: ecartee
   raison_exclusion: "E3 - commentary written before matches resumed; no match data"
@@ -1016,10 +1123,12 @@
 - id: singleton-2020
   court: "Singleton 2020"
   citation_courte: "Singleton, Reade and Schreyer 2020"
-  titre: "As football returns in empty stadiums, four graphs show how home advantage disappears"
+  titre: "As football returns in empty stadiums, four graphs show how home
+    advantage disappears"
   doi: "10.64628/ab.69evj4teq"
   statut: ecartee
-  raison_exclusion: "E5 - article on a news website; no code covers press articles, this is the closest one"
+  raison_exclusion: "E5 - article on a news website; no code covers press
+    articles, this is the closest one"
   acces: libre
 - id: singleton-2021
   court: "Singleton 2021"
@@ -1040,23 +1149,29 @@
 - id: sucular-2026
   court: "Sucular 2026"
   citation_courte: "Sucular 2026"
-  titre: "VAR interventions, match events, and referee decision direction in UEFA matches involving Turkish football teams: a retrospective observational study"
+  titre: "VAR interventions, match events, and referee decision direction in UEFA
+    matches involving Turkish football teams: a retrospective observational
+    study"
   doi: "10.1186/s13102-026-01973-6"
   statut: ecartee
-  raison_exclusion: "E3 - video referee decisions; matches without spectators are not compared with the others"
+  raison_exclusion: "E3 - video referee decisions; matches without spectators are
+    not compared with the others"
   acces: libre
 - id: vaci-2025
   court: "Vaci 2025"
   citation_courte: "Vaci, Gula and Bilalić 2025"
-  titre: "Covid-19 Pandemic as a Natural Experiment: The Case of Home Advantage in Sports"
+  titre: "Covid-19 Pandemic as a Natural Experiment: The Case of Home Advantage in
+    Sports"
   doi: "10.1177/09637214241301300"
   statut: ecartee
-  raison_exclusion: "E5 - teaching article that reuses results already published by the same authors"
+  raison_exclusion: "E5 - teaching article that reuses results already published
+    by the same authors"
   acces: libre
 - id: van-eetvelde-2021
   court: "Van Eetvelde 2021"
   citation_courte: "Van Eetvelde, Hvattum and Ley 2021"
-  titre: "The Probabilistic Final Standing Calculator: a fair stochastic tool to handle abruptly stopped football seasons"
+  titre: "The Probabilistic Final Standing Calculator: a fair stochastic tool to
+    handle abruptly stopped football seasons"
   doi: "10.1007/s10182-021-00416-6"
   statut: ecartee
   raison_exclusion: "E3 - tool to predict final tables; matches without spectators are left out"
@@ -1067,20 +1182,24 @@
   titre: "Beyond the Roar: Unravelling Audience Influence on Football Performance"
   doi: "10.7146/sjsep.v8i.148746"
   statut: ecartee
-  raison_exclusion: "E4 - the only outcome is an overall score per player that mixes several actions"
+  raison_exclusion: "E4 - the only outcome is an overall score per player that
+    mixes several actions"
   acces: libre
 - id: wuhr-2025
   court: "Wühr 2025"
   citation_courte: "Wühr et al. 2025"
-  titre: "A Home Advantage in Offside Decisions in German Professional Football (Soccer)"
+  titre: "A Home Advantage in Offside Decisions in German Professional Football
+    (Soccer)"
   doi: "10.1525/collabra.133671"
   statut: ecartee
-  raison_exclusion: "E4 - the only comparison with and without spectators is on offside decisions"
+  raison_exclusion: "E4 - the only comparison with and without spectators is on
+    offside decisions"
   acces: libre
 - id: yeung-2024
   court: "Yeung 2024"
   citation_courte: "Yeung et al. 2024"
-  titre: "Evaluating soccer match prediction models: a deep learning approach and feature optimization for gradient-boosted trees"
+  titre: "Evaluating soccer match prediction models: a deep learning approach and
+    feature optimization for gradient-boosted trees"
   doi: "10.1007/s10994-024-06608-w"
   statut: ecartee
   raison_exclusion: "E3 - match prediction models; crowds are not studied"
@@ -1091,5 +1210,6 @@
   titre: "Essays in applied economics"
   doi: "10.14754/ceu.2024.07"
   statut: ecartee
-  raison_exclusion: "E9 - doctoral thesis; its first chapter is the article kept as Békés, Borza and Fleck 2024"
+  raison_exclusion: "E9 - doctoral thesis; its first chapter is the article kept
+    as Békés, Borza and Fleck 2024"
   acces: libre
