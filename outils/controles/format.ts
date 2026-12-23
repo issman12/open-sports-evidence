@@ -9,9 +9,9 @@ import { Lecture, LectureC, SOURCES_LIBRES, type LectureCT, type LectureT } from
 import type { ThemeCharge } from "../themes.ts";
 
 /** Version en cours des consignes générales des agents (fixée avec /evidence, étape C6). */
-export const VERSION_CONSIGNES = "2.3";
+export const VERSION_CONSIGNES = "2.4";
 /** Versions des consignes encore acceptées : 2.1 n'ajoute que des champs facultatifs, utilisés par les thèmes qui les déclarent. */
-export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2", "2.3"];
+export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2", "2.3", "2.4"];
 
 export type ResultatFormat<T> = { ok: true; lecture: T; problemes: [] } | { ok: false; lecture?: T; problemes: string[] };
 
@@ -79,7 +79,6 @@ export function controlerLecture(brut: unknown, t: ThemeCharge): ResultatFormat<
   const questions = new Set(t.questions.map((q) => q.id));
   l.resultats.forEach((res, i) => {
     if (!questions.has(res.question)) p.push(`resultats[${i}].question: "${res.question}" is not a question of this theme`);
-    else if (etude && !etude.questions.includes(res.question)) p.push(`resultats[${i}].question: "${res.question}" is not listed for this study in etudes.yaml`);
   });
   if (l.acces.texte === "integral" && l.resultats.length === 0) p.push("resultats: a full-text reading must copy at least one result, or explain in acces.detail why there is none");
 

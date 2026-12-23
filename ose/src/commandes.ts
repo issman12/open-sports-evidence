@@ -165,7 +165,7 @@ function annoncer(c: Contexte, e: EnCours, t: Ticket) {
     `- Quality checklist: ${f("qualite.yaml")}`,
     `- Theme: ${f("theme.yaml")} (protocol ${theme.theme.version_protocole})`,
     existsSync(f("consignes.md")) ? `- Instructions specific to this theme (read them first): ${f("consignes.md")}` : "",
-    e.place === "C" ? `\nThird reading: answer ONLY these disputed points, from the paper:\n${e.points.map((x) => `- ${x.cle}: ${x.libelle}`).join("\n")}` : `Questions this study is listed for: ${etude?.questions.join(", ") || "(none listed)"}.`,
+    e.place === "C" ? `\nThird reading: answer ONLY these disputed points, from the paper:\n${e.points.map((x) => `- ${x.cle}: ${x.libelle}`).join("\n")}` : `Questions this study probably answers: ${etude?.questions.join(", ") || "(none noted)"}. This list comes from a quick screening: check every question of the theme against the paper.`,
     "",
     "Next: `ose article`.",
   ].filter((x) => x !== "").join("\n"));

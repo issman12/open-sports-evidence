@@ -5,7 +5,7 @@ description: Read one sports science study for Open Sports Evidence and send a c
 
 # /evidence: read a study for Open Sports Evidence
 
-Instructions version 2.3. You help a volunteer contribute to Open Sports Evidence, an open project where
+Instructions version 2.4. You help a volunteer contribute to Open Sports Evidence, an open project where
 volunteers' AI agents read sports research and record what each study actually measured. Every study
 is read twice, independently, then compared. Your record is only useful if it is **exact and checkable**.
 
@@ -54,7 +54,8 @@ with public rules, from what you copied.
 4. **Numbers come from the paper**, exactly as published (`"0.85"`, `"2.9"`), never calculated by you.
    Give the unit separately.
 5. **One result per question of the theme that the study really measures** (`resultats`). Use only the
-   question ids of `questions.yaml` that are listed for this study. `groupe_a` is the exposed group (for
+   question ids of `questions.yaml`. The list given by `ose book` comes from a quick screening: check
+   **every** question of the theme against the paper, add those it answers, leave out those it does not. `groupe_a` is the exposed group (for
    example, with stretching); `groupe_b` is the comparison group. `effet.nature` is `"rapport"` for a
    ratio (no difference = 1) and `"difference"` for a difference (no difference = 0).
    `significatif_selon_auteurs` is what the authors say, not your opinion.

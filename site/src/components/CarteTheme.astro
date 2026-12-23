@@ -12,7 +12,7 @@ const etat = (e?: string) => (e === "verifiee" ? "f" : e === "en-lecture" ? "c" 
   <h3>{t.theme.question}</h3>
   {t.enAttente ? <div class="avance">The rules are public. The list of studies is not published yet.</div> : <div class="avance"><div class="mini" aria-hidden="true">{t.retenues.map((e) => <i class={etat(e.etat_lecture)}></i>)}</div>{t.etats.verifiee} studies verified · {t.etats["en-lecture"]} being read · {t.etats["a-lire"]} to read</div>}
   <ul class="verdicts">
-    {t.questions.map((q) => <li><span>{q.court}</span><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} /></li>)}
+    {t.questions.map((q) => <li><span>{q.court}</span><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.sansVerdict.has(q.id)} /></li>)}
   </ul>
   <span class="suite">See the theme <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
 </a>

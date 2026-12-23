@@ -13,6 +13,11 @@ export type ThemeSite = ThemeCharge & {
   ecartees: ThemeCharge["etudes"];
   /** Protocole publié, mais recherche des études pas encore faite : aucun verdict ne peut être affiché. */
   enAttente: boolean;
+  /**
+   * Questions sans verdict à montrer : le thème est en attente, ou des études gardées restent à lire et aucune ne
+   * compte encore. « Not studied » veut dire « nous avons cherché, et il n'y a rien » : ce serait faux ici.
+   */
+  sansVerdict: Set<string>;
 };
 
 let cache: ThemeSite[] | undefined;
@@ -32,7 +37,9 @@ export function themes(): ThemeSite[] {
     const etats = { verifiee: 0, "en-lecture": 0, "a-lire": 0 };
     for (const e of retenues) etats[e.etat_lecture ?? "a-lire"]++;
     if (!STATUTS_PUBLIES.includes(donnees.theme.statut)) return [];
-    return [{ ...donnees, verdicts, retenues, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats, enAttente: donnees.theme.statut === "protocole-publie" }];
+    const enAttente = donnees.theme.statut === "protocole-publie";
+    const sansVerdict = new Set(donnees.questions.filter((q) => enAttente || (verdicts.get(q.id)!.verdict === "pas-etudie" && retenues.some((e) => e.questions.includes(q.id) && e.etat_lecture !== "verifiee"))).map((q) => q.id));
+    return [{ ...donnees, verdicts, retenues, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats, enAttente, sansVerdict }];
   });
   return cache;
 }

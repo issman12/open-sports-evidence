@@ -31,6 +31,7 @@ const D = lignes.map(({ f, r }) => {
 const axe = { nature, gauche: q.sens.baisse, droite: q.sens.hausse };
 const aria = D.map((d) => (d.v === null ? `${d.n}: ${d.t}` : `${d.n}: ${d.t}`)).join(". ");
 const enCours = t.retenues.filter((e) => e.questions.includes(q.id) && e.etat_lecture !== "verifiee");
+const attente = t.sansVerdict.has(q.id);
 const moins = v.etudes.filter((e) => !e.comptePleinement);
 ---
 <Base titre={q.court} rubrique="themes" bandeau={t.theme.fictif ? "Sample theme: this question, its studies and figures are made up, to test the platform." : null}>
@@ -40,19 +41,22 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     <nav class="fil-ariane" aria-label="Breadcrumb"><a href="/themes/">Themes</a><span aria-hidden="true">/</span><a href={lien.theme(t.theme.id)}>{t.theme.titre}</a><span aria-hidden="true">/</span><span>{q.court}</span></nav>
     {t.theme.fictif && <span class="etiq-fictif">Sample theme, made up</span>}
     <h1>{q.titre}</h1>
-    {t.enAttente ? <>
+    {attente ? <>
       <div class="verdict v-attente"><svg class="ic" aria-hidden="true"><use href="#i-horloge" /></svg>No verdict yet</div>
-      <p class="pourquoi">The list of studies found is not published yet, so there is nothing to conclude. This does not mean that nobody has studied the question.</p>
+      <p class="pourquoi">{t.enAttente
+        ? "The list of studies found is not published yet, so there is nothing to conclude. This does not mean that nobody has studied the question."
+        : `We found ${pluriel(enCours.length + fiches.length, "study", "studies")} on this question. ${fiches.length ? `${fiches.length} verified so far, none that counts fully` : "None has been read twice and verified yet"}, so there is nothing to conclude.`}</p>
     </> : <>
     <div class={`verdict v-${c}`}><svg aria-hidden="true"><use href={`#v-${c}`} /></svg>{MOTS_VERDICT[v.verdict]}</div>
     <p class="pourquoi">{v.pourquoi}</p>
+    {enCours.length > 0 && <p class="note-calc"><b>Provisional:</b> {fiches.length} of {fiches.length + enCours.length} studies found on this question have been verified so far. The verdict can still change.</p>}
     {v.correction
       ? <p class="note-calc">Corrected by a human: {MOTS_VERDICT[v.correction.verdict]}. Reason: {v.correction.raison} (the rule gives {MOTS_VERDICT[v.correction.verdictCalcule]}).</p>
       : <p class="note-calc">Computed automatically by the public rule. No human has changed this verdict.</p>}
     </>}
     {q.voir_aussi.length > 0 && <p class="note-calc">Read with: {q.voir_aussi.map((x, i) => <>{i > 0 && "; "}<a href={lien.question(t.theme.id, x.question)}>{t.questions.find((y) => y.id === x.question)?.court ?? x.question}</a> ({x.raison.replace(/\.$/, "")})</>)}. This does not change the verdict.</p>}
   </div>
-  {t.enAttente ? (
+  {attente ? (
   <aside class="calcul">
     <h2>Fixed in advance</h2>
     <p>Decided and published before the search, so that nobody can pick the measure that suits them.</p>
@@ -90,6 +94,7 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
 </div></section>
 )}
 
+{fiches.length > 0 && (
 <section class="bande g"><div class="in">
   <div class="intro"><h2 class="titre">The {pluriel(fiches.length, "verified study", "verified studies")}</h2><p>Every number and sentence below is copied from the paper; the direction is worked out by a public rule. <b>Margin (95%)</b>: the range where the true value most probably lies.</p></div>
   <div class="etudes">
@@ -128,10 +133,11 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
     {fiches.length === 0 && <p>No verified study answers this question yet.</p>}
   </div>
 </div></section>
+)}
 
 <section class="g"><div class="in deux">
   <div>
-    <h2 class="titre">What could change this verdict</h2>
+    <h2 class="titre">{attente ? "What a verdict needs" : "What could change this verdict"}</h2>
     <ul class="liste">
       <li><b>More studies that count fully</b>: the rule needs at least 3, agreeing, in at least 2 different {motContexte(q.contexte, 2)}, for "Solid".</li>
       {moins.filter((m) => m.raisonsMoins.includes("abstract only")).length > 0 && <li><b>The full text of {moins.filter((m) => m.raisonsMoins.includes("abstract only")).map((m) => etude(m.etude).citation_courte).join(", ")}</b>, if it can be read, would let {moins.filter((m) => m.raisonsMoins.includes("abstract only")).length === 1 ? "it" : "them"} count fully.</li>}
@@ -141,7 +147,8 @@ const moins = v.etudes.filter((e) => !e.comptePleinement);
   <div>
     <h2 class="titre">Still in progress</h2>
     {enCours.length
-      ? <ul class="liste">{enCours.map((e) => <li><i class={e.etat_lecture === "en-lecture" ? "r d" : "r"} aria-hidden="true"></i><b>{e.citation_courte}</b>: {e.etat_lecture === "en-lecture" ? "being read" : "to read, waiting for a contributor"}.</li>)}</ul>
+      ? <><ul class="liste">{enCours.slice(0, 8).map((e) => <li><i class={e.etat_lecture === "en-lecture" ? "r d" : "r"} aria-hidden="true"></i><b>{e.citation_courte}</b>: {e.etat_lecture === "en-lecture" ? "being read" : "to read, waiting for a contributor"}.</li>)}</ul>
+        {enCours.length > 8 && <details><summary>{enCours.length - 8} more studies to read</summary><ul>{enCours.slice(8).map((e) => <li>{e.citation_courte}: {e.titre}</li>)}</ul></details>}</>
       : <p>No other study is waiting for this question.</p>}
     <a class="suite" href="/contribute/#guichet">Lend your agent to read one <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
   </div>

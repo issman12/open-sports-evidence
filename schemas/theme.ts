@@ -92,7 +92,7 @@ export const Recherche = z.object({
   inclusion: z.array(z.string()).min(1),
   exclusion: z.array(z.string()).min(1),
   revues_de_reference: z.array(z.string()),
-  comptes: z.object({ trouvees: z.number().int(), lues_en_detail: z.number().int() }),
+  comptes: z.object({ trouvees: z.number().int(), lues_en_detail: z.number().int(), sans_texte: z.number().int().optional().describe("Études retenues au premier tri mais jamais lues, faute de texte intégral") }),
 });
 
 export const EtatLecture = z.enum(["a-lire", "en-lecture", "verifiee"]);

@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../../../layouts/Base.astro";
 import Verdict from "../../../components/Verdict.astro";
 import { themes, type ThemeSite } from "../../../lib/donnees.ts";
@@ -29,6 +31,7 @@ const reglesDuTheme = [
 const court = (e: string) => t.etudes.find((x) => x.id === e)?.court ?? e;
 const enCours = t.retenues.filter((e) => e.etat_lecture !== "verifiee");
 const exclues = t.recherche.comptes.lues_en_detail - t.retenues.length;
+const rapport = existsSync(join(process.cwd(), "protocole", `${id}-selection.md`)) ? `${DEPOT}/blob/main/protocole/${id}-selection.md` : null;
 const rond = (e?: string) => (e === "en-lecture" ? "r d" : "r");
 const etatTexte = (e: (typeof t.retenues)[number]) =>
   e.etat_lecture === "en-lecture" ? "Being read" : e.acces === "payant" ? "To read: paywalled, needs a contributor with university access" : "To read: waiting for a contributor";
@@ -54,8 +57,8 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
   <a class="suite" href={lien.protocole(id)}>Read the protocol <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
  </div>
  <aside class="bilan" aria-label="Verdicts in this theme">
-  <b>{pluriel(t.questions.length, "question")}{!t.enAttente && `, ${pluriel(t.questions.length, "verdict")}`}</b>
-  <ul>{t.questions.map((q) => <li><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} /><span>{q.court}</span></li>)}</ul>
+  <b>{pluriel(t.questions.length, "question")}{t.sansVerdict.size < t.questions.length && `, ${pluriel(t.questions.length - t.sansVerdict.size, "verdict")}`}</b>
+  <ul>{t.questions.map((q) => <li><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.sansVerdict.has(q.id)} /><span>{q.court}</span></li>)}</ul>
  </aside>
 </div></div>
 </div>
@@ -70,10 +73,10 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
       const resume = [n.f && `${n.f} verified`, n.d && `${n.d} being read`, n.a && `${n.a} to read`].filter(Boolean).join(" · ");
       return (
         <li><a class="question" href={lien.question(id, q.id)}>
-          <Verdict verdict={v.verdict} attente={t.enAttente} />
-          <div><h3>{q.titre}</h3><p>{t.enAttente ? `Main measure: ${q.mesures?.principale ?? q.mesure}.` : v.pourquoi}</p>
+          <Verdict verdict={v.verdict} attente={t.sansVerdict.has(q.id)} />
+          <div><h3>{q.titre}</h3><p>{t.sansVerdict.has(q.id) ? `Main measure: ${q.mesures?.principale ?? q.mesure}.` : v.pourquoi}</p>
             <div class="pts">{etudes.length ? <>{etudes.map((e) => <i class={e.etat_lecture === "verifiee" ? "r f" : rond(e.etat_lecture)} aria-hidden="true"></i>)}<span>{resume}</span></> : <span style="margin:0">{t.enAttente ? "List of studies not published yet" : "No study yet"}</span>}</div></div>
-          <span class="voir">{t.enAttente ? "See the question" : "See the evidence"} <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
+          <span class="voir">{t.sansVerdict.has(q.id) ? "See the question" : "See the evidence"} <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></span>
         </a></li>
       );
     })}
@@ -81,6 +84,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
 </div></section>
 
 {!t.enAttente && <>
+{t.fiches.length > 0 && (
 <section class="bande g"><div class="in">
   <div class="intro"><h2>Evidence map</h2><p>Every verified study against every question. Each cell says what the study found, in the question's own words, and the quality of the study. An empty cell means the study did not look at that question.</p></div>
   <div class="carto" tabindex="0" role="region" aria-label="Evidence map table, scrolls sideways">
@@ -89,7 +93,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
       <thead><tr><th class="q" scope="col">Question</th><th scope="col">Verdict</th>{t.fiches.map((f) => <th scope="col">{court(f.etude)}</th>)}</tr></thead>
       <tbody>
         {t.questions.map((q) => (
-          <tr><th class="q" scope="row" style="font-weight:500">{q.titre}</th><td><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} /></td>
+          <tr><th class="q" scope="row" style="font-weight:500">{q.titre}</th><td><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.sansVerdict.has(q.id)} /></td>
             {t.fiches.map((f) => {
               const c = cellule(q.id, f);
               return <td>{c && <a class="cel" href={lien.etude(id, f.etude)} aria-label={`${court(f.etude)}: ${c.mot}, ${c.qualite} quality`}><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c.s]}`} /></svg><span class="mot" aria-hidden="true">{c.mot}</span><span class="qual" aria-hidden="true">{c.qualite}</span></a>}</td>;
@@ -103,7 +107,7 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     {t.questions.map((q) => {
       const lignes = t.fiches.map((f) => ({ f, c: cellule(q.id, f) })).filter((x) => x.c);
       return (
-        <div class="cm"><h3>{q.titre}</h3><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.enAttente} />
+        <div class="cm"><h3>{q.titre}</h3><Verdict verdict={t.verdicts.get(q.id)!.verdict} attente={t.sansVerdict.has(q.id)} />
           {lignes.length ? <ul>{lignes.map(({ f, c }) => <li><a href={lien.etude(id, f.etude)}>{court(f.etude)}</a><span><svg class="ic" aria-hidden="true"><use href={`#${ICONE_SENS[c!.s]}`} /></svg>{c!.mot} · {c!.qualite}</span></li>)}</ul> : <p class="aucune">No verified study yet</p>}
         </div>
       );
@@ -117,19 +121,20 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     <span>Below each result: the quality of the study (good, moderate, low)</span>
   </div>
 </div></section>
+)}
 
 <section class="g"><div class="in deux">
-  <div>
+  {t.theme.trous.length > 0 && <div>
     <h2>What nobody has studied yet</h2>
     <ul class="trous">
       {t.theme.trous.map((x) => <li><svg aria-hidden="true"><use href="#v-vide" /></svg><span>{x}</span></li>)}
-      {t.theme.trous.length === 0 && <li><span>Nothing noted yet.</span></li>}
     </ul>
-  </div>
+  </div>}
   <div>
     <h2>Coming next</h2>
     {enCours.length
-      ? <table class="avenir">{enCours.map((e) => <tr><td><i class={rond(e.etat_lecture)}></i>{e.citation_courte}</td><td>{etatTexte(e)}</td></tr>)}</table>
+      ? <><table class="avenir">{enCours.slice(0, 8).map((e) => <tr><td><i class={rond(e.etat_lecture)}></i>{e.citation_courte}</td><td>{etatTexte(e)}</td></tr>)}</table>
+        {enCours.length > 8 && <details class="exclues"><summary>{enCours.length - 8} more studies to read</summary><ul>{enCours.slice(8).map((e) => <li>{e.citation_courte}: {e.titre}</li>)}</ul></details>}</>
       : <p>All kept studies have been verified.</p>}
     <a class="suite" href="/contribute/#guichet">Lend your agent to read one <svg class="ic" aria-hidden="true"><use href="#i-fleche" /></svg></a>
   </div>
@@ -143,6 +148,8 @@ const etatTexte = (e: (typeof t.retenues)[number]) =>
     <div><b>{t.retenues.length}</b><span>kept, matching the published rules</span></div>
     <div><b>{exclues}</b><span>excluded, each with its reason</span></div>
   </div>
+  {!!t.recherche.comptes.sans_texte && <p class="regles-theme"><b>{t.recherche.comptes.sans_texte} studies could not be read</b>: they passed the first screening, but no free full text could be obtained. They are listed in the selection report and can be added later.</p>}
+  {rapport && <p class="regles-theme">Every reference found and the decision taken for it: <a href={rapport}>selection report on GitHub</a>.</p>}
   <details class="exclues"><summary>Excluded studies and why{t.ecartees.length < exclues ? ` (${t.ecartees.length} examples listed)` : ""}</summary>
     <ul>{t.ecartees.map((e) => <li><b>{e.citation_courte}</b>: {raisonExclusion(e.raison_exclusion, t.theme.exclusions)}</li>)}</ul>
   </details>

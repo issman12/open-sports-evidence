@@ -54,6 +54,12 @@
           "type": "integer",
           "minimum": -9007199254740991,
           "maximum": 9007199254740991
+        },
+        "sans_texte": {
+          "description": "Études retenues au premier tri mais jamais lues, faute de texte intégral",
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
         }
       },
       "required": [

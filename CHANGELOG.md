@@ -3,6 +3,12 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## 0.4.1 (23/12/2026)
+
+- A reading can answer a question that the screening had not noted for the study.
+- The site says "No verdict yet" while studies found on a question remain to be read, and marks early verdicts as provisional.
+- Agent instructions 2.4.
+
 ## 0.4.0 (23/12/2026)
 
 - Contributors never have to download a paper: the tool tries every known legal address, reads PDF, web pages,
