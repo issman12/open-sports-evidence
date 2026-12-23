@@ -25,7 +25,7 @@ export function chargerLectures(dossierTheme: string, t: ThemeCharge, etude: str
   const fichiers = existsSync(d) ? readdirSync(d).filter((f) => /^[A-Za-z0-9-]+\.json$/.test(f)).sort() : [];
   const brutes = fichiers.map((f) => ({ f, brut: JSON.parse(readFileSync(join(d, f), "utf8")) as { tracabilite?: { place?: string; compte?: string } } }));
   for (const { f, brut } of brutes.filter((x) => x.brut.tracabilite?.place !== "C")) {
-    const c = controlerLecture(brut, t);
+    const c = controlerLecture(brut, t, { recue: true });
     if (!c.ok || !c.lecture) { r.problemes.push(...c.problemes.map((p) => `${f}: ${p}`)); continue; }
     const place = c.lecture.tracabilite.place as "A" | "B";
     if (r[place]) r.problemes.push(`${f}: there are two readings in place ${place}`);
@@ -42,7 +42,7 @@ export function chargerLectures(dossierTheme: string, t: ThemeCharge, etude: str
   const brutC = brutes.find((x) => x.brut.tracabilite?.place === "C");
   if (brutC) {
     const demandes = r.A && r.B ? comparer(r.A, r.B, t).desaccords.map((p) => p.cle) : [];
-    const c = controlerLectureC(brutC.brut, t, demandes);
+    const c = controlerLectureC(brutC.brut, t, demandes, { recue: true });
     if (!c.ok || !c.lecture) r.problemes.push(...c.problemes.map((p) => `${brutC.f}: ${p}`));
     else r.C = c.lecture;
   }
