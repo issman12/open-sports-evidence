@@ -1,4 +1,6 @@
-# Publie le site sur GitHub Pages (https://issman12.github.io/open-sports-evidence/).
+# Publie le site sur GitHub Pages (https://opensportsevidence.org/).
+# Le domaine est dans site/public/CNAME : il fait partie du site construit, car la branche gh-pages
+# est remplacée en entier à chaque publication.
 # Le site construit est envoyé sur la branche gh-pages, que GitHub Pages sert telle quelle
 # (Settings → Pages → Source : Deploy from a branch, gh-pages, / (root)).
 # Il est reconstruit à chaque changement de main, et toutes les 2 heures pour l'état du guichet.
@@ -38,8 +40,8 @@ jobs:
         run: npm run -s places-site
       - name: Build the site for its online address
         env:
-          OSE_BASE: /${{ github.event.repository.name }}/
-          OSE_SITE: https://${{ github.repository_owner }}.github.io
+          OSE_BASE: /
+          OSE_SITE: https://opensportsevidence.org
         run: |
           npm run build
           npm run -s liens
@@ -54,4 +56,4 @@ jobs:
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Website built from ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${JETON}@github.com/${DEPOT}.git" gh-pages
-          echo "Published: https://${GITHUB_REPOSITORY_OWNER}.github.io/${DEPOT#*/}/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published: https://opensportsevidence.org/" >> "$GITHUB_STEP_SUMMARY"
