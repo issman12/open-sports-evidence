@@ -1,8 +1,8 @@
-# Recherche du thème huis clos. Source : protocole/huis-clos.md, parties 2 et 3 (v1.0).
-# La recherche systématique n'est PAS encore faite (jalon 3) : la date est celle du protocole et les
-# comptes sont à zéro. Ils seront remplacés par les vrais chiffres, datés, au jalon 3.
+# Recherche du thème huis clos. Source : protocole/huis-clos.md, parties 2 et 3 (v1.3).
+# Recherche faite le 22/12/2026, tri terminé le 23/12/2026. Détail : protocole/huis-clos-selection.md.
+# trouvees : résultats triés, sans les doublons (1 209 par la recherche, 1 378 par le suivi des références).
 # Les codes E1 à E10 sont définis dans theme.yaml (exclusions).
-date: 2026-12-11
+date: 2026-12-22
 bases: [OpenAlex, Europe PMC, RePEc (IDEAS)]
 requetes:
   - >-
@@ -48,4 +48,4 @@ exclusion:
 revues_de_reference:
   - Leitner, Daumann, Follert and Richlan 2022, Management Review Quarterly, doi:10.1007/s11301-021-00254-5
   - Wang and Qin 2023, PLoS ONE, doi:10.1371/journal.pone.0289899
-comptes: { trouvees: 0, lues_en_detail: 0 }
+comptes: { trouvees: 2587, lues_en_detail: 115 }
