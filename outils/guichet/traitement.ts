@@ -105,7 +105,7 @@ export async function traiter(o: Options): Promise<string[]> {
           if (brut !== undefined) {
             const tr = (brut as { tracabilite?: { compte?: string; place?: string } }).tracabilite;
             if (tr?.compte !== e.compte || tr?.place !== e.recu.place) raisons.push("The account or slot written in the reading does not match its receipt.");
-            const r = e.recu.place === "C" ? controlerLectureC(brut, t, pt?.place.points.map((x) => x.cle) ?? []) : controlerLecture(brut, t);
+            const r = e.recu.place === "C" ? controlerLectureC(brut, t, pt?.place.points.map((x) => x.cle) ?? [], { recue: true }) : controlerLecture(brut, t, { recue: true });
             // Les messages de format citent des champs, jamais le contenu : ils peuvent être publiés.
             if (!r.ok) raisons.push(...r.problemes); else lecture = r.lecture;
           }

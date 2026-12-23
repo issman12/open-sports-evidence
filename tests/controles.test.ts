@@ -101,6 +101,14 @@ describe("format d'une lecture", () => {
     expect(p).toContain("the current one is 2.0");
     expect(p).toContain("acces.url");
   });
+  it("garde valable une lecture déjà reçue quand le protocole change, si sa version a été publiée", () => {
+    const l = copie(A) as Record<string, any>;
+    const apres = { ...theme, theme: { ...theme.theme, version_protocole: "9.1", versions: [...theme.theme.versions, { version: "9.1", date: "2026-12-23", changements: "test" }] } };
+    expect(controlerLecture(l, apres).problemes.join()).toContain("the current one is 9.1");
+    expect(controlerLecture(l, apres, { recue: true }).problemes).toEqual([]);
+    l.tracabilite.version_protocole = "7.7";
+    expect(controlerLecture(l, apres, { recue: true }).problemes.join()).toContain("the current one is 9.1");
+  });
   it("refuse un fichier qui ne suit pas le modèle", () => {
     const r = controlerLecture({ etude: "okafor-2021" }, theme);
     expect(r.ok).toBe(false);

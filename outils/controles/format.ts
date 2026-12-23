@@ -19,12 +19,19 @@ function erreursZod(e: z.ZodError): string[] {
   return e.issues.map((i) => `${i.path.length ? i.path.join(".") : "(whole file)"}: ${i.message}`);
 }
 
-function communs(l: LectureT | LectureCT, t: ThemeCharge, p: string[]) {
+/**
+ * « recue » : la lecture est déjà arrivée. La version en cours du protocole est exigée à l'envoi seulement ;
+ * ensuite, toute version publiée du protocole (theme.yaml, versions) reste valable.
+ */
+export type OptionsControle = { recue?: boolean };
+
+function communs(l: LectureT | LectureCT, t: ThemeCharge, p: string[], o: OptionsControle) {
   if (l.theme !== t.theme.id) p.push(`theme: "${l.theme}" does not match this theme ("${t.theme.id}")`);
   const e = t.etudes.find((x) => x.id === l.etude);
   if (!e) p.push(`etude: "${l.etude}" is not in this theme's list of studies (etudes.yaml)`);
   else if (e.statut !== "retenue") p.push(`etude: "${l.etude}" was excluded from the theme, it should not be read`);
-  if (l.tracabilite.version_protocole !== t.theme.version_protocole)
+  const connue = o.recue && t.theme.versions.some((v) => v.version === l.tracabilite.version_protocole);
+  if (l.tracabilite.version_protocole !== t.theme.version_protocole && !connue)
     p.push(`tracabilite.version_protocole: this reading uses protocol ${l.tracabilite.version_protocole}, the current one is ${t.theme.version_protocole}. Update the project instructions and read again.`);
   if (!VERSIONS_CONSIGNES_ACCEPTEES.includes(l.tracabilite.version_consignes))
     p.push(`tracabilite.version_consignes: this reading uses instructions ${l.tracabilite.version_consignes}, the current ones are ${VERSION_CONSIGNES}. Update the project instructions and read again.`);
@@ -68,12 +75,12 @@ export function controlerSpecifique(s: Record<string, unknown> | undefined, t: T
 }
 
 /** Contrôle une lecture A ou B (contenu JSON déjà lu). */
-export function controlerLecture(brut: unknown, t: ThemeCharge): ResultatFormat<LectureT> {
+export function controlerLecture(brut: unknown, t: ThemeCharge, o: OptionsControle = {}): ResultatFormat<LectureT> {
   const r = Lecture.safeParse(brut);
   if (!r.success) return { ok: false, problemes: erreursZod(r.error) };
   const l = r.data;
   const p: string[] = [];
-  const etude = communs(l, t, p);
+  const etude = communs(l, t, p, o);
   if (l.tracabilite.place === "C") p.push("tracabilite.place: a third reading only answers the disputed points (lecture C format)");
 
   const questions = new Set(t.questions.map((q) => q.id));
@@ -117,12 +124,12 @@ export function controlerLecture(brut: unknown, t: ThemeCharge): ResultatFormat<
 }
 
 /** Contrôle une 3e lecture : elle répond seulement aux points demandés, une fois chacun. */
-export function controlerLectureC(brut: unknown, t: ThemeCharge, pointsDemandes: string[]): ResultatFormat<LectureCT> {
+export function controlerLectureC(brut: unknown, t: ThemeCharge, pointsDemandes: string[], o: OptionsControle = {}): ResultatFormat<LectureCT> {
   const r = LectureC.safeParse(brut);
   if (!r.success) return { ok: false, problemes: erreursZod(r.error) };
   const l = r.data;
   const p: string[] = [];
-  communs(l, t, p);
+  communs(l, t, p, o);
   const vus = new Set<string>();
   for (const rep of l.reponses) {
     if (!pointsDemandes.includes(rep.point)) p.push(`reponses: "${rep.point}" was not a disputed point; answer only ${pointsDemandes.map((x) => `"${x}"`).join(", ")}`);
