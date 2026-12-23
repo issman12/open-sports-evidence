@@ -64,7 +64,8 @@ ce workflow. Tant que le dépôt est privé, l'outil ne marche que pour les comp
 
 - Les bénévoles pourront voir les tickets et proposer leurs lectures (copie du dépôt, puis pull request).
 - Settings → Actions → General → « Fork pull request workflows » : laisser le réglage par défaut. Le robot
-  des lectures utilise `pull_request_target` et n'exécute jamais le code proposé.
+  des lectures vient lui-même regarder les pull requests ouvertes (après leurs contrôles, et toutes les heures) et
+  n'exécute jamais le code proposé. Aucun réglage « Actions → Policies » n'est nécessaire.
 - **Protéger la branche principale** (impossible sur un dépôt privé avec l'offre gratuite) : Settings →
   Rules → New ruleset, cible `main`, exiger le contrôle « Records, rules and site » et interdire les
   suppressions et réécritures, en autorisant le robot GitHub Actions à enregistrer ses changements.

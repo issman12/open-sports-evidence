@@ -291,7 +291,7 @@ function resume(e: EnCours, b: Extract<BilanControle, { ok: true }>): string {
   const lignes = [`Summary of reading ${e.place} for ${e.etude} (ticket #${e.ticket}):`];
   if ("resultats" in l) {
     lignes.push(`- ${l.resultats.length} result(s): ${l.resultats.map((r) => r.question).join(", ") || "none"}`);
-    lignes.push(`- Quality: ${l.qualite.globale} (${l.qualite.criteres.length} criteria, module ${l.qualite.module})`);
+    lignes.push(`- Quality: ${l.qualite.globale ?? "rating computed by the platform"} (${l.qualite.criteres.length} criteria, module ${l.qualite.module})`);
     lignes.push(`- Anomalies noticed: ${l.anomalies.length}`);
   } else lignes.push(`- ${l.reponses.length} disputed point(s) answered`);
   lignes.push(`- Quotes found word for word in the paper: ${b.citations.trouvees} of ${b.citations.total}`);
