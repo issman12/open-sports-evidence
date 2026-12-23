@@ -45,7 +45,8 @@ passage recopié de l'article ; un programme a vérifié que tous les passages r
   clairement dans le sujet. Elles sont listées plus bas et pourront être ajoutées.
 - Les agents sont des modèles d'une même famille : ils peuvent se tromper ensemble. Un bon accord ne prouve pas l'absence d'erreur.
 - Certains textes ont été lus dans une version de travail et non dans la version de la revue.
-- Le protocole n'a pas de code pour les articles de presse et les livres. Ils sont classés en E5, le code le plus proche.
+- Au moment du tri, le protocole n'avait pas de code pour les articles de presse et les livres. Ils ont été classés en E5 ; la
+  version 1.4 du protocole l'écrit.
 - Sur RePEc, les recherches ont été lancées à la main, car le site interdit son moteur de recherche aux programmes.
 - Trois des 15 études connues avant le protocole n'ont pas pu être lues : Wolaver et Magee 2022, Endrich et Gesche 2020,
   Reade et coll. 2022. Les 12 autres sont gardées.

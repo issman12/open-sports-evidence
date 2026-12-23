@@ -39,7 +39,7 @@ exclusion:
   - E2 - No real matches (laboratory experiments, videos shown to referees, simulations without real data)
   - E3 - No comparison with and without spectators
   - E4 - None of the measures of the home advantage, refereeing or quality-of-play questions
-  - E5 - Not an original study (review, meta-analysis, commentary, editorial, letter)
+  - E5 - Not an original study in an accepted form (review, meta-analysis, commentary, editorial, letter, press article, general book, whole conference proceedings)
   - E6 - Opinions, questionnaires or interviews without match figures
   - E7 - Conference abstract only, or student dissertation (doctoral theses are kept)
   - E8 - Outside the period (Covid study published before 2020)
