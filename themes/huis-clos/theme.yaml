@@ -1,4 +1,4 @@
-# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.3).
+# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.4).
 # Les textes affichés sur le site sont en anglais ; les commentaires, en français.
 # Règles propres au thème (C8, docs/plateforme/conception.md partie 8) : voir « regles » et « exclusions ».
 id: huis-clos
@@ -12,7 +12,7 @@ introduction: >-
 # Protocole publié le 22/12/2026. Recherche et tri terminés le 23/12/2026 : protocole/huis-clos-selection.md.
 statut: lecture
 fictif: false
-version_protocole: "1.3"
+version_protocole: "1.4"
 date_maj: 2026-12-23
 protocole_relu_par: null
 versions:
@@ -38,6 +38,16 @@ versions:
     changements: >-
       Before registration on OSF, and before any search: agreement threshold for the screening pilot
       (45 out of 50), yearly repeat of the search, doctoral theses explicitly included.
+  - version: "1.4"
+    date: 2026-12-23
+    changements: >-
+      After the search and the screening, before any record was published. One reading had arrived
+      (Colella 2023, reading A); it is sealed and was not consulted. Three points write down decisions
+      made during screening and add or remove no study: press articles, general books and
+      whole conference proceedings are excluded as E5; an overall score that mixes our measures with other
+      actions is not enough; a ban on part of the crowd counts as a reduced crowd, not as closed doors. Fourth point: no human
+      action is asked of contributors to get a paper. A study without a full text is read from its abstract
+      when the abstract is enough to decide, and only listed otherwise.
 trous: []
 # Limites connues, traduites du protocole (partie 7.1), affichées sur la page du protocole.
 limites:
@@ -64,7 +74,7 @@ exclusions:
   E2: No real matches (laboratory experiments, videos shown to referees, simulations without real data)
   E3: No comparison with and without spectators
   E4: None of the measures of the home advantage, refereeing or quality-of-play questions
-  E5: Not an original study (review, meta-analysis, commentary, editorial, letter)
+  E5: Not an original study in an accepted form (review, meta-analysis, commentary, editorial, letter, press article, general book, whole conference proceedings)
   E6: Opinions, questionnaires or interviews without match figures
   E7: Conference abstract only, or student dissertation (doctoral theses are kept)
   E8: Outside the period (Covid study published before 2020)

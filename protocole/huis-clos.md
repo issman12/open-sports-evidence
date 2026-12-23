@@ -1,6 +1,6 @@
 # Protocole du thème « Huis clos et avantage du terrain »
 
-Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF : voir la fin. **Pas encore relu par un chercheur.**
+Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF ; version 1.4 du 23/12/2026, après le tri : voir la fin. **Pas encore relu par un chercheur.**
 **Enregistré sur OSF** (version 1.3) le 22/12/2026, avant la recherche systématique :
 https://doi.org/10.17605/OSF.IO/FRXDB
 Écrit **avant** la lecture de toute étude retenue par la recherche systématique (jalon 3).
@@ -31,7 +31,8 @@ synthèse, les questionnaires, les autres sports.
 
 **La recherche.** OpenAlex, Europe PMC et RePEc, avec des mots-clés fixés à l'avance, plus le suivi
 des références des deux revues de synthèse existantes et des études gardées. Le tri est fait par
-deux agents indépendants, et les désaccords sont tranchés par un humain. Un schéma du tri est publié.
+deux agents indépendants. Un troisième tranche les désaccords, et un humain si le doute persiste. Un
+schéma du tri est publié ([résultat du tri](huis-clos-selection.md)).
 
 **La qualité.** Un socle commun (taille, transparence, cohérence), plus 6 critères propres au thème,
 inspirés de l'outil officiel ROBINS-I : la comparaison, les autres explications, le classement des
@@ -150,10 +151,14 @@ publiée avec la liste des études.
    internationale), **quel que soit le niveau** (professionnel, amateur, jeunes). Le niveau est
    noté dans la fiche.
 3. **Comparaison** : elle compare des matchs sans public (ou avec public réduit) à des matchs avec
-   public, ou des saisons après le retour du public à des saisons d'avant le Covid (Q7).
+   public, ou des saisons après le retour du public à des saisons d'avant le Covid (Q7). L'interdiction
+   d'une partie du public seulement (par exemple les supporters visiteurs) compte comme un public réduit,
+   pas comme un huis clos.
 4. **Mesure** : elle donne au moins un chiffre pour une mesure des sous-questions Q1 à Q3 (points,
    victoires, buts, cartons, fautes, tirs, corners…). Les études sur les cotes des paris, par
-   exemple, ne sont gardées que si elles donnent aussi l'une de ces mesures.
+   exemple, ne sont gardées que si elles donnent aussi l'une de ces mesures. Un indice construit
+   uniquement avec ces mesures suffit. Une note globale qui les mélange à d'autres actions (par exemple
+   une note par joueur) ne suffit pas.
 5. **Étude originale** : elle produit ses propres chiffres, à partir de données de matchs.
 6. **Période** :
    - pour Q1 à Q5 et Q7 (Covid et retour du public) : publiée à partir du 1er janvier 2020 ;
@@ -172,7 +177,7 @@ publiée avec la liste des études.
 | E2 | Pas de vrais matchs (expériences en laboratoire, vidéos montrées à des arbitres, simulations sans données réelles) |
 | E3 | Pas de comparaison avec ou sans public |
 | E4 | Aucune mesure des sous-questions Q1 à Q3 |
-| E5 | Pas une étude originale : revue de synthèse, méta-analyse, commentaire, éditorial, lettre |
+| E5 | Pas une étude originale publiée sous une forme acceptée : revue de synthèse, méta-analyse, commentaire, éditorial, lettre, article de presse, livre grand public, recueil d'actes de colloque |
 | E6 | Avis, questionnaires ou entretiens (ce que les joueurs ou les arbitres ressentent), sans chiffres de matchs |
 | E7 | Seulement un résumé de colloque, ou un mémoire d'étudiant (licence, master ; les thèses de doctorat sont gardées) |
 | E8 | Hors période (Covid publié avant 2020) |
@@ -194,9 +199,12 @@ publiée avec la liste des études.
   dans la règle des verdicts (partie 6).
 - **Pas de taille minimale** : une petite étude n'est pas écartée. Sa taille est prise en compte
   par la grille de qualité (partie 4).
-- **Un article qu'on ne peut pas lire en entier n'est pas écarté.** On suit les quatre tentatives du
-  cadrage (version gratuite et légale, courriel aux auteurs, contributeur avec un accès légal, puis
-  fiche « résumé seulement »).
+- **Un article qu'on ne peut pas lire en entier n'est pas écarté.** Les agents cherchent une version
+  gratuite et légale. **Aucune action n'est demandée à un contributeur.** Le responsable du projet peut,
+  s'il le souhaite, indiquer une adresse légale ou écrire aux auteurs. Sinon :
+  - si le résumé suffit à voir que l'étude remplit les conditions, elle est lue sur son résumé
+    (fiche « résumé seulement », qui compte moins) ;
+  - si le résumé laisse un doute, elle est seulement listée, avec la mention « texte non obtenu ».
 - **En cas de doute** sur le titre et le résumé, l'étude passe à l'étape du texte complet.
 
 ---
@@ -666,7 +674,9 @@ moins juste.
    Scholar ne sont pas interrogées. Sur RePEc, la recherche est simplifiée. Le suivi des références
    compense en partie.
 5. **Des articles payants.** Certaines études ne pourront être lues qu'à partir de leur résumé. Ces
-   fiches sont bien signalées et comptent moins.
+   fiches sont bien signalées et comptent moins. Au tri de décembre 2026, 107 études étaient sans texte
+   complet, dont 45 au résumé clairement dans le sujet. Les études en accès libre ne donnent peut-être
+   pas les mêmes résultats que les autres.
 6. **Pas de calcul d'un effet moyen.** Les verdicts comptent des études qui vont dans le même sens.
    Cette méthode est simple, mais connue pour ses limites : elle ne dit pas **de combien**
    l'avantage du terrain baisse, et une étude sur 300 matchs pèse autant qu'une étude sur 5 000 dès
@@ -808,6 +818,26 @@ recherche ni aucun tri n'avait commencé.
 Cette version a été enregistrée sur OSF le 22/12/2026 (doi 10.17605/OSF.IO/FRXDB). L'enregistrement
 prend deux engagements de plus : un contributeur ne lit pas une étude dont il est l'auteur, et toute
 modification ultérieure du protocole est aussi signalée sur OSF.
+
+### Version 1.4 (23/12/2026) : quatre points précisés après le tri
+
+Ces changements viennent **après** la recherche et le tri. Aucune fiche n'existait. Une seule lecture
+avait été reçue (Colella et coll. 2023, lecture A) ; elle est chiffrée et n'a pas été consultée pour
+écrire cette version. Les points 1 à 3 écrivent des décisions prises pendant le tri : aucune étude n'est
+ajoutée ni retirée.
+1. **Articles de presse, livres grand public et recueils d'actes** (partie 2). Le protocole ne les
+   acceptait pas, mais aucun code ne le disait. Ils sont en E5. Trois résultats sont concernés.
+2. **Notes globales** (partie 2, condition 4). Une note qui mélange nos mesures et d'autres actions ne
+   suffit pas. Décision prise par Guillaume pour Wendt et coll. 2026 ; Caselli et coll. 2022 avait été
+   écartée pour la même raison.
+3. **Interdiction d'une partie du public** (partie 2, condition 3) : c'est un public réduit, pas un huis
+   clos. Une telle étude répond donc à Q4, pas à Q6. Cas rencontré en Argentine (Colella et coll. 2023),
+   que le tri avait aussi notée en Q6.
+4. **Études sans texte complet** (partie 2). Le protocole suivait les quatre tentatives du cadrage, dont
+   deux demandent une action humaine. Pour ce thème, elles deviennent facultatives et réservées au
+   responsable : un contributeur connecte son agent, et c'est tout. La lecture sur résumé, prévue depuis
+   le début, est réservée aux études dont le résumé suffit pour décider.
+   Elle concerne 45 études ; les 62 autres sont listées. Décision de Guillaume du 23/12/2026.
 
 ---
 

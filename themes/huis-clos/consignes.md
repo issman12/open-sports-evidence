@@ -1,7 +1,7 @@
 # Theme instructions: empty stadiums and home advantage
 
 These instructions add to the general reading instructions. They come from the theme protocol
-(`protocole/huis-clos.md`, version 1.3). If they seem to conflict with the general instructions, follow
+(`protocole/huis-clos.md`, version 1.4). If they seem to conflict with the general instructions, follow
 the general instructions.
 
 Golden rule, as everywhere: **copy, do not judge**. Never compute, convert, reverse or round a number.
@@ -120,6 +120,8 @@ into a confidence interval.
   one result per comparison. In `comparaison`, give the crowd size as published (percentage of
   capacity, number of spectators, limit set by the authorities, or attendance actually measured) and
   say which of these it is.
+- **Only part of the crowd is banned** (for example away supporters): this is a reduced crowd. Results go to
+  `public-partiel`, not to `hors-covid`, even when the ban has nothing to do with Covid.
 - **The "no crowd" group in fact contains matches with a reduced crowd**: the results stay in the
   usual questions, but set `specifique.groupe_mele: oui` and give the share of such matches if known.
 - **A season split in two** (for example 2019-20: crowds until March 2020, empty stadiums afterwards):
