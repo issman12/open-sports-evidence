@@ -3,6 +3,10 @@
 What changed in the platform, newest first. The changes of each theme's protocol are listed on the theme
 itself (`themes/<theme>/theme.yaml`, `versions`).
 
+## 0.4.2 (23/12/2026)
+
+- `/evidence` never offers the made-up studies of the sample theme once a real theme is open.
+
 ## 0.4.1 (23/12/2026)
 
 - A reading can answer a question that the screening had not noted for the study.

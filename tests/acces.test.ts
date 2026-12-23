@@ -114,6 +114,18 @@ describe("les vagues et les textes à trouver", () => {
     expect(ouvertes().has("vraie-22")).toBe(false);
   });
 
+  it("les études inventées du thème d'essai ne sont jamais proposées quand il y a un vrai thème", async () => {
+    await synchroniserPlaces(depot, racine);
+    const vraie = structuredClone(depot.tousLesTickets.at(-1)!);
+    vraie.numero = 999;
+    vraie.corps = vraie.corps.replace('"theme":"essai-etirements"', '"theme":"huis-clos"').replace('"fictif":true', '"fictif":false');
+    const tickets = [...depot.tousLesTickets, vraie];
+    expect(prochainePlace(tickets, "zoe", { accesPayant: false })!.ticket.numero).toBe(999);
+    expect(lirePlace(prochainePlace(tickets, "zoe", { accesPayant: false, themes: [T] })!.ticket)!.fictif).toBe(true);
+    vraie.ouvert = false; // plus rien à lire dans le vrai thème : on ne se rabat pas sur l'essai
+    expect(prochainePlace(tickets, "zoe", { accesPayant: false })).toBeNull();
+  });
+
   it("texte introuvable par 2 agents : l'étude est mise de côté, puis /text la rouvre", async () => {
     await synchroniserPlaces(depot, racine);
     const place = (l: string) => depot.tousLesTickets.find((t) => lirePlace(t)?.etude === "vraie-1" && lirePlace(t)?.place === l)!;
