@@ -1,0 +1,21 @@
+{
+  "version": "1",
+  "theme": "huis-clos",
+  "etude": "colella-2023",
+  "place": "A",
+  "ticket": 20,
+  "compte": "issman12",
+  "agent": "Claude Code",
+  "modele": "Claude",
+  "date": "2026-12-23",
+  "version_consignes": "2.4",
+  "version_protocole": "1.3",
+  "version_schema": "1.0",
+  "controles_locaux": {
+    "format": true,
+    "citations_trouvees": 21,
+    "citations_total": 21,
+    "article": "telecharge"
+  },
+  "empreinte": "021bc62822a6ef83dbee541d5895aa88ddb13eb683fdc31fbe336d784a8bfae8"
+}
