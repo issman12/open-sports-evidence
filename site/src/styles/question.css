@@ -78,3 +78,6 @@ blockquote footer{font:400 14px "Schibsted Grotesk Variable",sans-serif;color:va
 blockquote .trad{display:block;margin-top:8px;font:400 15px/1.5 "Schibsted Grotesk Variable",sans-serif;color:var(--doux);font-style:normal}
 
 .liste li>.r{margin-right:8px;vertical-align:-3px}
+
+.etudes+.intro-resume{margin-top:56px}
+.en-mots{margin:14px 0;font-size:16px;line-height:1.5}

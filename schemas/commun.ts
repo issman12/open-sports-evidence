@@ -30,5 +30,7 @@ export const Citation = z.object({
 });
 
 export const Note = z.enum(["bon", "moyen", "faible"]);
+/** Note globale d'une fiche ; « non-evaluee » : étude lue sur son résumé seulement. */
+export const NoteGlobale = z.enum(["bon", "moyen", "faible", "non-evaluee"]);
 export const OuiNon = z.enum(["oui", "non"]);
 export const OuiNonNR = z.enum(["oui", "non", NON_RAPPORTE]);

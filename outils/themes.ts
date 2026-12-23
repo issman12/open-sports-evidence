@@ -76,7 +76,10 @@ export function chargerTheme(dossier: string): { donnees?: ThemeCharge; probleme
     else if (e.statut !== "retenue" || e.etat_lecture !== "verifiee") p.push({ fichier: ou, message: "une fiche publiée doit correspondre à une étude retenue et vérifiée" });
     for (const r of f.resultats) if (!idsQuestions.has(r.question)) p.push({ fichier: ou, message: `question inconnue « ${r.question} »` });
     const module = qualite.modules[f.qualite.module];
-    if (!module) p.push({ fichier: ou, message: `module de qualité inconnu « ${f.qualite.module} »` });
+    if (f.acces.texte === "resume-seulement") {
+      if (f.qualite.globale !== "non-evaluee" || f.qualite.criteres.length) p.push({ fichier: ou, message: "une étude lue sur son résumé n'est pas notée (qualite.globale : « non-evaluee », aucun critère)" });
+    } else if (f.qualite.globale === "non-evaluee") p.push({ fichier: ou, message: "une étude lue en entier doit être notée" });
+    else if (!module) p.push({ fichier: ou, message: `module de qualité inconnu « ${f.qualite.module} »` });
     else {
       const attendus = new Set([...qualite.socle, ...module.criteres].map((c) => c.id));
       for (const c of f.qualite.criteres) if (!attendus.has(c.critere)) p.push({ fichier: ou, message: `critère de qualité inconnu « ${c.critere} »` });

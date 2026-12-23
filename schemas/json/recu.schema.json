@@ -55,6 +55,13 @@
       "type": "string",
       "const": "1.0"
     },
+    "texte": {
+      "type": "string",
+      "enum": [
+        "integral",
+        "resume-seulement"
+      ]
+    },
     "controles_locaux": {
       "type": "object",
       "properties": {

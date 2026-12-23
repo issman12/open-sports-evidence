@@ -58,6 +58,7 @@ const CHAMPS_FACULTATIFS: { cle: string; libelle: string; chemin: Chemin }[] = [
   { cle: "valeur-haute-favorable", libelle: "is a larger value the favourable side", chemin: ["valeur_haute_favorable"] },
   { cle: "lecture-effet", libelle: "how the published effect reads (A minus B, B minus A…)", chemin: ["lecture_effet"] },
   { cle: "comparaison-principale", libelle: "main comparison according to the authors", chemin: ["comparaison_principale"] },
+  { cle: "dit-en-mots", libelle: "what the authors say in words (abstract without figures)", chemin: ["dit_en_mots"] },
   { cle: "effectif-b", libelle: "size of the comparison group", chemin: ["groupe_b", "effectif"] },
 ];
 const CHIFFRES_APPARIEMENT = CHAMPS_RESULTAT.filter((c) => ["groupe-a", "groupe-b", "effet", "marge-basse", "marge-haute"].includes(c.cle));
@@ -128,13 +129,14 @@ export function comparer(A: LectureT, B: LectureT, t: ThemeCharge): Comparaison 
     });
   }
 
-  valeur("qualite.module", "Which quality checklist applies", ["qualite", "module"]);
+  // Une étude lue sur son résumé n'est pas notée.
+  if (A.acces.texte === "integral" || B.acces.texte === "integral") valeur("qualite.module", "Which quality checklist applies", ["qualite", "module"]);
   const titres = new Map([...t.qualite.socle, ...Object.values(t.qualite.modules).flatMap((m) => m.criteres)].map((c) => [c.id, c.titre]));
   const criteres = [...new Set([...A.qualite.criteres, ...B.qualite.criteres].map((c) => c.critere))];
   for (const c of criteres)
     ajouter(`qualite.${c}`, `Quality: ${titres.get(c) ?? c}`, A.qualite.criteres.find((x) => x.critere === c)?.note ?? "absent", B.qualite.criteres.find((x) => x.critere === c)?.note ?? "absent", { type: "critere", critere: c });
   // Quand le thème calcule la note globale par une règle, elle n'est pas comparée : elle découle des critères.
-  if (!t.qualite.globale) valeur("qualite.globale", "Overall quality", ["qualite", "globale"]);
+  if (!t.qualite.globale && (A.qualite.globale || B.qualite.globale)) valeur("qualite.globale", "Overall quality", ["qualite", "globale"]);
   if (A.identite.relue_par_pairs !== undefined || B.identite.relue_par_pairs !== undefined)
     valeur("identite.relue-par-pairs", "Peer reviewed (journal), or preprint / working paper", ["identite", "relue_par_pairs"]);
   // Ce qui fait le contexte et le regroupement des études : comparé quand le thème s'en sert.

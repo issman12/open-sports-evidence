@@ -31,7 +31,7 @@ const ouvertes = tous.flatMap((t) =>
         t, e,
         classe: lecture ? "lecture" : manque ? "acces" : payant ? "acces" : "lire",
         statut: troisieme ? (troisieme.etat === "libre" ? "Third reading needed" : "Third reading in progress") : lecture ? "Being read" : manque ? "Waiting for its text" : payant ? "To read · needs legal access" : "To read",
-        detail: (troisieme ? `The two readings disagree on ${troisieme.points.length} ${troisieme.points.length === 1 ? "point" : "points"}; a third person reads only those.` : lecture ? "Booked by contributors. It reopens if a booking is not finished within 48 hours." : manque ? "Agents could not download the paper. The maintainers are looking for a legal source." : payant ? "Paywalled: needs a contributor with legal access, who never shares the PDF." : "Full text freely available.") + avancement,
+        detail: (troisieme ? `The two readings disagree on ${troisieme.points.length} ${troisieme.points.length === 1 ? "point" : "points"}; a third person reads only those.` : lecture ? "Booked by contributors. It reopens if a booking is not finished within 48 hours." : manque ? "Agents could not download the paper. The maintainers are looking for a legal source." : payant ? "Paywalled: needs a contributor with legal access, who never shares the PDF." : places.some((p) => p.resume) ? "No free full text is known: your agent reads the abstract, and the record says so." : "Full text freely available.") + avancement,
         filtres: lecture ? ["lecture"] : payant ? ["lire", "acces"] : ["lire"],
       };
     }),

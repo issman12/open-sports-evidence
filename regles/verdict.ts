@@ -6,7 +6,7 @@
 import type { z } from "zod";
 import type { Fiche } from "../schemas/fiche.ts";
 import type { Question } from "../schemas/theme.ts";
-import { noteGlobale, type NoteT, type RegleGlobale } from "./qualite.ts";
+import { noteGlobale, type NoteFicheT, type RegleGlobale } from "./qualite.ts";
 import { resultatsRetenus, sensDeLEtude, type Sens } from "./sens.ts";
 
 export const VERSION_REGLE_VERDICT = "1.1";
@@ -28,7 +28,7 @@ export type EtudeDansLeVerdict = {
   contexte: string;
   contextes: string[];
   /** Note globale de qualité (donnée par la lecture, ou calculée par la règle du thème). */
-  qualite: NoteT | undefined;
+  qualite: NoteFicheT | undefined;
   /** Les études qui utilisent en grande partie les mêmes matchs (regroupement), elle comprise. */
   groupe?: string[];
   anomalie?: string;
@@ -106,7 +106,7 @@ export function memesMatchs(a: Set<string>, b: Set<string>): boolean {
 }
 
 /** Une étude compte pleinement si sa fiche est vérifiée (elle est publiée), de qualité bonne ou moyenne, lue en texte intégral. */
-function raisonsDeCompterMoins(f: FicheT, sens: Sens, qualite: NoteT | undefined, o: OptionsVerdict): string[] {
+function raisonsDeCompterMoins(f: FicheT, sens: Sens, qualite: NoteFicheT | undefined, o: OptionsVerdict): string[] {
   const r: string[] = [];
   if (qualite === "faible") r.push("low quality");
   if (f.acces.texte !== "integral") r.push("abstract only");

@@ -3,6 +3,7 @@
  * Rien n'est écrit à la main : verdicts, phrases, chiffres et listes viennent d'ici.
  */
 import { chargerTheme, listerThemes, type ThemeCharge } from "../../../outils/themes.ts";
+import { surResume } from "../../../outils/controles/resume.ts";
 import { calculerVerdict, sensDeLEtude, type VerdictCalcule } from "../../../regles/index.ts";
 
 export type ThemeSite = ThemeCharge & {
@@ -10,6 +11,8 @@ export type ThemeSite = ThemeCharge & {
   /** Nombre d'études retenues par état de lecture. */
   etats: { verifiee: number; "en-lecture": number; "a-lire": number };
   retenues: ThemeCharge["etudes"];
+  /** Parmi les retenues : celles qui sont lues sur leur résumé, faute de texte complet (affichées et comptées à part). */
+  resumes: ThemeCharge["etudes"];
   ecartees: ThemeCharge["etudes"];
   /** Protocole publié, mais recherche des études pas encore faite : aucun verdict ne peut être affiché. */
   enAttente: boolean;
@@ -34,12 +37,14 @@ export function themes(): ThemeSite[] {
     }
     const verdicts = new Map(donnees.questions.map((q) => [q.id, calculerVerdict(q, donnees.fiches, undefined, { qualite: donnees.qualite.globale, regles: donnees.theme.regles })]));
     const retenues = donnees.etudes.filter((e) => e.statut === "retenue");
+    const luesEnResume = new Set(donnees.fiches.filter((f) => f.acces.texte !== "integral").map((f) => f.etude));
+    const resumes = retenues.filter((e) => (e.etat_lecture === "verifiee" ? luesEnResume.has(e.id) : surResume(e)));
     const etats = { verifiee: 0, "en-lecture": 0, "a-lire": 0 };
     for (const e of retenues) etats[e.etat_lecture ?? "a-lire"]++;
     if (!STATUTS_PUBLIES.includes(donnees.theme.statut)) return [];
     const enAttente = donnees.theme.statut === "protocole-publie";
-    const sansVerdict = new Set(donnees.questions.filter((q) => enAttente || (verdicts.get(q.id)!.verdict === "pas-etudie" && retenues.some((e) => e.questions.includes(q.id) && e.etat_lecture !== "verifiee"))).map((q) => q.id));
-    return [{ ...donnees, verdicts, retenues, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats, enAttente, sansVerdict }];
+    const sansVerdict = new Set(donnees.questions.filter((q) => enAttente || (verdicts.get(q.id)!.verdict === "pas-etudie" && retenues.some((e) => e.questions.includes(q.id) && e.etat_lecture !== "verifiee" && !surResume(e)))).map((q) => q.id));
+    return [{ ...donnees, verdicts, retenues, resumes, ecartees: donnees.etudes.filter((e) => e.statut === "ecartee"), etats, enAttente, sansVerdict }];
   });
   return cache;
 }

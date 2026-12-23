@@ -102,13 +102,17 @@ const TAILLE_MINIMALE = { html: 12_000, autre: 3_000 } as const;
 export function pourquoiPasLeBonArticle(a: Extract<TexteArticle, { statut: "ok" }>, titre: string): string | null {
   const minimum = a.format === "html" ? TAILLE_MINIMALE.html : TAILLE_MINIMALE.autre;
   if (a.texte.trim().length < minimum) return `only ${a.texte.trim().length} characters of text: not a full paper`;
-  if (squelette(a.texte).includes(squelette(titre))) return null;
+  return titrePresent(a.texte, titre) ? null : "the title of the study is not in this document: probably another page or paper";
+}
+
+/** Le titre est dans le texte, à l'identique ou pour au moins 70 % de ses mots. */
+export function titrePresent(texte: string, titre: string): boolean {
+  if (squelette(texte).includes(squelette(titre))) return true;
   const sansAccents = (x: string) => normaliser(x).normalize("NFD").replace(/\p{M}/gu, "");
   const mots = (x: string) => sansAccents(x).split(/[^\p{L}\p{N}]+/u).filter((m) => m.length >= 4);
-  const dans = new Set(mots(a.texte));
+  const dans = new Set(mots(texte));
   const voulus = [...new Set(mots(titre))];
-  const trouves = voulus.filter((m) => dans.has(m)).length;
-  return voulus.length > 0 && trouves / voulus.length >= 0.7 ? null : "the title of the study is not in this document: probably another page or paper";
+  return voulus.length > 0 && voulus.filter((m) => dans.has(m)).length / voulus.length >= 0.7;
 }
 
 function estPdf(octets: Uint8Array): boolean {

@@ -59,46 +59,8 @@
     }
   ],
   "qualite": {
-    "module": "observationnelle",
-    "globale": "faible",
-    "criteres": [
-      {
-        "critere": "taille",
-        "note": "faible",
-        "justification": "86 players from a single club (second reader's wording).",
-        "citation": null
-      },
-      {
-        "critere": "transparence",
-        "note": "faible",
-        "justification": "No data, no registration mentioned in the abstract (second reader's wording).",
-        "citation": null
-      },
-      {
-        "critere": "coherence",
-        "note": "moyen",
-        "justification": "Abstract only: consistency cannot be fully checked (second reader's wording).",
-        "citation": null
-      },
-      {
-        "critere": "confusion",
-        "note": "faible",
-        "justification": "No other explanation is said to be taken into account in the abstract (second reader's wording).",
-        "citation": null
-      },
-      {
-        "critere": "selection",
-        "note": "moyen",
-        "justification": "One club, all players followed (second reader's wording).",
-        "citation": null
-      },
-      {
-        "critere": "mesure",
-        "note": "moyen",
-        "justification": "Injuries recorded by club medical staff (second reader's wording).",
-        "citation": null
-      }
-    ]
+    "module": "",
+    "criteres": []
   },
   "anomalies": [],
   "donnees_code": {

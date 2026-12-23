@@ -6,11 +6,13 @@
  *   sinon un « moyen » → « moyen » ; sinon « bon ».
  */
 export type NoteT = "bon" | "moyen" | "faible";
+/** La note d'une fiche ; « non-evaluee » pour une étude lue sur son résumé (elle ne compte jamais pleinement). */
+export type NoteFicheT = NoteT | "non-evaluee";
 export type RegleGlobale = { regle: "plus-basse"; exclus: string[] };
 
 const RANG: Record<NoteT, number> = { bon: 2, moyen: 1, faible: 0 };
 
-export function noteGlobale(criteres: { critere: string; note: NoteT }[], regle: RegleGlobale | undefined, donnee?: NoteT): NoteT | undefined {
+export function noteGlobale(criteres: { critere: string; note: NoteT }[], regle: RegleGlobale | undefined, donnee?: NoteFicheT): NoteFicheT | undefined {
   if (!regle) return donnee;
   const notes = criteres.filter((c) => !regle.exclus.includes(c.critere)).map((c) => c.note);
   if (!notes.length) return donnee;

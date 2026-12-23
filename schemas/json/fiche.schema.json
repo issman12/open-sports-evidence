@@ -526,6 +526,16 @@
               "non"
             ]
           },
+          "dit_en_mots": {
+            "description": "Résumé seulement, quand il ne donne aucun chiffre : ce que disent les auteurs, avec les mots « sens » de la question (questions.yaml)",
+            "type": "string",
+            "enum": [
+              "baisse",
+              "hausse",
+              "pas-d-effet",
+              "mitige"
+            ]
+          },
           "citation": {
             "type": "object",
             "properties": {
@@ -569,10 +579,9 @@
       "properties": {
         "module": {
           "type": "string",
-          "description": "Clé du module dans qualite.yaml (ex. « essai-randomise »)"
+          "description": "Clé du module dans qualite.yaml (ex. « essai-randomise ») ; vide pour une étude lue sur son résumé"
         },
         "criteres": {
-          "minItems": 1,
           "type": "array",
           "items": {
             "type": "object",
@@ -631,14 +640,16 @@
               "justification",
               "citation"
             ]
-          }
+          },
+          "description": "Tous les critères du socle et du module ; aucun pour une étude lue sur son résumé"
         },
         "globale": {
           "type": "string",
           "enum": [
             "bon",
             "moyen",
-            "faible"
+            "faible",
+            "non-evaluee"
           ]
         }
       },

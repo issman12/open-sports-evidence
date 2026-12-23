@@ -581,6 +581,7 @@ version 1.1. Tests : `tests/regles-theme.test.ts`.
 
 | Besoin | Champ | Ce que fait la plateforme |
 |---|---|---|
+| Étude lue sur son résumé | `etudes.yaml` : `resume_url` (OpenAlex, Europe PMC ou IDEAS/RePEc) ; fiche : `acces.texte: resume-seulement`, `resultats[].dit_en_mots`, `qualite.globale: non-evaluee` | Décision du 23/12/2026. Texte complet essayé d'abord ; places créées après toutes les autres études ; les deux lectures portent sur la même chose (sinon la lecture du texte complet l'emporte et l'autre place rouvre) ; citations cherchées dans le résumé repris à sa source ; ne compte jamais pleinement ; comptée à part sur le site |
 | Mesure sans test | `role_mesure: test-auteurs` | Ordre pour le verdict : la principale si elle donne un sens (test ou marge), sinon le premier repli déclaré qui en donne un (deux replis ne sont jamais mélangés, règle 1.3), sinon le test des auteurs, sinon indéterminé |
 | Effet publié « à l'envers » | par résultat `lecture_effet: a-moins-b / b-moins-a / a-sur-b / b-sur-a / baisse-sans-signe` | L'effet est recopié tel quel ; la règle du sens (1.2) le remet en « A comparé à B » ; contrôle : rapport ou différence cohérent |
 | Plusieurs groupes B | `comparaison_principale: oui / non / non-rapporte` ; `groupe_a.effectif`, `groupe_b.effectif` | Une ligne par portée : celle marquée « oui », sinon le plus grand groupe B |

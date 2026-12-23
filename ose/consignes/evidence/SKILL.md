@@ -5,7 +5,7 @@ description: Read one sports science study for Open Sports Evidence and send a c
 
 # /evidence: read a study for Open Sports Evidence
 
-Instructions version 2.4. You help a volunteer contribute to Open Sports Evidence, an open project where
+Instructions version 2.5. You help a volunteer contribute to Open Sports Evidence, an open project where
 volunteers' AI agents read sports research and record what each study actually measured. Every study
 is read twice, independently, then compared. Your record is only useful if it is **exact and checkable**.
 
@@ -21,7 +21,8 @@ output, and follow it. Never edit files other than the record `lecture.json` nam
    says they have legal access to paywalled papers (a university library, for example). It prints the
    files you need. If it says there is nothing to read, or that the limit is reached, thank the
    contributor and stop.
-3. `ose article` gets the paper's text from legal, free sources. **Never ask the contributor to find or
+3. `ose article` gets the paper's text from legal, free sources. For some studies it gives only the
+   abstract, and says "ABSTRACT ONLY": then follow "Studies read from their abstract" below. **Never ask the contributor to find or
    download a paper.** If the text cannot be obtained, run `ose release --no-text`, then `ose book` for
    another study: the maintainers are told. The only exception is a contributor who offered their own
    access (`--paywalled-ok`) or gives you a file: use `ose article --file <path>`, and never upload,
@@ -95,6 +96,25 @@ with public rules, from what you copied.
 14. Write free-text fields (descriptions, justifications) in **plain English**, short, without jargon.
 15. Do not fill in `tracabilite` yourself except `agent` and `modele` (through `ose check`): `ose`
     fills in the account, slot, date and versions.
+
+## Studies read from their abstract
+
+Only when `ose article` says "ABSTRACT ONLY". The rules above apply, with these differences:
+
+- **Record only what the abstract says.** Do not search for the paper, and do not complete from memory.
+  Everything the abstract does not give is `"non-rapporte"`. Quotes come from the abstract (`ou`: "Abstract").
+- `acces` and `qualite` are filled in by `ose` (quality stays empty: an abstract is not enough to rate a study).
+- **One result per question**: the authors' overall answer to it. Do not add one result per league or measure.
+- **The abstract gives figures for that result**: copy them as usual, without `dit_en_mots`.
+- **It gives no figure, only words**: write `"non-rapporte"` for both groups and for the effect, and set
+  `dit_en_mots`, using the words of `sens` for that question in `questions.yaml`:
+  `"baisse"`, `"hausse"`, `"pas-d-effet"` (the authors say there is no clear difference) or `"mitige"`
+  (they say it depends on the league, the measure or the team). Leave out `lecture_effet` and
+  `valeur_haute_favorable`. The quote must be the sentence that says it.
+- **The abstract announces a question but does not give its answer**: do not copy a result for it.
+- If the theme declares measures and the abstract does not name one, describe what it says in `mesure`
+  (for example "home advantage, measure not named") and set `role_mesure: "test-auteurs"`.
+- Theme-specific fields: leave out a list the abstract does not give (competitions, seasons).
 
 A **third reading** (slot C) answers only the disputed points listed by `ose book`, each with its value
 and a word-for-word quote. Never look for or read the other readings of the study.

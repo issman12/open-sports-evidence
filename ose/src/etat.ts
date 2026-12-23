@@ -24,6 +24,8 @@ export type EnCours = {
   points: { cle: string; libelle: string }[];
   article: null | { origine: "telecharge" | "fichier-local"; url: string | null; source: string };
   essais: number;
+  /** Ce que `ose article` a donné à lire. */
+  texte?: "integral" | "resume-seulement";
   /** Adresses essayées sans succès par `ose article`, avec la raison. */
   sans_texte?: string[];
 };

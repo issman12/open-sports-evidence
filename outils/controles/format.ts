@@ -9,9 +9,9 @@ import { Lecture, LectureC, SOURCES_LIBRES, type LectureCT, type LectureT } from
 import type { ThemeCharge } from "../themes.ts";
 
 /** Version en cours des consignes générales des agents (fixée avec /evidence, étape C6). */
-export const VERSION_CONSIGNES = "2.4";
+export const VERSION_CONSIGNES = "2.5";
 /** Versions des consignes encore acceptées : 2.1 n'ajoute que des champs facultatifs, utilisés par les thèmes qui les déclarent. */
-export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2", "2.3", "2.4"];
+export const VERSIONS_CONSIGNES_ACCEPTEES = ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5"];
 
 export type ResultatFormat<T> = { ok: true; lecture: T; problemes: [] } | { ok: false; lecture?: T; problemes: string[] };
 
@@ -42,13 +42,16 @@ function communs(l: LectureT | LectureCT, t: ThemeCharge, p: string[], o: Option
  * Les champs « specifique » dont la plateforme se sert (contexte = pays, regroupement des études sur les
  * mêmes matchs) : leur forme est vérifiée, pour qu'une faute ne casse pas une règle sans bruit.
  */
-export function controlerSpecifique(s: Record<string, unknown> | undefined, t: ThemeCharge): string[] {
+export function controlerSpecifique(s: Record<string, unknown> | undefined, t: ThemeCharge, resume = false): string[] {
   const p: string[] = [];
   const pays = t.questions.some((q) => q.contexte === "pays");
   const groupes = t.theme.regles.regroupement === "competitions-saisons";
   if (!pays && !groupes) return p;
   const objets = (v: unknown) => Array.isArray(v) && v.every((x) => x && typeof x === "object" && !Array.isArray(x));
   const comp = s?.competitions;
+  // Un résumé ne nomme pas toujours les compétitions ni les saisons : une liste absente ou vide est acceptée.
+  const vide = (v: unknown) => resume && (v === undefined || (Array.isArray(v) && !v.length));
+  if (vide(comp) && vide(s?.saisons)) return p;
   if (!objets(comp) || !(comp as unknown[]).length) {
     p.push("specifique.competitions: a list of the competitions studied, each with at least { nom, pays }");
     return p;
@@ -61,6 +64,7 @@ export function controlerSpecifique(s: Record<string, unknown> | undefined, t: T
   });
   if (groupes) {
     const sa = s?.saisons;
+    if (vide(sa)) return p;
     if (!objets(sa) || !(sa as unknown[]).length) p.push('specifique.saisons: a list of { competition, saison } couples (for example { "competition": "Bundesliga", "saison": "2019-20" })');
     else (sa as Record<string, unknown>[]).forEach((x, i) => {
       if (typeof x.competition !== "string" || !noms.has(x.competition)) p.push(`specifique.saisons[${i}].competition: "${String(x.competition ?? "")}" must be written exactly like a name in specifique.competitions`);
@@ -89,8 +93,22 @@ export function controlerLecture(brut: unknown, t: ThemeCharge, o: OptionsContro
   });
   if (l.acces.texte === "integral" && l.resultats.length === 0) p.push("resultats: a full-text reading must copy at least one result, or explain in acces.detail why there is none");
 
+  const resume = l.acces.texte === "resume-seulement";
+  if (resume) {
+    if (!t.theme.fictif && !etude?.resume_url) p.push("acces.texte: this study must be read from its full text, not from its abstract");
+    if (l.qualite.criteres.length || l.qualite.globale) p.push('qualite: an abstract is not enough to rate a study: leave "criteres" empty and give no "globale"');
+  }
+  l.resultats.forEach((res, i) => {
+    const chiffres = [res.groupe_a.valeur, res.groupe_b.valeur, res.effet === "non-rapporte" ? res.effet : res.effet.valeur].some((v) => v !== "non-rapporte");
+    if (!resume) { if (res.dit_en_mots) p.push(`resultats[${i}].dit_en_mots: only for a study read from its abstract`); }
+    else if (chiffres && res.dit_en_mots) p.push(`resultats[${i}].dit_en_mots: leave it out when the abstract gives figures for this result`);
+    else if (!chiffres && !res.dit_en_mots) p.push(`resultats[${i}].dit_en_mots: the abstract gives no figure for this result: say what the authors say in words ("baisse", "hausse", "pas-d-effet" or "mitige", see "sens" in questions.yaml)`);
+    if (res.dit_en_mots && (res.lecture_effet || res.valeur_haute_favorable)) p.push(`resultats[${i}]: with dit_en_mots, leave out lecture_effet and valeur_haute_favorable (there is no figure to read)`);
+  });
+
   const module = t.qualite.modules[l.qualite.module];
-  if (!module) p.push(`qualite.module: "${l.qualite.module}" is not one of ${Object.keys(t.qualite.modules).map((m) => `"${m}"`).join(", ")}`);
+  if (resume) { if (l.qualite.module) p.push('qualite.module: leave it empty ("") for a study read from its abstract'); }
+  else if (!module) p.push(`qualite.module: "${l.qualite.module}" is not one of ${Object.keys(t.qualite.modules).map((m) => `"${m}"`).join(", ")}`);
   else {
     const attendus = [...t.qualite.socle, ...module.criteres].map((c) => c.id);
     for (const a of attendus) if (!l.qualite.criteres.some((c) => c.critere === a)) p.push(`qualite.criteres: the criterion "${a}" is missing`);
@@ -98,9 +116,9 @@ export function controlerLecture(brut: unknown, t: ThemeCharge, o: OptionsContro
     const vus = l.qualite.criteres.map((c) => c.critere);
     for (const c of new Set(vus.filter((v, i) => vus.indexOf(v) !== i))) p.push(`qualite.criteres: "${c}" is rated twice`);
   }
-  p.push(...controlerSpecifique(l.specifique, t));
+  p.push(...controlerSpecifique(l.specifique, t, resume));
   if (l.donnees_code.donnees === "oui" && l.donnees_code.lien_donnees && !/^https?:\/\//.test(l.donnees_code.lien_donnees)) p.push("donnees_code.lien_donnees: give the full address (https://…) of the shared data");
-  if (!t.qualite.globale && !l.qualite.globale) p.push("qualite.globale: give the overall quality rating (bon, moyen or faible)");
+  if (!resume && !t.qualite.globale && !l.qualite.globale) p.push("qualite.globale: give the overall quality rating (bon, moyen or faible)");
 
   l.resultats.forEach((res, i) => {
     const q = t.questions.find((x) => x.id === res.question);
@@ -110,7 +128,7 @@ export function controlerLecture(brut: unknown, t: ThemeCharge, o: OptionsContro
       const rapport = res.lecture_effet === "a-sur-b" || res.lecture_effet === "b-sur-a";
       if (rapport !== (res.effet.nature === "rapport")) p.push(`resultats[${i}].lecture_effet: "${res.lecture_effet}" does not match an effect of nature "${res.effet.nature}"`);
     }
-    if (q.favorable && !res.valeur_haute_favorable) p.push(`resultats[${i}].valeur_haute_favorable: say whether a larger value ${q.favorable} ("oui") or not ("non")`);
+    if (q.favorable && !res.valeur_haute_favorable && !res.dit_en_mots) p.push(`resultats[${i}].valeur_haute_favorable: say whether a larger value ${q.favorable} ("oui") or not ("non")`);
   });
 
   if (l.acces.texte === "resume-seulement" && l.acces.source !== "resume-seulement") p.push('acces: an abstract-only reading must have source "resume-seulement"');

@@ -73,7 +73,7 @@ nav.principale a[aria-current]{text-decoration:underline;text-decoration-color:v
 
 /* Qualité : étiquette écrite */
 .puce{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:2px 10px;white-space:nowrap}
-.q-bon{color:var(--vert)}.q-moyen{color:var(--fragile)}.q-faible{color:var(--contra)}
+.q-bon{color:var(--vert)}.q-moyen{color:var(--fragile)}.q-faible{color:var(--contra)}.q-non-evaluee{color:var(--doux)}
 
 /* Fil d'Ariane : cibles assez grandes au doigt */
 .fil-ariane{align-items:center}
