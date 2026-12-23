@@ -42,7 +42,10 @@ passage recopié de l'article ; un programme a vérifié que tous les passages r
 ## Limites à connaître
 
 - **107 études n'ont pas pu être lues**, faute de texte complet accessible aux agents. Pour 45 d'entre elles, le résumé entre
-  clairement dans le sujet. Elles sont listées plus bas et pourront être ajoutées.
+  clairement dans le sujet : elles sont lues sur leur résumé, affichées à part, et ne changent jamais un verdict (protocole 1.5).
+  Les 62 autres sont seulement listées.
+- Certaines de ces 45 études sont peut-être des versions d'une même étude (Humphreys 2022 et 2026, Reade 2020 et 2022, Nufer
+  2025 et 2026). Leur texte manque pour le vérifier.
 - Les agents sont des modèles d'une même famille : ils peuvent se tromper ensemble. Un bon accord ne prouve pas l'absence d'erreur.
 - Certains textes ont été lus dans une version de travail et non dans la version de la revue.
 - Au moment du tri, le protocole n'avait pas de code pour les articles de presse et les livres. Ils ont été classés en E5 ; la

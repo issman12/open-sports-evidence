@@ -1,4 +1,4 @@
-# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.4).
+# Thème « huis clos et avantage du terrain » (réel). Source unique : protocole/huis-clos.md (v1.5).
 # Les textes affichés sur le site sont en anglais ; les commentaires, en français.
 # Règles propres au thème (C8, docs/plateforme/conception.md partie 8) : voir « regles » et « exclusions ».
 id: huis-clos
@@ -12,7 +12,7 @@ introduction: >-
 # Protocole publié le 22/12/2026. Recherche et tri terminés le 23/12/2026 : protocole/huis-clos-selection.md.
 statut: lecture
 fictif: false
-version_protocole: "1.4"
+version_protocole: "1.5"
 date_maj: 2026-12-23
 protocole_relu_par: null
 versions:
@@ -48,6 +48,12 @@ versions:
       actions is not enough; a ban on part of the crowd counts as a reduced crowd, not as closed doors. Fourth point: no human
       action is asked of contributors to get a paper. A study without a full text is read from its abstract
       when the abstract is enough to decide, and only listed otherwise.
+  - version: "1.5"
+    date: 2026-12-23
+    changements: >-
+      How to read a study from its abstract, which version 1.4 planned for 45 studies without saying how:
+      one result per question, the authors' own words when there is no figure, no quality rating, read
+      after all the other studies. These studies are shown but never change a verdict.
 trous: []
 # Limites connues, traduites du protocole (partie 7.1), affichées sur la page du protocole.
 limites:
@@ -56,7 +62,7 @@ limites:
   - Readings are done by AI agents and checked by a second independent reading. A human only steps in on disagreements.
   - Paid databases (SPORTDiscus, Scopus, Web of Science) and Google Scholar are not searched.
   - Some paywalled studies may only be read from their abstract. They are flagged and count less.
-  - 107 studies that passed the first screening could not be read, because our agents could not get the full text. For 45 of them, the abstract clearly fits this theme. They are listed in the selection report and can be added later.
+  - Our agents could not get the full text of 107 studies that passed the first screening. 45 of them, whose abstract clearly fits this theme, are read from their abstract only; they are shown but never change a verdict. The other 62 are only listed in the selection report. Freely available studies may not find the same results as the others.
   - No average effect is computed. The verdict says which way studies point, not by how much.
   - The thresholds (300 and 1,000 matches, 5% of matches removed, more than half of the matches shared) are reasoned choices that have not been tested.
   - Covid was a special situation. What it shows may not apply to matches behind closed doors today.

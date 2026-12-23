@@ -1,6 +1,6 @@
 # Protocole du thème « Huis clos et avantage du terrain »
 
-Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF ; version 1.4 du 23/12/2026, après le tri : voir la fin. **Pas encore relu par un chercheur.**
+Statut : **validé par Guillaume le 11/12/2026** (version 1.0). Version 1.2 du 18/12/2026, après un test sur 3 études ; version 1.3 du 22/12/2026, avant l'enregistrement sur OSF ; versions 1.4 et 1.5 du 23/12/2026, après le tri : voir la fin. **Pas encore relu par un chercheur.**
 **Enregistré sur OSF** (version 1.3) le 22/12/2026, avant la recherche systématique :
 https://doi.org/10.17605/OSF.IO/FRXDB
 Écrit **avant** la lecture de toute étude retenue par la recherche systématique (jalon 3).
@@ -573,6 +573,20 @@ La citation est recopiée **dans la langue de l'article**, pour que le contrôle
 mot pour mot. La fiche y ajoute une **traduction en anglais ou en français**, marquée comme traduction
 de l'agent.
 
+### 5.8 Les études lues sur leur résumé
+
+Version 1.5. Seulement quand aucun texte complet libre n'est trouvé et que le résumé suffit pour garder
+l'étude (partie 2).
+- **Un seul résultat par sous-question** : la conclusion d'ensemble des auteurs.
+- **Si le résumé donne des chiffres**, ils sont recopiés comme d'habitude.
+- **S'il ne donne que des mots**, l'agent note le sens que disent les auteurs (baisse, hausse, pas
+  d'effet net, ou cela dépend), avec la phrase exacte du résumé.
+- Si le résumé ne nomme pas la mesure, le résultat est noté comme « test des auteurs ».
+- **La qualité n'est pas évaluée** : un résumé ne suffit pas pour la juger.
+- Ces études sont lues **après toutes les autres**. Elles sont affichées, avec leur étiquette, mais
+  **ne changent jamais un verdict**. Si un texte complet devient accessible avant la lecture, c'est lui
+  qui est lu.
+
 ---
 
 ## 6. Les points du thème pour la règle des verdicts
@@ -629,7 +643,7 @@ donnent « mitigé ».
 
 ### 6.5 Les études qui comptent moins
 
-En plus des règles communes (qualité « faible », fiche « résumé seulement »), **les prépublications
+En plus des règles communes (qualité « faible », fiche « résumé seulement », voir 5.8), **les prépublications
 et documents de travail** (`relue_par_pairs: non`) sont affichés mais **ne peuvent pas faire monter un
 verdict**. Décision du 10/12/2026 : ils « comptent moins ». Si une version publiée dans une revue
 paraît ensuite, l'étude est relue dans cette version.
@@ -838,6 +852,13 @@ ajoutée ni retirée.
    responsable : un contributeur connecte son agent, et c'est tout. La lecture sur résumé, prévue depuis
    le début, est réservée aux études dont le résumé suffit pour décider.
    Elle concerne 45 études ; les 62 autres sont listées. Décision de Guillaume du 23/12/2026.
+
+### Version 1.5 (23/12/2026) : comment lire une étude sur son résumé
+
+La version 1.4 gardait la lecture sur résumé pour 45 études, sans dire comment la faire. La partie 5.8
+le précise. Aucune de ces 45 études n'avait encore été lue par la plateforme, mais leurs résumés avaient
+été lus pendant le tri. Aucune autre règle ne change, et aucun verdict n'est touché, puisque ces études
+n'y comptent pas.
 
 ---
 
