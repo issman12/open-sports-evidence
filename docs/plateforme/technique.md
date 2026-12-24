@@ -160,9 +160,10 @@ résultat global, sens favorable), options de `calculerVerdict` dans `regles/ver
 
 ## Le site en ligne
 
-GitHub Pages, https://issman12.github.io/open-sports-evidence/ (décision de Guillaume, 18/12/2026).
+GitHub Pages, https://opensportsevidence.org/. Le domaine est écrit dans `site/public/CNAME` : il fait
+partie du site construit, car la branche `gh-pages` est remplacée en entier à chaque publication.
 Le workflow « Website » (`.github/workflows/site.yml`) exporte l'état du guichet, construit le site avec
-`OSE_BASE=/open-sports-evidence/` et l'envoie sur la branche `gh-pages`, à chaque changement de main et
-toutes les 2 heures. Les liens écrits « /page/ » dans le code sont complétés par la base après la
+`OSE_BASE=/` et `OSE_SITE=https://opensportsevidence.org`, et l'envoie sur la branche `gh-pages`, à chaque
+changement de main et toutes les 2 heures. Les liens écrits « /page/ » dans le code sont complétés par la base après la
 construction (`astro.config.mjs`) ; `npm run liens` vérifie aussi les liens avec la base.
 Réglage, une fois : Settings → Pages → Source « Deploy from a branch », branche `gh-pages`, dossier `/`.

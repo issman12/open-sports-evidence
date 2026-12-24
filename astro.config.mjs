@@ -1,8 +1,9 @@
 // Configuration du site Open Sports Evidence (Astro). Le site est construit à partir des dossiers themes/.
 //
-// En ligne, le site est servi sous une adresse de dépôt (GitHub Pages : /open-sports-evidence/).
-// OSE_BASE et OSE_SITE le disent au moment de la construction ; sans elles (sur un ordinateur), le site
-// est à la racine. Les liens écrits « /page/ » dans le code sont alors complétés après la construction.
+// En ligne, le site est servi à la racine de https://opensportsevidence.org (GitHub Pages, domaine dans
+// site/public/CNAME). OSE_SITE donne cette adresse au moment de la construction. OSE_BASE sert seulement
+// si le site est un jour servi sous un sous-dossier (par exemple /open-sports-evidence/) :
+// les liens écrits « /page/ » dans le code sont alors complétés après la construction.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

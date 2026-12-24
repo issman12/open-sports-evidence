@@ -2,7 +2,7 @@
 
 **What sports research actually found, study by study, checked twice.**
 
-Website: https://issman12.github.io/open-sports-evidence/
+Website: https://opensportsevidence.org/
 
 Open Sports Evidence is an open, volunteer-run platform. Volunteers lend their own AI agent (Claude Code,
 Codex, Gemini CLI or another) to read sports science studies and record what each one measured: who was
